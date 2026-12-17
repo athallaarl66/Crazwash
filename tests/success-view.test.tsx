@@ -30,6 +30,28 @@ test("renders the stored order values", () => {
   assert.match(markup, /Transfer Bank/);
 });
 
+test("states payment is still pending and shows the destination account", () => {
+  const markup = renderToStaticMarkup(
+    <SuccessClient
+      order={ORDER}
+      whatsappNumber="628111222333"
+      paymentDestination={{
+        name: "Transfer Bank",
+        accounts: [
+          { label: "BCA", value: "8800123456", holder: "Crazwash" },
+        ],
+        note: null,
+      }}
+    />,
+  );
+
+  assert.match(markup, /Pesanan diterima, selesaikan pembayaran/);
+  assert.doesNotMatch(markup, /Pesanan Berhasil Dibuat/);
+  assert.match(markup, /8800123456/);
+  assert.match(markup, /Atas Nama/);
+  assert.match(markup, /Salin/);
+});
+
 test("links the configured contact destination", () => {
   const markup = renderToStaticMarkup(
     <SuccessClient order={ORDER} whatsappNumber="628111222333" />,

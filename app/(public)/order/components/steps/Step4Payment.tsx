@@ -268,7 +268,7 @@ function Step4Payment({
             transition-all duration-200
             ${
               canSubmit && !loading
-                ? "bg-success text-success-foreground hover:opacity-90"
+                ? "bg-primary text-primary-foreground hover:opacity-90"
                 : "bg-muted text-muted-foreground cursor-not-allowed"
             }
           `}
@@ -284,7 +284,7 @@ function Step4Payment({
           ) : (
             <>
               <CreditCard className="h-5 w-5" />
-              {t("Buat Pesanan")}
+              {t("Buat Pesanan & Lanjut Bayar")}
             </>
           )}
         </button>

@@ -58,13 +58,25 @@ export default async function SuccessPage({
   // surface as an operational error, never as a link to an example number.
   let whatsappNumber = "";
   let paymentMethodLabel = order.paymentMethod ?? "";
+  let paymentDestination: {
+    name: string;
+    accounts: { label: string; value: string; holder?: string }[];
+    note: string | null;
+  } | null = null;
   try {
     const config = getBusinessConfig();
     whatsappNumber = config.whatsappNumber;
-    paymentMethodLabel =
-      config.paymentDestinations.find(
-        (destination) => destination.method === order.paymentMethod,
-      )?.name ?? paymentMethodLabel;
+    const destination = config.paymentDestinations.find(
+      (candidate) => candidate.method === order.paymentMethod,
+    );
+    paymentMethodLabel = destination?.name ?? paymentMethodLabel;
+    paymentDestination = destination
+      ? {
+          name: destination.name,
+          accounts: destination.accounts,
+          note: destination.note ?? null,
+        }
+      : null;
   } catch (configError) {
     console.error("Business configuration unavailable:", configError);
   }
@@ -78,6 +90,7 @@ export default async function SuccessPage({
         paymentMethodLabel,
       }}
       whatsappNumber={whatsappNumber}
+      paymentDestination={paymentDestination}
     />
   );
 }

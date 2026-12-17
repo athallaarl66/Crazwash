@@ -4,11 +4,12 @@
 // the server component, plus the configured contact destination.
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AlertCircle, CheckCircle2, Home, MessageCircle } from "lucide-react";
+import { AlertCircle, Clock, Copy, Check, Home, MessageCircle } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
@@ -21,14 +22,22 @@ interface SuccessClientProps {
   };
   /** Empty when the business contact is not configured. */
   whatsappNumber: string;
+  /** The payment destination chosen at checkout, when the configuration has it. */
+  paymentDestination?: {
+    name: string;
+    accounts: { label: string; value: string; holder?: string }[];
+    note: string | null;
+  } | null;
 }
 
 export default function SuccessClient({
   order,
   whatsappNumber,
+  paymentDestination = null,
 }: SuccessClientProps) {
   const { t } = useLocale();
   const { orderNumber, customerName, totalPrice, paymentMethodLabel } = order;
+  const [copied, setCopied] = useState<string | null>(null);
 
   // The WhatsApp message body is a customer-facing business message and stays in
   // Indonesian regardless of the UI locale.
@@ -46,6 +55,18 @@ Saya akan kirim bukti pembayaran di bawah ini. Mohon segera diproses ya. Terima 
     ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waMessage)}`
     : "";
 
+  async function copyValue(value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(value);
+      setTimeout(() => setCopied((current) => (current === value ? null : current)), 2000);
+    } catch (error) {
+      console.error("Clipboard unavailable:", error);
+    }
+  }
+
+  const accounts = paymentDestination?.accounts ?? [];
+
   return (
     <div className="container-custom py-8 md:py-16">
       <motion.div
@@ -55,12 +76,12 @@ Saya akan kirim bukti pembayaran di bawah ini. Mohon segera diproses ya. Terima 
       >
         {/* HEADER */}
         <div className="mb-6">
-          <div className="mx-auto mb-4 flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-full bg-success/10">
-            <CheckCircle2 className="h-8 w-8 md:h-10 md:w-10 text-success" />
+          <div className="mx-auto mb-4 flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-full bg-primary/10">
+            <Clock className="h-8 w-8 md:h-10 md:w-10 text-primary" />
           </div>
 
           <h1 className="text-h2 md:text-3xl font-bold mb-2">
-            {t("Pesanan Berhasil Dibuat")}
+            {t("Pesanan diterima, selesaikan pembayaran")}
           </h1>
           <p className="text-body-sm md:text-base text-muted-foreground">
             {t("Terima kasih")} <span className="font-semibold">{customerName}</span>
@@ -101,21 +122,60 @@ Saya akan kirim bukti pembayaran di bawah ini. Mohon segera diproses ya. Terima 
           </CardContent>
         </Card>
 
-        {/* NEXT STEPS */}
-        <Card className="card-custom mb-6 text-left">
-          <CardContent className="pt-6">
-            <h3 className="font-bold text-body md:text-lg mb-3">
-              {t("Langkah Selanjutnya")}
-            </h3>
-            <ol className="text-left text-body-sm md:text-sm space-y-2 list-decimal list-inside text-muted-foreground">
-              <li>{t("Lakukan pembayaran sesuai metode yang dipilih")}</li>
-              <li>{t("Screenshot/foto bukti pembayaran Anda")}</li>
-              <li>{t('Klik tombol "Kirim Bukti Bayar" di bawah')}</li>
-              <li>{t("Upload bukti pembayaran di chat WhatsApp")}</li>
-              <li>{t("Tunggu konfirmasi dari admin kami")}</li>
-            </ol>
-          </CardContent>
-        </Card>
+        {/* PAYMENT DESTINATION */}
+        {accounts.length > 0 && (
+          <Card className="card-custom mb-6 text-left">
+            <CardHeader>
+              <CardTitle className="text-h4">{t("Rekening Tujuan")}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {accounts.map((account) => (
+                <div
+                  key={`${account.label}-${account.value}`}
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4 last:border-0 last:pb-0"
+                >
+                  <div>
+                    <p className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
+                      {account.label}
+                    </p>
+                    <p className="font-mono font-bold text-h4 text-primary break-all">
+                      {account.value}
+                    </p>
+                    {account.holder && (
+                      <p className="text-body-sm text-muted-foreground">
+                        {t("Atas Nama")}: {account.holder}
+                      </p>
+                    )}
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => copyValue(account.value)}
+                    aria-label={`${t("Salin")} ${account.label}`}
+                  >
+                    {copied === account.value ? (
+                      <Check className="h-4 w-4 mr-2" />
+                    ) : (
+                      <Copy className="h-4 w-4 mr-2" />
+                    )}
+                    {copied === account.value ? t("Tersalin") : t("Salin")}
+                  </Button>
+                </div>
+              ))}
+              {paymentDestination?.note && (
+                <p className="text-body-sm text-muted-foreground">
+                  {paymentDestination.note}
+                </p>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
+        {/* NEXT STEP */}
+        <p className="text-body-sm md:text-base text-muted-foreground mb-6">
+          {t("Selesaikan pembayaran ke tujuan yang dipilih, lalu kirim foto bukti lewat WhatsApp. Pesanan diproses setelah admin mengonfirmasi pembayaran.")}
+        </p>
 
         {/* ACTIONS */}
         <div className="space-y-4">
@@ -140,18 +200,13 @@ Saya akan kirim bukti pembayaran di bawah ini. Mohon segera diproses ya. Terima 
             </div>
           )}
 
-          <Link href="/">
-            <Button variant="outline" className="w-full h-12">
+          <Button asChild variant="outline" className="w-full h-12">
+            <Link href="/">
               <Home className="mr-2 h-5 w-5" />
               {t("Kembali ke Home")}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
-
-        {/* INFO */}
-        <p className="text-caption text-muted-foreground mt-8">
-          {t("Pesanan akan diproses setelah pembayaran dikonfirmasi oleh admin")}
-        </p>
       </motion.div>
     </div>
   );

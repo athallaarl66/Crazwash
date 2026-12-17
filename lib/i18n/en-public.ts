@@ -184,4 +184,12 @@ export const enPublic: Record<string, string> = {
   "Kontak Admin Belum Dikonfigurasi": "Admin Contact Not Configured",
   "Nomor WhatsApp tujuan belum diatur, jadi tombol kirim bukti bayar belum bisa dipakai. Hubungi admin Crazwash melalui kontak yang Anda kenal.": "The destination WhatsApp number is not set up yet, so the send payment proof button cannot be used. Contact the Crazwash admin through a contact you know.",
   "Pesanan akan diproses setelah pembayaran dikonfirmasi oleh admin": "Your order will be processed after the admin confirms payment",
+  "Buat Pesanan & Lanjut Bayar": "Create Order & Continue to Payment",
+  "Pesanan diterima, selesaikan pembayaran": "Order received, complete your payment",
+  "Selesaikan pembayaran ke tujuan yang dipilih, lalu kirim foto bukti lewat WhatsApp. Pesanan diproses setelah admin mengonfirmasi pembayaran.":
+    "Complete the payment to the selected destination, then send a photo of the proof via WhatsApp. Your order is processed once an admin confirms the payment.",
+  "Rekening Tujuan": "Payment Account",
+  "Atas Nama": "Account Holder",
+  Salin: "Copy",
+  Tersalin: "Copied",
 };
