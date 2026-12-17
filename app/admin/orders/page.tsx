@@ -44,8 +44,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps) {
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            {t("Error loading orders:")}{" "}
-            {error instanceof Error ? error.message : t("Unknown error")}
+            {t("Error loading orders:")} {t("Gagal memuat data")}
           </AlertDescription>
         </Alert>
       </div>

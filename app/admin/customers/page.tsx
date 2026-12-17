@@ -30,8 +30,7 @@ export default async function CustomersPage({ searchParams }: PageProps) {
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            {t("Error loading customers:")}{" "}
-            {error instanceof Error ? error.message : t("Unknown error")}
+            {t("Error loading customers:")} {t("Gagal memuat data")}
           </AlertDescription>
         </Alert>
       </div>

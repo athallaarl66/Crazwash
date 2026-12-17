@@ -84,8 +84,35 @@ test("administrative server actions call the shared guard", () => {
   for (const file of ["app/admin/orders/action.ts", "actions/orderActions.ts"]) {
     assert.match(
       read(file),
-      /adminGuardResult\(/,
+      /adminGuardResult\(|requireAdmin\(/,
       `${file} does not call the administrative guard`,
     );
   }
+});
+
+test("sign-in uses the per-client limit and a constant-time compare", () => {
+  const auth = read("lib", "auth.ts");
+
+  assert.match(auth, /rateLimit\(\s*`login:\$\{ip\}`/);
+  assert.match(auth, /DUMMY_PASSWORD_HASH/);
+  assert.match(auth, /passwordChangedAt/);
+  assert.match(auth, /SESSION_MAX_AGE_SECONDS/);
+});
+
+test("rate-limit client key uses the proxy-appended address", () => {
+  const limit = read("lib", "rate-limit.ts");
+  assert.match(limit, /entries\[entries\.length - 1\]/);
+});
+
+test("order queries never select the full customer row", () => {
+  const orders = read("lib", "orderService.ts");
+  assert.ok(!/customer:\s*true/.test(orders), "customer: true leaks the password hash");
+  assert.match(orders, /ORDER_CUSTOMER_SELECT/);
+});
+
+test("security headers are configured for every route", () => {
+  const config = read("next.config.ts");
+  assert.match(config, /X-Frame-Options/);
+  assert.match(config, /X-Content-Type-Options/);
+  assert.match(config, /frame-ancestors 'none'/);
 });

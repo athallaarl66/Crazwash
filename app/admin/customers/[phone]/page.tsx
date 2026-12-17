@@ -70,8 +70,7 @@ export default async function CustomerDetailPage({
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            {t("Error loading customer:")}{" "}
-            {error instanceof Error ? error.message : t("Unknown error")}
+            {t("Error loading customer:")} {t("Gagal memuat data")}
           </AlertDescription>
         </Alert>
       </div>

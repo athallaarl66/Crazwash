@@ -1,13 +1,13 @@
 // app/api/admin/service/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import { adminGuardResponse } from "@/lib/api-error-handler";
+import { handleAPIError, requireAdmin } from "@/lib/api-error-handler";
+import { logAudit } from "@/lib/audit";
 import * as productService from "@/lib/productService";
 
 export async function GET(req: NextRequest) {
-  const denied = await adminGuardResponse();
-  if (denied) return denied;
-
   try {
+    await requireAdmin();
+
     const { searchParams } = new URL(req.url);
     const page = Number(searchParams.get("page") ?? 1);
     const limit = Number(searchParams.get("limit") ?? 10);
@@ -15,23 +15,27 @@ export async function GET(req: NextRequest) {
 
     const result = await productService.getProductsPage({ page, limit, search });
     return NextResponse.json({ success: true, ...result });
-  } catch (error: any) {
-    console.error("GET Admin Products Error:", error);
-    return NextResponse.json(
-      { error: error.message || "Failed to fetch products" },
-      { status: 500 },
-    );
+  } catch (error) {
+    return handleAPIError(error);
   }
 }
 
 // ✅ POST /api/admin/products - CREATE PRODUCT (ADMIN)
 export async function POST(req: NextRequest) {
-  const denied = await adminGuardResponse();
-  if (denied) return denied;
-
   try {
+    const { user } = await requireAdmin();
     const body = await req.json();
     const product = await productService.createProduct(body);
+
+    await logAudit({
+      userId: user.id,
+      userEmail: user.email ?? "",
+      userRole: user.role,
+      action: "PRODUCT_CREATED",
+      entity: "Product",
+      entityId: String(product.id),
+      changes: { after: { name: product.name, price: product.price } },
+    });
 
     return NextResponse.json(
       {
@@ -41,23 +45,21 @@ export async function POST(req: NextRequest) {
       },
       { status: 201 },
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error("❌ Create product API error:", error);
 
     // Handle duplicate name error
-    if (error.message.includes("already exists") || error.code === "P2002") {
+    if (
+      error instanceof Error &&
+      (error.message.includes("already exists") ||
+        (error as { code?: string }).code === "P2002")
+    ) {
       return NextResponse.json(
         { success: false, error: "Service name already exists" },
         { status: 409 },
       );
     }
 
-    return NextResponse.json(
-      {
-        success: false,
-        error: error.message || "Internal server error",
-      },
-      { status: 400 },
-    );
+    return handleAPIError(error);
   }
 }

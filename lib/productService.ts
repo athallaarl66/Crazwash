@@ -265,7 +265,14 @@ export async function updateProduct(
   if (data.description !== undefined)
     updateData.description = data.description?.trim() || null;
   if (data.price !== undefined) updateData.price = new Decimal(data.price);
-  if (data.category !== undefined) updateData.category = data.category;
+  if (data.category !== undefined) {
+    if (!Object.values(ProductCategory).includes(data.category)) {
+      throw new Error(
+        `Invalid category. Choose: ${Object.values(ProductCategory).join(", ")}`,
+      );
+    }
+    updateData.category = data.category;
+  }
   if (data.duration !== undefined)
     updateData.duration = parseDurationDays(data.duration);
   if (data.isActive !== undefined) updateData.isActive = data.isActive;

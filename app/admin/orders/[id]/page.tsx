@@ -31,8 +31,7 @@ export default async function OrderDetailPage({
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            {t("Error loading order:")}{" "}
-            {error instanceof Error ? error.message : t("Unknown error")}
+            {t("Error loading order:")} {t("Gagal memuat data")}
           </AlertDescription>
         </Alert>
       </div>

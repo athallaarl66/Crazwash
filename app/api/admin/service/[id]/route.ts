@@ -1,16 +1,16 @@
 // app/api/admin/service/[id]/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import { adminGuardResponse } from "@/lib/api-error-handler";
+import { handleAPIError, requireAdmin } from "@/lib/api-error-handler";
+import { logAudit } from "@/lib/audit";
 import * as productService from "@/lib/productService";
 
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const denied = await adminGuardResponse();
-  if (denied) return denied;
-
   try {
+    await requireAdmin();
+
     const { id } = await params;
     const productId = Number(id);
 
@@ -31,11 +31,8 @@ export async function GET(
       success: true,
       data: product,
     });
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message || "Failed to fetch product" },
-      { status: 500 },
-    );
+  } catch (error) {
+    return handleAPIError(error);
   }
 }
 
@@ -44,10 +41,9 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const denied = await adminGuardResponse();
-  if (denied) return denied;
-
   try {
+    const { user } = await requireAdmin();
+
     const { id } = await params;
     const productId = Number(id);
 
@@ -64,16 +60,23 @@ export async function PATCH(
       id: productId,
     });
 
+    await logAudit({
+      userId: user.id,
+      userEmail: user.email ?? "",
+      userRole: user.role,
+      action: "PRODUCT_UPDATED",
+      entity: "Product",
+      entityId: String(productId),
+      changes: { after: { name: product.name, price: product.price } },
+    });
+
     return NextResponse.json({
       success: true,
       data: product,
       message: "Service updated successfully",
     });
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message || "Failed to update product" },
-      { status: 400 },
-    );
+  } catch (error) {
+    return handleAPIError(error);
   }
 }
 
@@ -82,10 +85,9 @@ export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const denied = await adminGuardResponse();
-  if (denied) return denied;
-
   try {
+    const { user } = await requireAdmin();
+
     const { id } = await params;
     const productId = Number(id);
 
@@ -98,14 +100,20 @@ export async function DELETE(
 
     await productService.softDeleteProduct(productId);
 
+    await logAudit({
+      userId: user.id,
+      userEmail: user.email ?? "",
+      userRole: user.role,
+      action: "PRODUCT_DELETED",
+      entity: "Product",
+      entityId: String(productId),
+    });
+
     return NextResponse.json({
       success: true,
       message: "Service deleted successfully",
     });
-  } catch (error: any) {
-    return NextResponse.json(
-      { error: error.message || "Failed to delete product" },
-      { status: 400 },
-    );
+  } catch (error) {
+    return handleAPIError(error);
   }
 }
