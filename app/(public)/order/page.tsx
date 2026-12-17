@@ -1,9 +1,10 @@
 // app/(public)/order/page.tsx
 import { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import OrderForm from "./components/OrderForm";
-import { Package, Loader2 } from "lucide-react";
+import { Package } from "lucide-react";
 import { getT } from "@/lib/i18n/server";
 import {
   getBusinessConfig,
@@ -156,13 +157,13 @@ function PaymentConfigErrorState({
         <p className="text-body text-muted-foreground mb-4">
           {t("Metode pembayaran belum dikonfigurasi, jadi pesanan belum bisa dibuat. Silakan hubungi admin Crazwash.")}
         </p>
-        <a
+        <Link
           href="/"
           className="inline-block px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold
                    hover:opacity-90 transition-opacity"
         >
           {t("Kembali ke Home")}
-        </a>
+        </Link>
       </div>
     </div>
   );

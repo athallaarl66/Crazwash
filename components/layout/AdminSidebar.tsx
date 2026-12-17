@@ -12,12 +12,13 @@ import {
   Users,
   LogOut,
   X,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Loader2 } from "lucide-react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import type { Translate } from "@/lib/i18n";
 
 const menuItems = [
   { title: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
@@ -31,36 +32,22 @@ interface AdminSidebarProps {
   setIsMobileOpen: (open: boolean) => void;
 }
 
-export function AdminSidebar({
-  isMobileOpen,
-  setIsMobileOpen,
-}: AdminSidebarProps) {
-  const pathname = usePathname();
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const { t } = useLocale();
+interface SidebarContentProps {
+  pathname: string;
+  t: Translate;
+  isLoggingOut: boolean;
+  onClose: () => void;
+  onLogout: () => void;
+}
 
-  useEffect(() => {
-    setIsMobileOpen(false);
-  }, [pathname, setIsMobileOpen]);
-
-  useEffect(() => {
-    document.body.style.overflow = isMobileOpen ? "hidden" : "unset";
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isMobileOpen]);
-
-  const handleLogout = async () => {
-    setIsLoggingOut(true);
-    try {
-      await signOut({ callbackUrl: "/auth/login" });
-    } catch (error) {
-      console.error("Logout error:", error);
-      setIsLoggingOut(false);
-    }
-  };
-
-  const SidebarContent = () => (
+function SidebarContent({
+  pathname,
+  t,
+  isLoggingOut,
+  onClose,
+  onLogout,
+}: SidebarContentProps) {
+  return (
     <>
       <div className="flex h-16 items-center border-b border-border px-6 justify-between bg-card">
         <Link href="/admin/dashboard" className="flex items-center space-x-2">
@@ -74,7 +61,7 @@ export function AdminSidebar({
         </Link>
 
         <button
-          onClick={() => setIsMobileOpen(false)}
+          onClick={onClose}
           className="lg:hidden p-2 hover:bg-muted rounded-lg transition-colors"
           aria-label="Close menu"
         >
@@ -120,7 +107,7 @@ export function AdminSidebar({
         <Button
           variant="ghost"
           size="sm"
-          onClick={handleLogout}
+          onClick={onLogout}
           disabled={isLoggingOut}
           className="w-full justify-start cursor-pointer text-destructive hover:text-destructive hover:bg-destructive/10 disabled:opacity-50"
         >
@@ -134,11 +121,51 @@ export function AdminSidebar({
       </div>
     </>
   );
+}
+
+export function AdminSidebar({
+  isMobileOpen,
+  setIsMobileOpen,
+}: AdminSidebarProps) {
+  const pathname = usePathname();
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const { t } = useLocale();
+
+  useEffect(() => {
+    setIsMobileOpen(false);
+  }, [pathname, setIsMobileOpen]);
+
+  useEffect(() => {
+    document.body.style.overflow = isMobileOpen ? "hidden" : "unset";
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isMobileOpen]);
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    try {
+      await signOut({ callbackUrl: "/auth/login" });
+    } catch (error) {
+      console.error("Logout error:", error);
+      setIsLoggingOut(false);
+    }
+  };
+
+  const content = (
+    <SidebarContent
+      pathname={pathname}
+      t={t}
+      isLoggingOut={isLoggingOut}
+      onClose={() => setIsMobileOpen(false)}
+      onLogout={handleLogout}
+    />
+  );
 
   return (
     <>
       <aside className="hidden lg:flex fixed left-0 top-0 z-40 h-screen w-64 border-r border-border bg-card flex-col shadow-soft">
-        <SidebarContent />
+        {content}
       </aside>
 
       <AnimatePresence>
@@ -159,7 +186,7 @@ export function AdminSidebar({
               exit={{ x: -280 }}
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
             >
-              <SidebarContent />
+              {content}
             </motion.aside>
           </>
         )}
