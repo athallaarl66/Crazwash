@@ -306,6 +306,9 @@ export const enAdmin: Record<string, string> = {
   "Halaman Tidak Ditemukan": "Page Not Found",
   "Alamat yang kamu buka tidak tersedia atau sudah dipindahkan.":
     "The address you opened is unavailable or has been moved.",
+  "Perlu ditangani": "Needs attention",
+  "Bukti bayar menunggu cek": "Payment proof to verify",
+  "Pickup hari ini": "Pickup today",
   "Pilih kategori yang paling sesuai untuk layanan ini":
     "Pick the category that fits this service best",
   "Harga yang ditampilkan ke pelanggan": "Price shown to customers",

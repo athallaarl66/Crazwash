@@ -1,7 +1,7 @@
 // app/admin/dashboard/page.tsx
 "use client";
 
-import { useEffect, useState, Suspense, lazy } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import {
   Calendar,
   Wallet,
@@ -29,6 +29,7 @@ import { formatCurrency } from "@/lib/utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { FadeIn } from "@/components/motion/FadeIn";
+import Link from "next/link";
 
 // Lazy load heavy charts
 const RevenueChart = lazy(() => import("./components/RevenueChart"));
@@ -62,6 +63,12 @@ interface DashboardData {
     revenueTrends: { month: string; revenue: number }[];
     statusDistribution: { status: string; count: number }[];
   };
+  alerts?: {
+    pending: number;
+    unpaidWithProof: number;
+    ready: number;
+    pickupToday: number;
+  };
   topProducts: {
     name: string;
     category: string;
@@ -71,6 +78,34 @@ interface DashboardData {
   }[];
 }
 
+function QueueCard({
+  href,
+  label,
+  count,
+}: {
+  href: string;
+  label: string;
+  count: number;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`flex items-center justify-between gap-3 rounded-lg border p-4 transition-colors hover:border-primary ${
+        count > 0
+          ? "border-primary/40 bg-primary/5 text-foreground"
+          : "border-border bg-card text-muted-foreground"
+      }`}
+    >
+      <span className="text-body font-medium">{label}</span>
+      <span
+        className={`text-h4 font-bold ${count > 0 ? "text-primary" : "text-muted-foreground"}`}
+      >
+        {count}
+      </span>
+    </Link>
+  );
+}
+
 export default function DashboardPage() {
   const { t } = useLocale();
   const [data, setData] = useState<DashboardData | null>(null);
@@ -78,11 +113,7 @@ export default function DashboardPage() {
   const [error, setError] = useState<string | null>(null);
   const [range, setRange] = useState("30d");
 
-  useEffect(() => {
-    load();
-  }, [range]);
-
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -95,7 +126,11 @@ export default function DashboardPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [range]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   if (loading) {
     return (
@@ -172,6 +207,34 @@ export default function DashboardPage() {
           </Select>
         </div>
       </div>
+
+      {data.alerts && (
+        <section className="space-y-3">
+          <h2 className="text-h5 text-foreground">{t("Perlu ditangani")}</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <QueueCard
+              href="/admin/orders?payment=UNPAID"
+              label={t("Bukti bayar menunggu cek")}
+              count={data.alerts.unpaidWithProof}
+            />
+            <QueueCard
+              href="/admin/orders?status=PENDING"
+              label={t("Menunggu")}
+              count={data.alerts.pending}
+            />
+            <QueueCard
+              href="/admin/orders?status=READY"
+              label={t("Siap Diambil")}
+              count={data.alerts.ready}
+            />
+            <QueueCard
+              href="/admin/orders?status=CONFIRMED"
+              label={t("Pickup hari ini")}
+              count={data.alerts.pickupToday}
+            />
+          </div>
+        </section>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard

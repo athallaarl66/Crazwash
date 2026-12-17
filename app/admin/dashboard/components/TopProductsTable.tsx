@@ -76,7 +76,7 @@ export default function TopProducts({ data, loading = false }: Props) {
             {/* LEFT - Product Info */}
             <div className="space-y-2 flex-1">
               <div className="flex items-center gap-2">
-                <div className="flex items-center justify-center w-8 h-8 rounded-full bg-chart-1 text-primary font-bold text-body-sm">
+                <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground font-bold text-body-sm">
                   {" "}
                   {index + 1}
                 </div>
