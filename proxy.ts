@@ -17,14 +17,18 @@ export async function proxy(req: NextRequest) {
     req,
     secret: process.env.NEXTAUTH_SECRET,
   });
+  // A revoked token (password changed, account disabled/removed) carries
+  // `invalid: true` and must not count as a session, otherwise /auth/login
+  // would bounce the visitor into /admin and back forever.
+  const signedIn = !!token && token.invalid !== true;
 
-  if (pathname.startsWith("/admin") && !token) {
+  if (pathname.startsWith("/admin") && !signedIn) {
     return NextResponse.redirect(new URL("/auth/login", req.url));
   }
 
   // Signed-in visitors have no reason to see the sign-in form. The matcher below
   // covers this path, so the branch is reachable.
-  if (pathname.startsWith("/auth/login") && token) {
+  if (pathname.startsWith("/auth/login") && signedIn) {
     return NextResponse.redirect(new URL("/admin/dashboard", req.url));
   }
 

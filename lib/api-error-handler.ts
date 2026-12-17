@@ -192,7 +192,8 @@ export function noContentResponse(): NextResponse {
 export async function requireAuth() {
   const session = await getServerSession(authOptions);
 
-  if (!session) {
+  // A revoked token carries no id, so it is treated as no session at all.
+  if (!session?.user?.id) {
     throw httpError("Unauthorized", 401);
   }
 

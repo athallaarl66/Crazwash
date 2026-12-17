@@ -8,6 +8,7 @@ declare module "next-auth" {
     email: string | null;
     name: string;
     role: Role;
+    passwordChangedAt?: Date | string;
   }
 
   interface Session {
@@ -24,5 +25,9 @@ declare module "next-auth/jwt" {
   interface JWT {
     id: string;
     role: Role;
+    /** passwordChangedAt at sign-in; a different DB value revokes the token. */
+    pwAt?: string | null;
+    /** Set when the stored account changed; no identity is exposed. */
+    invalid?: boolean;
   }
 }
