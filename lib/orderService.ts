@@ -65,6 +65,19 @@ export type OrderWithServices = Omit<Order, "totalPrice"> & {
 export async function createOrder(
   input: CreateOrderInput,
 ): Promise<OrderWithServices> {
+  for (const item of input.services) {
+    if (
+      !Number.isInteger(item.serviceId) ||
+      item.serviceId <= 0 ||
+      !Number.isInteger(item.shoesQty) ||
+      item.shoesQty < 1
+    ) {
+      throw new InvalidServiceSelectionError(
+        "Service id and quantity must be positive integers",
+      );
+    }
+  }
+
   const productIds = input.services.map((s) => s.serviceId);
 
   const products = await prisma.product.findMany({

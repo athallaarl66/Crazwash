@@ -159,7 +159,6 @@ Crazwash/
 │   └── README.md                        # stale in-repo note (see section 12)
 ├── scripts/
 │   ├── check-business-config.ts         # build-time gate for the business configuration
-│   └── generate-admin.js                # admin credential generation helper
 ├── tests/                               # node:test suites (20 tests)
 │   ├── business-config.test.ts
 │   ├── payment-step.test.tsx

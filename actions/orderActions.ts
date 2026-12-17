@@ -208,7 +208,7 @@ export async function createOrderAction(formData: FormData): Promise<{
     console.error("❌ Create Order Error:", error);
     return {
       success: false,
-      error: error.message || "Gagal membuat pesanan. Silakan coba lagi.",
+      error: "Gagal membuat pesanan. Silakan coba lagi.",
     };
   }
 }

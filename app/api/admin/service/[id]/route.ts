@@ -60,8 +60,8 @@ export async function PATCH(
 
     const body = await req.json();
     const product = await productService.updateProduct({
-      id: productId,
       ...body,
+      id: productId,
     });
 
     return NextResponse.json({

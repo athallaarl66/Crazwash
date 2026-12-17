@@ -21,7 +21,7 @@ export async function updateOrderStatusAction(
     return { success: true };
   } catch (err: any) {
     console.error("Failed to update order status:", err);
-    return { success: false, error: err.message };
+    return { success: false, error: "Gagal update status" };
   }
 }
 
@@ -43,7 +43,7 @@ export async function updatePaymentStatusAction(
     return { success: true };
   } catch (err: any) {
     console.error("Failed to update payment status:", err);
-    return { success: false, error: err.message };
+    return { success: false, error: "Gagal update status pembayaran" };
   }
 }
 

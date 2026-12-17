@@ -123,3 +123,45 @@ test(
     }
   },
 );
+
+test(
+  "a non-positive quantity is rejected before any row is written",
+  {
+    skip: database
+      ? false
+      : "DATABASE_URL is not set: the order-creation path is not exercised here",
+  },
+  async () => {
+    const { prisma } = await import("../lib/prisma");
+    const { createOrder, InvalidServiceSelectionError } = await import(
+      "../lib/orderService"
+    );
+
+    try {
+      const service = await prisma.product.findFirst({
+        where: { isActive: true, deletedAt: null },
+        orderBy: { id: "asc" },
+      });
+      assert.ok(service, "the database has no active service to order");
+
+      for (const shoesQty of [0, -2, 1.5, Number.NaN]) {
+        await assert.rejects(
+          createOrder({
+            customerName: "Verify Quantity Guard",
+            customerPhone: "081200000002",
+            address: "Jl. Verification No. 2",
+            services: [{ serviceId: service.id, shoesQty }],
+          }),
+          InvalidServiceSelectionError,
+        );
+      }
+
+      const leaked = await prisma.order.count({
+        where: { customerPhone: "081200000002" },
+      });
+      assert.equal(leaked, 0, "a rejected order still reached the database");
+    } finally {
+      await prisma.$disconnect();
+    }
+  },
+);

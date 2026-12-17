@@ -79,6 +79,7 @@ export async function getCustomersSummary(): Promise<CustomerSummary[]> {
   const users = await prisma.user.findMany({
     where: {
       role: "CUSTOMER",
+      deletedAt: null,
     },
     select: {
       id: true,
