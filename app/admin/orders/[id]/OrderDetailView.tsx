@@ -8,7 +8,9 @@ import { formatCurrency, formatDate, formatDateTime } from "@/lib/utils";
 import type { OrderWithServices } from "@/lib/orderService";
 import OrderStatusBadge from "../components/OrderStatusBadge";
 import PaymentStatusBadge from "../components/PaymentStatusBadge";
+import OrderNotesForm from "./OrderNotesForm";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { FadeIn } from "@/components/motion/FadeIn";
 
 type StatusHistoryEntry = {
   status?: string;
@@ -43,11 +45,10 @@ export default function OrderDetailView({
 }) {
   const { t } = useLocale();
   const history = historyEntries(order.statusHistory);
-  const hasNotes = Boolean(order.notes || order.adminNotes);
   const pickupAddress = [order.address, order.city].filter(Boolean).join(", ");
 
   return (
-    <div className="container-custom py-8 space-y-8">
+    <FadeIn className="container-custom py-8 space-y-8">
       <Link
         href="/admin/orders"
         className="inline-flex items-center gap-2 text-body-sm text-muted-foreground hover:text-primary transition-colors"
@@ -134,20 +135,14 @@ export default function OrderDetailView({
           <CardTitle className="text-h4">{t("Catatan")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
-          {hasNotes ? (
-            <>
-              {order.notes && (
-                <Field label={t("Catatan Pelanggan")} value={order.notes} />
-              )}
-              {order.adminNotes && (
-                <Field label={t("Catatan Internal")} value={order.adminNotes} />
-              )}
-            </>
-          ) : (
-            <p className="text-body-sm text-muted-foreground">
-              {t("Tidak ada catatan pelanggan maupun catatan internal untuk pesanan ini.")}
-            </p>
+          {order.notes && (
+            <Field label={t("Catatan Pelanggan")} value={order.notes} />
           )}
+          <OrderNotesForm
+            orderId={order.id}
+            adminNotes={order.adminNotes}
+            paymentProof={order.paymentProof}
+          />
         </CardContent>
       </Card>
 
@@ -223,6 +218,6 @@ export default function OrderDetailView({
       <div className="flex justify-end text-h4 font-bold text-primary">
         {t("Total")}: {formatCurrency(order.totalPrice)}
       </div>
-    </div>
+    </FadeIn>
   );
 }

@@ -66,3 +66,46 @@ export async function markAsPaidAction(orderId: number) {
 export async function markAsUnpaidAction(orderId: number) {
   return updatePaymentStatusAction(orderId, "UNPAID");
 }
+
+const NOTES_MAX = 1000;
+const PROOF_MAX = 500;
+
+/** Operator-maintained fields: internal note and the payment-proof reference. */
+export async function updateOrderNotesAction(
+  orderId: number,
+  input: { adminNotes: string; paymentProof: string },
+) {
+  const unauthorized = await adminGuardResult();
+  if (unauthorized) return unauthorized;
+
+  if (!Number.isInteger(orderId) || orderId <= 0) {
+    return { success: false, error: "Invalid order" };
+  }
+
+  const adminNotes = (input?.adminNotes ?? "").trim();
+  const paymentProof = (input?.paymentProof ?? "").trim();
+
+  if (adminNotes.length > NOTES_MAX) {
+    return { success: false, error: `Internal note is limited to ${NOTES_MAX} characters` };
+  }
+  if (paymentProof.length > PROOF_MAX) {
+    return { success: false, error: `Payment proof reference is limited to ${PROOF_MAX} characters` };
+  }
+
+  try {
+    await prisma.order.update({
+      where: { id: orderId },
+      data: {
+        adminNotes: adminNotes || null,
+        paymentProof: paymentProof || null,
+      },
+    });
+
+    revalidatePath("/admin/orders");
+    revalidatePath(`/admin/orders/${orderId}`);
+    return { success: true };
+  } catch (err) {
+    console.error("Failed to update order notes:", err);
+    return { success: false, error: "Failed to save order notes" };
+  }
+}

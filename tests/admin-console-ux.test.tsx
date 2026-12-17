@@ -261,9 +261,11 @@ test("order detail shows the fulfilment fields and degrades without notes or pro
 
   const degraded = renderDetail(sparse);
 
-  assert.ok(!degraded.includes("Catatan Internal"));
+  // The internal note and payment-proof reference are editable from the detail
+  // view, so their fields render even when empty; the customer note stays hidden.
+  assert.ok(degraded.includes("Catatan Internal"));
+  assert.ok(degraded.includes("Simpan Catatan"));
   assert.ok(!degraded.includes("Catatan Pelanggan"));
-  assert.ok(degraded.includes("Tidak ada catatan pelanggan"));
   assert.ok(degraded.includes("Belum dijadwalkan"));
   assert.ok(degraded.includes("Belum diunggah"));
   assert.ok(degraded.includes("Belum ada riwayat status"));

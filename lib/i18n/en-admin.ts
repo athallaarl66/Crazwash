@@ -291,4 +291,11 @@ export const enAdmin: Record<string, string> = {
   "{growth}% vs periode sebelumnya": "{growth}% vs previous period",
   "{orders} order • {shoes} sepatu dicuci": "{orders} orders • {shoes} shoes cleaned",
   Cari: "Search",
+  "Catatan pesanan disimpan": "Order notes saved",
+  "Gagal menyimpan catatan: {error}": "Failed to save notes: {error}",
+  "Gagal menyimpan catatan": "Failed to save notes",
+  "Catatan untuk operator, tidak terlihat oleh pelanggan":
+    "Operator-only note, hidden from the customer",
+  "Tautan atau referensi bukti transfer": "Transfer proof link or reference",
+  "Simpan Catatan": "Save Notes",
 };
