@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { OrderWithServices } from "@/lib/orderService";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { FadeIn } from "@/components/motion/FadeIn";
 
 export default function OrdersClient({
   orders,
@@ -28,7 +29,7 @@ export default function OrdersClient({
   }
 
   return (
-    <div className="space-y-6">
+    <FadeIn className="space-y-6">
       <OrderFilters />
 
       <OrdersTable orders={orders} />
@@ -54,6 +55,6 @@ export default function OrdersClient({
           {t("Next")}
         </Button>
       </div>
-    </div>
+    </FadeIn>
   );
 }

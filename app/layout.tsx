@@ -4,6 +4,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { getLocale } from "@/lib/i18n/server";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -79,7 +80,9 @@ export default async function RootLayout({
       <body
         className={`${plusJakarta.variable} font-sans antialiased min-h-screen bg-background text-foreground`}
       >
-        <LocaleProvider initialLocale={locale}>{children}</LocaleProvider>
+        <LocaleProvider initialLocale={locale}>
+          <MotionProvider>{children}</MotionProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

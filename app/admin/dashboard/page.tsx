@@ -28,6 +28,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency } from "@/lib/utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { FadeIn } from "@/components/motion/FadeIn";
 
 // Lazy load heavy charts
 const RevenueChart = lazy(() => import("./components/RevenueChart"));
@@ -145,7 +146,7 @@ export default function DashboardPage() {
     );
 
   return (
-    <div className="container-custom py-8 space-y-8">
+    <FadeIn className="container-custom py-8 space-y-8">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-h2 text-primary">{t("Dashboard Admin")}</h1>
@@ -244,6 +245,6 @@ export default function DashboardPage() {
         data={data.categoryBreakdown}
         formatCurrency={formatCurrency}
       />
-    </div>
+    </FadeIn>
   );
 }
