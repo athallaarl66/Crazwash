@@ -109,11 +109,11 @@ export default async function ProductDetailPage({
                 {/* NAME & CATEGORY */}
                 <div className="space-y-6">
                   <div>
-                    <label className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
+                    <p className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
                       {" "}
                       {/* Pakai text-caption, text-muted-foreground */}
                       {t("Nama Layanan")}
-                    </label>
+                    </p>
                     <p className="text-h5 text-foreground mt-1">
                       {" "}
                       {/* Pakai text-h5, text-foreground */}
@@ -122,9 +122,9 @@ export default async function ProductDetailPage({
                   </div>
 
                   <div>
-                    <label className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
+                    <p className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
                       {t("Kategori")}
-                    </label>
+                    </p>
                     <div className="mt-2">
                       <Badge
                         variant="outline"
@@ -140,9 +140,9 @@ export default async function ProductDetailPage({
                 {/* PRICE & DURATION */}
                 <div className="space-y-6">
                   <div>
-                    <label className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
+                    <p className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
                       {t("Harga")}
-                    </label>
+                    </p>
                     <div className="flex items-baseline gap-2 mt-1">
                       <span className="text-2xl sm:text-3xl font-bold text-foreground">
                         {" "}
@@ -154,9 +154,9 @@ export default async function ProductDetailPage({
                   </div>
 
                   <div>
-                    <label className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
+                    <p className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
                       {t("Durasi Pengerjaan")}
-                    </label>
+                    </p>
                     <div className="flex items-center gap-3 mt-2">
                       <div className="h-12 w-12 rounded-full bg-muted flex items-center justify-center">
                         {" "}
@@ -183,9 +183,9 @@ export default async function ProductDetailPage({
 
               {/* DESCRIPTION */}
               <div>
-                <label className="text-caption font-semibold text-muted-foreground uppercase tracking-wide mb-3 block">
+                <p className="text-caption font-semibold text-muted-foreground uppercase tracking-wide mb-3 block">
                   {t("Deskripsi Layanan")}
-                </label>
+                </p>
                 <div className="bg-muted rounded-xl p-6 border border-border">
                   {" "}
                   {/* Pakai bg-muted, border-border */}

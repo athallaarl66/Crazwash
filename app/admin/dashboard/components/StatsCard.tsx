@@ -51,12 +51,20 @@ export default function StatCard({
 
         {growth !== undefined && (
           <div className="flex items-center gap-1 text-body-sm mt-2">
-            {growth >= 0 ? (
+            {growth > 0 ? (
               <TrendingUp className="h-4 w-4 text-success" />
-            ) : (
+            ) : growth < 0 ? (
               <TrendingDown className="h-4 w-4 text-destructive" />
-            )}
-            <span className={growth >= 0 ? "text-success" : "text-destructive"}>
+            ) : null}
+            <span
+              className={
+                growth > 0
+                  ? "text-success"
+                  : growth < 0
+                    ? "text-destructive"
+                    : "text-muted-foreground"
+              }
+            >
               {t("{growth}% vs periode sebelumnya", {
                 growth: Math.abs(growth).toFixed(1),
               })}

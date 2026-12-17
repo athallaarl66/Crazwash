@@ -313,4 +313,5 @@ export const enAdmin: Record<string, string> = {
     "Pick the category that fits this service best",
   "Harga yang ditampilkan ke pelanggan": "Price shown to customers",
   "Tampilkan lagi ke pelanggan": "Show to customers again",
+  "Belum ada penjualan pada periode ini": "No sales in this period yet",
 };

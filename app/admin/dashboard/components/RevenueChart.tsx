@@ -39,6 +39,7 @@ export default function RevenueChart({
   }
 
   const isEmpty = data.length === 0;
+  const hasRevenue = data.some((point) => point.revenue > 0);
   const maxRevenue = isEmpty ? 0 : Math.max(...data.map((d) => d.revenue));
   // Y-axis ceiling: 30% di atas max, dibulatkan ke 10rb terdekat
   const yMax =
@@ -59,9 +60,9 @@ export default function RevenueChart({
         </CardTitle>
       </CardHeader>
       <CardContent>
-        {isEmpty ? (
+        {isEmpty || !hasRevenue ? (
           <p className="text-muted-foreground text-center py-8 text-body">
-            {t("Belum ada data")}
+            {t("Belum ada penjualan pada periode ini")}
           </p>
         ) : (
           <ResponsiveContainer width="100%" height={300}>
