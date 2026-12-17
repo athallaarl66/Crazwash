@@ -290,7 +290,12 @@ export const enAdmin: Record<string, string> = {
   "{count} service(s)": "{count} service(s)",
   "{growth}% vs periode sebelumnya": "{growth}% vs previous period",
   "{orders} order • {shoes} sepatu dicuci": "{orders} orders • {shoes} shoes cleaned",
+  // Customers / service pagination, order notes, error and not-found states.
   Cari: "Search",
+  "Muat ulang halaman. Kalau masih gagal, periksa koneksi database lalu coba lagi.":
+    "Reload the page. If it still fails, check the database connection and try again.",
+  "Terjadi kesalahan di halaman admin": "Something went wrong in the admin console",
+  "Coba Lagi": "Try Again",
   "Catatan pesanan disimpan": "Order notes saved",
   "Gagal menyimpan catatan: {error}": "Failed to save notes: {error}",
   "Gagal menyimpan catatan": "Failed to save notes",
@@ -298,4 +303,7 @@ export const enAdmin: Record<string, string> = {
     "Operator-only note, hidden from the customer",
   "Tautan atau referensi bukti transfer": "Transfer proof link or reference",
   "Simpan Catatan": "Save Notes",
+  "Halaman Tidak Ditemukan": "Page Not Found",
+  "Alamat yang kamu buka tidak tersedia atau sudah dipindahkan.":
+    "The address you opened is unavailable or has been moved.",
 };
