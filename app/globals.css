@@ -10,41 +10,66 @@
 
     /* Color palette - Navy Blue & Teal Theme */
     --background: #ededce;
+    --background-rgb: 237 237 206;
     --foreground: #0c2c55;
+    --foreground-rgb: 12 44 85;
 
     --primary: #0c2c55;
+    --primary-rgb: 12 44 85;
     --primary-foreground: #ffffff;
+    --primary-foreground-rgb: 255 255 255;
 
     --secondary: #629fad;
+    --secondary-rgb: 98 159 173;
     --secondary-foreground: #ffffff;
+    --secondary-foreground-rgb: 255 255 255;
 
     --accent: #296374;
+    --accent-rgb: 41 99 116;
     --accent-foreground: #ffffff;
+    --accent-foreground-rgb: 255 255 255;
 
     --card: #ffffff;
+    --card-rgb: 255 255 255;
     --card-foreground: #0c2c55;
+    --card-foreground-rgb: 12 44 85;
 
     --popover: #ffffff;
+    --popover-rgb: 255 255 255;
     --popover-foreground: #0c2c55;
+    --popover-foreground-rgb: 12 44 85;
 
     --muted: #f5f5e6;
+    --muted-rgb: 245 245 230;
     --muted-foreground: #5f6c7a;
+    --muted-foreground-rgb: 95 108 122;
 
     --destructive: #b91c1c;
+    --destructive-rgb: 185 28 28;
     --destructive-foreground: #ffffff;
+    --destructive-foreground-rgb: 255 255 255;
 
     --success: #047857;
+    --success-rgb: 4 120 87;
     --success-foreground: #ffffff;
+    --success-foreground-rgb: 255 255 255;
 
     --warning: #92400e;
+    --warning-rgb: 146 64 14;
     --warning-foreground: #ffffff;
+    --warning-foreground-rgb: 255 255 255;
 
     --info: #1d4ed8;
+    --info-rgb: 29 78 216;
     --info-foreground: #ffffff;
+    --info-foreground-rgb: 255 255 255;
 
     --border: #e5e7eb;
+    --border-rgb: 229 231 235;
     --input: #e5e7eb;
+    --input-rgb: 229 231 235;
     --ring: #296374;
+    --ring-rgb: 41 99 116;
 
     /* Shadow tokens */
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -53,11 +78,20 @@
     --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
 
     /* Chart colors */
+    /* Accent that keeps >=4.5:1 when placed on the navy primary surface. */
+    --highlight: #a7d8e4;
+    --highlight-rgb: 167 216 228;
+
     --chart-1: #0c2c55;
+    --chart-1-rgb: 12 44 85;
     --chart-2: #629fad;
+    --chart-2-rgb: 98 159 173;
     --chart-3: #296374;
+    --chart-3-rgb: 41 99 116;
     --chart-4: #f5b041;
+    --chart-4-rgb: 245 176 65;
     --chart-5: #e67e22;
+    --chart-5-rgb: 230 126 34;
   }
 
   /* ================= BASE STYLES ================= */

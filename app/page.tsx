@@ -62,12 +62,12 @@ export default async function LandingPage() {
 
           <h1 className="text-h1 mb-6 animate-fade-in">
             {t("Bikin Sepatu & Tas")}
-            <span className="block text-secondary mt-2">
+            <span className="block text-highlight mt-2">
               {t("Kembali Seperti Baru")}
             </span>
           </h1>
 
-          <p className="text-body-lg opacity-90 mb-10 max-w-2xl mx-auto">
+          <p className="text-body md:text-body-lg opacity-90 mb-8 max-w-2xl mx-auto">
             {t("Deep clean profesional + pickup delivery terpercaya.")}
           </p>
 
@@ -90,13 +90,17 @@ export default async function LandingPage() {
             
             </Link>
           </Button>
+
+          <p className="text-body-sm text-primary-foreground/80 mt-6">
+            {t("Pickup & delivery Bandung Timur • pengerjaan 1-3 hari kerja")}
+          </p>
         </div>
       </section>
 
       {/* ================= PRICE LIST ================= */}
       <section className="py-16 lg:py-20">
-        <div className="container-custom mx-auto max-w-4xl">
-          <h2 className="text-h2 mb-10 text-center">{t("Price List")}</h2>
+        <div className="container-custom mx-auto max-w-5xl">
+          <h2 className="text-h2 mb-10 text-center">{t("Daftar Harga")}</h2>
 
           {groups.length === 0 ? (
             <p className="text-center text-body text-muted-foreground">
@@ -137,6 +141,12 @@ export default async function LandingPage() {
                       </div>
                     ))}
                   </div>
+                  <Link
+                    href="/order"
+                    className="mt-4 inline-flex text-body-sm font-semibold text-primary hover:text-accent transition-colors"
+                  >
+                    {t("Pesan layanan ini")}
+                  </Link>
                 </div>
               ))}
             </div>

@@ -192,4 +192,7 @@ export const enPublic: Record<string, string> = {
   "Atas Nama": "Account Holder",
   Salin: "Copy",
   Tersalin: "Copied",
+  "Pickup & delivery Bandung Timur • pengerjaan 1-3 hari kerja":
+    "Bandung Timur pickup & delivery • 1-3 working days",
+  "Pesan layanan ini": "Order this service",
 };

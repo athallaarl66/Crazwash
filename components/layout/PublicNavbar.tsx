@@ -6,12 +6,16 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 
 export function PublicNavbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const active = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
   const { t } = useLocale();
 
   return (
@@ -37,13 +41,15 @@ export function PublicNavbar() {
           <div className="hidden md:flex items-center gap-8">
             <Link
               href="/"
-              className="text-body font-medium text-card-foreground hover:text-accent transition-colors"
+              aria-current={active("/") ? "page" : undefined}
+              className={`text-body font-medium hover:text-accent transition-colors ${active("/") ? "text-primary underline underline-offset-8" : "text-card-foreground"}`}
             >
               Home
             </Link>
             <Link
               href="/services"
-              className="text-body font-medium text-card-foreground hover:text-accent transition-colors"
+              aria-current={active("/services") ? "page" : undefined}
+              className={`text-body font-medium hover:text-accent transition-colors ${active("/services") ? "text-primary underline underline-offset-8" : "text-card-foreground"}`}
             >
               {t("Layanan")}
             </Link>
@@ -57,17 +63,12 @@ export function PublicNavbar() {
               
               </Link>
             </Button>
-            <Button asChild
-                variant="outline"
-                size="sm"
-                className="border-border text-card-foreground hover:bg-muted transition-all duration-300"
-              >
-              <Link href="/auth/login">
-
-                {t("Login Admin")}
-              
-              </Link>
-            </Button>
+            <Link
+              href="/auth/login"
+              className="text-body-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+            >
+              {t("Login Admin")}
+            </Link>
             <LanguageSwitcher />
           </div>
 
