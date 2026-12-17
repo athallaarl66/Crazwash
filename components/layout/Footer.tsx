@@ -115,20 +115,7 @@ export async function Footer() {
               © {currentYear} Crazwash. All rights reserved.
             </p>
 
-            <div className="flex flex-wrap gap-6">
-              <Link
-                href="#"
-                className="text-body-sm text-muted-foreground hover:text-accent transition-colors"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="#"
-                className="text-body-sm text-muted-foreground hover:text-accent transition-colors"
-              >
-                Terms of Service
-              </Link>
-            </div>
+
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation";
 import { getProductById } from "@/lib/productService";
 import { Button } from "@/components/ui/button";
+import ProductStatusToggle from "./ProductStatusToggle";
 import {
   ArrowLeft,
   Edit,
@@ -76,14 +77,12 @@ export default async function ProductDetailPage({
                 {t("Kembali")}
               </Button>
             </Link>
-            <Link href={`/admin/service/${product.id}/edit`}>
-              <Button className="gap-2 bg-primary hover:bg-primary/90">
-                {" "}
-                {/* Pakai bg-primary */}
+            <Button asChild className="gap-2">
+              <Link href={`/admin/service/${product.id}/edit`}>
                 <Edit className="h-4 w-4" />
                 {t("Edit Layanan")}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </div>
@@ -316,51 +315,10 @@ export default async function ProductDetailPage({
               <CardTitle className="text-h5">{t("Aksi Cepat")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <Link
-                href={`/admin/service/${product.id}/edit`}
-                className="block"
-              >
-                <Button
-                  variant="outline"
-                  className="w-full justify-start gap-3 h-12"
-                >
-                  <Edit className="h-4 w-4" />
-                  <div className="text-left">
-                    <p className="font-medium">{t("Edit Layanan")}</p>
-                    <p className="text-caption text-muted-foreground">
-                      {" "}
-                      {/* Pakai text-caption */}
-                      {t("Ubah informasi layanan")}
-                    </p>
-                  </div>
-                </Button>
-              </Link>
-
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-3 h-12"
-              >
-                <Package className="h-4 w-4" />
-                <div className="text-left">
-                  <p className="font-medium">{t("Duplikat Layanan")}</p>
-                  <p className="text-caption text-muted-foreground">
-                    {t("Buat versi baru")}
-                  </p>
-                </div>
-              </Button>
-
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-3 h-12 text-destructive hover:text-destructive hover:bg-destructive/10" // Pakai text-destructive
-              >
-                <XCircle className="h-4 w-4" />
-                <div className="text-left">
-                  <p className="font-medium">{t("Nonaktifkan")}</p>
-                  <p className="text-caption text-muted-foreground">
-                    {t("Sembunyikan dari pelanggan")}
-                  </p>
-                </div>
-              </Button>
+              <ProductStatusToggle
+                productId={product.id}
+                isActive={product.isActive}
+              />
             </CardContent>
           </Card>
 
