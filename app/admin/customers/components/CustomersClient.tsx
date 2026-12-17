@@ -8,12 +8,14 @@ import CustomersTable from "./CustomerTable";
 import { Customer } from "../types";
 import ExportButton from "@/components/ui/export-button";
 import { formatCurrency } from "@/lib/utils";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 export default function CustomersClient({
   customers,
 }: {
   customers: Customer[];
 }) {
+  const { t } = useLocale();
   const [search, setSearch] = useState("");
 
   const filteredCustomers = useMemo(() => {
@@ -33,9 +35,9 @@ export default function CustomersClient({
     <div className="container-custom py-8 space-y-6">
       <div className="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
         <div>
-          <h1 className="text-h2 text-primary">Customers</h1>
+          <h1 className="text-h2 text-primary">{t("Customers")}</h1>
           <p className="text-muted-foreground">
-            Kelola data pelanggan dan riwayat pembelian
+            {t("Kelola data pelanggan dan riwayat pembelian")}
           </p>
         </div>
 
@@ -47,7 +49,7 @@ export default function CustomersClient({
       </div>
 
       <Input
-        placeholder="Cari customer (nama, email, telepon)..."
+        placeholder={t("Cari customer (nama, email, telepon)...")}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         className="max-w-md"
@@ -57,7 +59,7 @@ export default function CustomersClient({
         <Card className="card-custom">
           <CardContent className="pt-6">
             <p className="text-body-sm font-medium text-muted-foreground">
-              Total Customers
+              {t("Total Customers")}
             </p>
             <p className="text-2xl font-bold text-primary">
               {customers.length}
@@ -67,7 +69,7 @@ export default function CustomersClient({
         <Card className="card-custom">
           <CardContent className="pt-6">
             <p className="text-body-sm font-medium text-muted-foreground">
-              Total Orders
+              {t("Total Orders")}
             </p>
             <p className="text-2xl font-bold text-primary">{totalOrders}</p>
           </CardContent>
@@ -75,7 +77,7 @@ export default function CustomersClient({
         <Card className="card-custom">
           <CardContent className="pt-6">
             <p className="text-body-sm font-medium text-muted-foreground">
-              Total Revenue
+              {t("Total Revenue")}
             </p>
             <p className="text-2xl font-bold text-primary">
               {formatCurrency(totalRevenue)}

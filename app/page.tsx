@@ -18,6 +18,7 @@ import {
   ProductCategory,
 } from "@/lib/constants";
 import { formatCurrency } from "@/lib/utils";
+import { getT } from "@/lib/i18n/server";
 
 const CATEGORY_ORDER: ProductCategory[] = [
   ProductCategory.BASIC,
@@ -29,12 +30,13 @@ const CATEGORY_ORDER: ProductCategory[] = [
 /* ================= PAGE ================= */
 
 export default async function LandingPage() {
+  const t = await getT();
   const products = await getActiveProducts();
 
   const groups = CATEGORY_ORDER.map((category) => ({
     category,
-    label: CATEGORY_LABELS[category],
-    description: CATEGORY_DESCRIPTIONS[category],
+    label: t(CATEGORY_LABELS[category]),
+    description: t(CATEGORY_DESCRIPTIONS[category]),
     items: products.filter((product) => product.category === category),
   })).filter((group) => group.items.length > 0);
 
@@ -59,14 +61,14 @@ export default async function LandingPage() {
           </Badge>
 
           <h1 className="text-h1 mb-6 animate-fade-in">
-            Bikin Sepatu & Tas
+            {t("Bikin Sepatu & Tas")}
             <span className="block text-secondary mt-2">
-              Kembali Seperti Baru
+              {t("Kembali Seperti Baru")}
             </span>
           </h1>
 
           <p className="text-body-lg opacity-90 mb-10 max-w-2xl mx-auto">
-            Deep clean profesional + pickup delivery terpercaya.
+            {t("Deep clean profesional + pickup delivery terpercaya.")}
           </p>
 
           <Link href="/order">
@@ -83,7 +85,7 @@ export default async function LandingPage() {
     px-10
   "
             >
-              Pesan Sekarang
+              {t("Pesan Sekarang")}
             </Button>
           </Link>
         </div>
@@ -92,11 +94,11 @@ export default async function LandingPage() {
       {/* ================= PRICE LIST ================= */}
       <section className="py-16 lg:py-20">
         <div className="container-custom mx-auto max-w-4xl">
-          <h2 className="text-h2 mb-10 text-center">Price List</h2>
+          <h2 className="text-h2 mb-10 text-center">{t("Price List")}</h2>
 
           {groups.length === 0 ? (
             <p className="text-center text-body text-muted-foreground">
-              Daftar layanan belum tersedia. Silakan hubungi admin Crazwash.
+              {t("Daftar layanan belum tersedia. Silakan hubungi admin Crazwash.")}
             </p>
           ) : (
             <div className="grid md:grid-cols-2 gap-6">
@@ -153,7 +155,7 @@ export default async function LandingPage() {
     px-10
   "
               >
-                Lihat Layanan{" "}
+                {t("Lihat Layanan")}{" "}
               </Button>
             </Link>
           </div>
@@ -163,14 +165,14 @@ export default async function LandingPage() {
       {/* ================= WHY US ================= */}
       <section className="py-16 lg:py-20 bg-muted">
         <div className="container-custom mx-auto">
-          <h2 className="text-h2 mb-12 text-center">Kenapa Pilih Crazwash?</h2>
+          <h2 className="text-h2 mb-12 text-center">{t("Kenapa Pilih Crazwash?")}</h2>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {[
               {
                 icon: Clock,
-                title: "Cepat & Tepat",
-                desc: "Proses 2-3 hari profesional",
+                title: t("Cepat & Tepat"),
+                desc: t("Proses 2-3 hari profesional"),
                 colorBg: "bg-warning/10",
                 colorText: "text-warning",
                 colorHoverBg: "group-hover:bg-warning",
@@ -178,8 +180,8 @@ export default async function LandingPage() {
               },
               {
                 icon: Shield,
-                title: "Garansi Aman",
-                desc: "Dijamin aman untuk material",
+                title: t("Garansi Aman"),
+                desc: t("Dijamin aman untuk material"),
                 colorBg: "bg-success/10",
                 colorText: "text-success",
                 colorHoverBg: "group-hover:bg-success",
@@ -187,8 +189,8 @@ export default async function LandingPage() {
               },
               {
                 icon: Truck,
-                title: "Pickup Delivery",
-                desc: "Gratis area tertentu",
+                title: t("Pickup Delivery"),
+                desc: t("Gratis area tertentu"),
                 colorBg: "bg-info/10",
                 colorText: "text-info",
                 colorHoverBg: "group-hover:bg-info",
@@ -226,10 +228,10 @@ export default async function LandingPage() {
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-accent/20 rounded-full blur-3xl" />
 
         <div className="relative container-custom mx-auto">
-          <h2 className="text-h2 mb-6">Siap Bikin Barangmu Bersih Lagi?</h2>
+          <h2 className="text-h2 mb-6">{t("Siap Bikin Barangmu Bersih Lagi?")}</h2>
 
           <p className="text-body-lg opacity-90 mb-10 max-w-2xl mx-auto">
-            Kualitas premium, harga UMKM. Gratis pickup untuk area tertentu!
+            {t("Kualitas premium, harga UMKM. Gratis pickup untuk area tertentu!")}
           </p>
 
           <Link href="/order">
@@ -246,12 +248,12 @@ export default async function LandingPage() {
     px-10
   "
             >
-              Pesan Sekarang
+              {t("Pesan Sekarang")}
             </Button>
           </Link>
 
           <div className="mt-10 flex flex-wrap gap-6 justify-center text-body-sm opacity-90">
-            {["100% Aman", "Berpengalaman", "Hasil Maksimal"].map((text, i) => (
+            {[t("100% Aman"), t("Berpengalaman"), t("Hasil Maksimal")].map((text, i) => (
               <span key={i} className="flex items-center gap-2">
                 <CheckCircle className="h-4 w-4" />
                 {text}

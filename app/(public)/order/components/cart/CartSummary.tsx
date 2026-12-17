@@ -4,6 +4,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { formatCurrency } from "@/lib/utils";
 import { ShoppingCart, Trash2, Package } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface CartItem {
   id: number;
@@ -22,6 +23,7 @@ interface CartSummaryProps {
 // Summary only: advancing steps is Step 1's single "Selanjutnya" button, so this
 // panel carries no second checkout affordance.
 function CartSummary({ items, totalPrice, onRemoveItem }: CartSummaryProps) {
+  const { t } = useLocale();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
@@ -37,10 +39,10 @@ function CartSummary({ items, totalPrice, onRemoveItem }: CartSummaryProps) {
           <div className="flex items-center justify-between text-primary-foreground">
             <div className="flex items-center gap-2">
               <ShoppingCart className="h-5 w-5" />
-              <h3 className="text-h5">Keranjang</h3>
+              <h3 className="text-h5">{t("Keranjang")}</h3>
             </div>
             <div className="bg-card text-primary px-3 py-1 rounded-full font-bold text-body-sm">
-              {totalItems} item
+              {t("{count} item", { count: totalItems })}
             </div>
           </div>
         </div>
@@ -53,10 +55,10 @@ function CartSummary({ items, totalPrice, onRemoveItem }: CartSummaryProps) {
                 <Package className="h-8 w-8 text-muted-foreground" />
               </div>
               <p className="text-body font-medium text-card-foreground mb-1">
-                Keranjang masih kosong
+                {t("Keranjang masih kosong")}
               </p>
               <p className="text-body-sm text-muted-foreground">
-                Pilih layanan di sebelah kiri
+                {t("Pilih layanan di sebelah kiri")}
               </p>
             </div>
           ) : (
@@ -75,7 +77,7 @@ function CartSummary({ items, totalPrice, onRemoveItem }: CartSummaryProps) {
                       {/* Delete Button */}
                       <button
                         type="button"
-                        aria-label={`Hapus ${item.name} dari keranjang`}
+                        aria-label={t("Hapus {name} dari keranjang", { name: item.name })}
                         onClick={() => onRemoveItem(item.id)}
                         className="absolute -top-2 -right-2 h-7 w-7 rounded-full bg-destructive
                                  text-destructive-foreground flex items-center justify-center
@@ -116,7 +118,7 @@ function CartSummary({ items, totalPrice, onRemoveItem }: CartSummaryProps) {
               {/* Total Section */}
               <div className="p-4 border-t-2 border-border">
                 <div className="flex justify-between text-body text-muted-foreground">
-                  <span>Subtotal ({totalItems} item)</span>
+                  <span>{t("Subtotal ({count} item)", { count: totalItems })}</span>
                   <span className="font-semibold text-card-foreground">
                     {formatCurrency(totalPrice)}
                   </span>
@@ -124,7 +126,7 @@ function CartSummary({ items, totalPrice, onRemoveItem }: CartSummaryProps) {
 
                 <div className="flex justify-between items-center mt-3 pt-3 border-t border-border">
                   <span className="text-h5 text-card-foreground">
-                    Total Bayar
+                    {t("Total Bayar")}
                   </span>
                   <span className="text-h4 font-bold text-primary tabular-nums">
                     {formatCurrency(totalPrice)}

@@ -14,6 +14,7 @@ import { CartSummary } from "./cart/CartSummary";
 import { MobileCartSheet } from "./cart/MobileCartSheet";
 import type { PaymentDestination } from "@/lib/business-config";
 import type { ProductWithNumericPrice } from "@/lib/productService";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface OrderFormProps {
   products: ProductWithNumericPrice[];
@@ -22,6 +23,7 @@ interface OrderFormProps {
 }
 
 function OrderForm({ products, paymentDestinations }: OrderFormProps) {
+  const { t } = useLocale();
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(1);
   const [quantities, setQuantities] = useState<Record<number, number>>({});
@@ -96,11 +98,11 @@ function OrderForm({ products, paymentDestinations }: OrderFormProps) {
           `/order/success?orderNumber=${encodeURIComponent(result.orderNumber ?? "")}`,
         );
       } else {
-        setError(result.error || "Terjadi kesalahan saat membuat pesanan");
+        setError(result.error || t("Terjadi kesalahan saat membuat pesanan"));
         setLoading(false);
       }
     } catch (err) {
-      setError("Terjadi kesalahan yang tidak terduga. Silakan coba lagi.");
+      setError(t("Terjadi kesalahan yang tidak terduga. Silakan coba lagi."));
       setLoading(false);
     }
   }

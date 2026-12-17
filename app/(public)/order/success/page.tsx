@@ -9,27 +9,31 @@ import { PackageX } from "lucide-react";
 
 import { getOrderByNumber } from "@/lib/orderService";
 import { getBusinessConfig } from "@/lib/business-config";
+import { getT } from "@/lib/i18n/server";
 import SuccessClient from "./SuccessClient";
 
 export const dynamic = "force-dynamic";
 
-function OrderNotFound() {
+function OrderNotFound({
+  t,
+}: {
+  t: Awaited<ReturnType<typeof getT>>;
+}) {
   return (
     <div className="container-custom py-16">
       <div className="max-w-md mx-auto text-center card-custom p-8">
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
           <PackageX className="h-8 w-8 text-destructive" />
         </div>
-        <h1 className="text-h4 mb-2">Pesanan Tidak Ditemukan</h1>
+        <h1 className="text-h4 mb-2">{t("Pesanan Tidak Ditemukan")}</h1>
         <p className="text-body text-muted-foreground mb-4">
-          Kami tidak menemukan pesanan dengan nomor tersebut. Periksa kembali
-          nomor pesanan Anda.
+          {t("Kami tidak menemukan pesanan dengan nomor tersebut. Periksa kembali nomor pesanan Anda.")}
         </p>
         <Link
           href="/"
           className="inline-block px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:opacity-90 transition-opacity"
         >
-          Kembali ke Home
+          {t("Kembali ke Home")}
         </Link>
       </div>
     </div>
@@ -42,11 +46,12 @@ export default async function SuccessPage({
   searchParams: Promise<{ orderNumber?: string }>;
 }) {
   const { orderNumber } = await searchParams;
+  const t = await getT();
 
   const order = orderNumber ? await getOrderByNumber(orderNumber) : null;
 
   if (!order) {
-    return <OrderNotFound />;
+    return <OrderNotFound t={t} />;
   }
 
   // Configuration comes from the environment. A missing contact destination must

@@ -18,6 +18,7 @@ import { Badge } from "@/components/ui/badge";
 import { CATEGORY_LABELS, formatDuration } from "@/lib/constants";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { getT } from "@/lib/i18n/server";
 
 export default async function ProductDetailPage({
   params,
@@ -25,6 +26,7 @@ export default async function ProductDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const t = await getT();
   const productId = parseInt(id);
 
   if (isNaN(productId)) {
@@ -53,7 +55,7 @@ export default async function ProductDetailPage({
           </Link>
           <span>/</span>
           <Link href="/admin/service" className="hover:text-foreground">
-            Layanan
+            {t("Layanan")}
           </Link>
           <span>/</span>
           <span className="font-medium text-foreground">{product.name}</span>
@@ -64,14 +66,14 @@ export default async function ProductDetailPage({
             <h1 className="text-h2 text-primary">{product.name}</h1>{" "}
             {/* Pakai text-h2, text-primary */}
             <p className="text-muted-foreground mt-1">
-              ID: #{product.id} • Detail layanan lengkap
+              {t("ID: #{id} • Detail layanan lengkap", { id: product.id })}
             </p>
           </div>
           <div className="flex gap-3">
             <Link href="/admin/service">
               <Button variant="outline" className="gap-2">
                 <ArrowLeft className="h-4 w-4" />
-                Kembali
+                {t("Kembali")}
               </Button>
             </Link>
             <Link href={`/admin/service/${product.id}/edit`}>
@@ -79,7 +81,7 @@ export default async function ProductDetailPage({
                 {" "}
                 {/* Pakai bg-primary */}
                 <Edit className="h-4 w-4" />
-                Edit Layanan
+                {t("Edit Layanan")}
               </Button>
             </Link>
           </div>
@@ -100,7 +102,7 @@ export default async function ProductDetailPage({
                 {" "}
                 {/* Pakai text-h4 */}
                 <Package className="h-6 w-6 text-primary" />
-                Informasi Layanan
+                {t("Informasi Layanan")}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6">
@@ -111,7 +113,7 @@ export default async function ProductDetailPage({
                     <label className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
                       {" "}
                       {/* Pakai text-caption, text-muted-foreground */}
-                      Nama Layanan
+                      {t("Nama Layanan")}
                     </label>
                     <p className="text-h5 text-foreground mt-1">
                       {" "}
@@ -122,7 +124,7 @@ export default async function ProductDetailPage({
 
                   <div>
                     <label className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
-                      Kategori
+                      {t("Kategori")}
                     </label>
                     <div className="mt-2">
                       <Badge
@@ -130,7 +132,7 @@ export default async function ProductDetailPage({
                         className="px-4 py-2 text-body border-border bg-muted text-foreground" // Pakai text-body, border-border, bg-muted, text-foreground
                       >
                         <Tag className="h-4 w-4 mr-2" />
-                        {CATEGORY_LABELS[product.category]}
+                        {t(CATEGORY_LABELS[product.category])}
                       </Badge>
                     </div>
                   </div>
@@ -140,7 +142,7 @@ export default async function ProductDetailPage({
                 <div className="space-y-6">
                   <div>
                     <label className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
-                      Harga
+                      {t("Harga")}
                     </label>
                     <div className="flex items-baseline gap-2 mt-1">
                       <span className="text-2xl sm:text-3xl font-bold text-foreground">
@@ -148,13 +150,13 @@ export default async function ProductDetailPage({
                         {/* Mobile-first: text-2xl sm:text-3xl */}
                         {formatCurrency(Number(product.price))}
                       </span>
-                      <span className="text-muted-foreground">/ sepatu</span>
+                      <span className="text-muted-foreground">/ {t("sepatu")}</span>
                     </div>
                   </div>
 
                   <div>
                     <label className="text-caption font-semibold text-muted-foreground uppercase tracking-wide">
-                      Durasi Pengerjaan
+                      {t("Durasi Pengerjaan")}
                     </label>
                     <div className="flex items-center gap-3 mt-2">
                       <div className="h-12 w-12 rounded-full bg-muted flex items-center justify-center">
@@ -166,10 +168,10 @@ export default async function ProductDetailPage({
                         <p className="text-xl sm:text-2xl font-bold text-foreground">
                           {" "}
                           {/* Mobile-first */}
-                          {formatDuration(product.duration)}
+                          {t(formatDuration(product.duration))}
                         </p>
                         <p className="text-body-sm text-muted-foreground">
-                          Estimasi waktu pengerjaan
+                          {t("Estimasi waktu pengerjaan")}
                         </p>{" "}
                         {/* Pakai text-body-sm */}
                       </div>
@@ -183,7 +185,7 @@ export default async function ProductDetailPage({
               {/* DESCRIPTION */}
               <div>
                 <label className="text-caption font-semibold text-muted-foreground uppercase tracking-wide mb-3 block">
-                  Deskripsi Layanan
+                  {t("Deskripsi Layanan")}
                 </label>
                 <div className="bg-muted rounded-xl p-6 border border-border">
                   {" "}
@@ -204,12 +206,12 @@ export default async function ProductDetailPage({
                         <Package className="h-6 w-6 text-muted-foreground" />
                       </div>
                       <p className="text-muted-foreground font-medium">
-                        Belum ada deskripsi
+                        {t("Belum ada deskripsi")}
                       </p>
                       <p className="text-body-sm text-muted-foreground mt-1">
                         {" "}
                         {/* Pakai text-body-sm */}
-                        Tambahkan deskripsi untuk layanan ini
+                        {t("Tambahkan deskripsi untuk layanan ini")}
                       </p>
                     </div>
                   )}
@@ -225,7 +227,7 @@ export default async function ProductDetailPage({
                 {" "}
                 {/* Pakai text-h5 */}
                 <Calendar className="h-5 w-5 text-muted-foreground" />
-                Informasi Sistem
+                {t("Informasi Sistem")}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -234,21 +236,21 @@ export default async function ProductDetailPage({
                   {" "}
                   {/* Pakai bg-muted */}
                   <p className="text-body-sm font-medium text-muted-foreground">
-                    Status
+                    {t("Status")}
                   </p>
                   <div className="flex items-center gap-2 mt-2">
                     {product.isActive ? (
                       <>
                         <CheckCircle className="h-5 w-5 text-success" />
                         <span className="font-semibold text-success">
-                          Aktif
+                          {t("Aktif")}
                         </span>
                       </>
                     ) : (
                       <>
                         <XCircle className="h-5 w-5 text-destructive" />
                         <span className="font-semibold text-destructive">
-                          Nonaktif
+                          {t("Nonaktif")}
                         </span>
                       </>
                     )}
@@ -257,14 +259,14 @@ export default async function ProductDetailPage({
                     {" "}
                     {/* Pakai text-caption */}
                     {product.isActive
-                      ? "Ditampilkan ke pelanggan"
-                      : "Tidak ditampilkan"}
+                      ? t("Ditampilkan ke pelanggan")
+                      : t("Tidak ditampilkan")}
                   </p>
                 </div>
 
                 <div className="bg-muted rounded-lg p-4">
                   <p className="text-body-sm font-medium text-muted-foreground">
-                    Dibuat
+                    {t("Dibuat")}
                   </p>
                   <p className="font-semibold text-foreground mt-2">
                     {new Date(product.createdAt).toLocaleDateString("id-ID", {
@@ -284,7 +286,7 @@ export default async function ProductDetailPage({
 
                 <div className="bg-muted rounded-lg p-4">
                   <p className="text-body-sm font-medium text-muted-foreground">
-                    Terakhir Update
+                    {t("Terakhir Update")}
                   </p>
                   <p className="font-semibold text-foreground mt-2">
                     {new Date(product.updatedAt).toLocaleDateString("id-ID", {
@@ -311,7 +313,7 @@ export default async function ProductDetailPage({
           {/* QUICK ACTIONS CARD */}
           <Card className="card-custom">
             <CardHeader>
-              <CardTitle className="text-h5">Aksi Cepat</CardTitle>
+              <CardTitle className="text-h5">{t("Aksi Cepat")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <Link
@@ -324,11 +326,11 @@ export default async function ProductDetailPage({
                 >
                   <Edit className="h-4 w-4" />
                   <div className="text-left">
-                    <p className="font-medium">Edit Layanan</p>
+                    <p className="font-medium">{t("Edit Layanan")}</p>
                     <p className="text-caption text-muted-foreground">
                       {" "}
                       {/* Pakai text-caption */}
-                      Ubah informasi layanan
+                      {t("Ubah informasi layanan")}
                     </p>
                   </div>
                 </Button>
@@ -340,9 +342,9 @@ export default async function ProductDetailPage({
               >
                 <Package className="h-4 w-4" />
                 <div className="text-left">
-                  <p className="font-medium">Duplikat Layanan</p>
+                  <p className="font-medium">{t("Duplikat Layanan")}</p>
                   <p className="text-caption text-muted-foreground">
-                    Buat versi baru
+                    {t("Buat versi baru")}
                   </p>
                 </div>
               </Button>
@@ -353,9 +355,9 @@ export default async function ProductDetailPage({
               >
                 <XCircle className="h-4 w-4" />
                 <div className="text-left">
-                  <p className="font-medium">Nonaktifkan</p>
+                  <p className="font-medium">{t("Nonaktifkan")}</p>
                   <p className="text-caption text-muted-foreground">
-                    Sembunyikan dari pelanggan
+                    {t("Sembunyikan dari pelanggan")}
                   </p>
                 </div>
               </Button>
@@ -379,16 +381,16 @@ export default async function ProductDetailPage({
                 </div>
                 <div>
                   <h3 className="font-semibold text-h5">
-                    {product.isActive ? "Layanan Aktif" : "Layanan Nonaktif"}
+                    {product.isActive ? t("Layanan Aktif") : t("Layanan Nonaktif")}
                   </h3>
                   <p className="text-muted-foreground mt-1">
                     {product.isActive
-                      ? "Layanan ini sedang ditampilkan dan dapat dipesan oleh pelanggan."
-                      : "Layanan ini disembunyikan dan tidak dapat dipesan oleh pelanggan."}
+                      ? t("Layanan ini sedang ditampilkan dan dapat dipesan oleh pelanggan.")
+                      : t("Layanan ini disembunyikan dan tidak dapat dipesan oleh pelanggan.")}
                   </p>
                   <div className="mt-3">
                     <Badge variant={product.isActive ? "default" : "secondary"}>
-                      {product.isActive ? "PUBLIK" : "PRIVATE"}
+                      {product.isActive ? t("PUBLIK") : t("PRIVATE")}
                     </Badge>
                   </div>
                 </div>
@@ -403,7 +405,7 @@ export default async function ProductDetailPage({
             <CardContent className="pt-6">
               <div className="text-center">
                 <p className="text-body-sm font-medium text-muted-foreground uppercase tracking-wide">
-                  ID Layanan
+                  {t("ID Layanan")}
                 </p>
                 <div className="mt-3">
                   <div className="inline-block bg-foreground text-background px-4 py-3 rounded-lg">
@@ -415,7 +417,7 @@ export default async function ProductDetailPage({
                   </div>
                 </div>
                 <p className="text-caption text-muted-foreground mt-3">
-                  Gunakan ID ini untuk referensi internal
+                  {t("Gunakan ID ini untuk referensi internal")}
                 </p>
               </div>
             </CardContent>

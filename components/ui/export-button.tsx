@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { formatCurrency } from "@/lib/utils";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface ExportButtonProps {
   data: any;
@@ -24,6 +25,7 @@ export default function ExportButton({
   type,
 }: ExportButtonProps) {
   const [loading, setLoading] = useState(false);
+  const { t } = useLocale();
 
   const exportToCSV = () => {
     setLoading(true);
@@ -35,11 +37,11 @@ export default function ExportButton({
       switch (type) {
         case "customers":
           headers = [
-            "Nama",
+            t("Nama"),
             "Email",
             "Phone",
-            "Alamat",
-            "Kota",
+            t("Alamat"),
+            t("Kota"),
             "Total Orders",
             "Total Spending",
             "Status",
@@ -63,7 +65,7 @@ export default function ExportButton({
         case "orders":
           headers = [
             "Order Number",
-            "Tanggal",
+            t("Tanggal"),
             "Total",
             "Status",
             "Payment Status",
@@ -84,11 +86,11 @@ export default function ExportButton({
         case "customer-detail":
           headers = ["Field", "Value"];
           rows = [
-            ["Nama", data.customer.name],
+            [t("Nama"), data.customer.name],
             ["Email", data.customer.email || "-"],
             ["Phone", data.customer.phone],
-            ["Alamat", data.customer.address],
-            ["Kota", data.customer.city],
+            [t("Alamat"), data.customer.address],
+            [t("Kota"), data.customer.city],
             ["Total Orders", data.stats.totalOrders],
             ["Total Spending", formatCurrency(data.stats.totalSpending)],
             ["Average Order Value", formatCurrency(data.stats.averageOrderValue)],
@@ -126,7 +128,7 @@ export default function ExportButton({
       URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Export failed:", error);
-      alert("Gagal mengexport data");
+      alert(t("Gagal mengexport data"));
     } finally {
       setLoading(false);
     }
@@ -145,7 +147,7 @@ export default function ExportButton({
       URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Export failed:", error);
-      alert("Gagal mengexport data");
+      alert(t("Gagal mengexport data"));
     } finally {
       setLoading(false);
     }

@@ -16,6 +16,7 @@ import { CategoryTabs } from "../shared/CategoryTabs";
 import { ProductCard } from "../shared/ProductCard";
 import { ArrowRight } from "lucide-react";
 import type { ProductWithNumericPrice } from "@/lib/productService";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface Step1Props {
   products: ProductWithNumericPrice[];
@@ -58,6 +59,7 @@ function Step1ServiceSelection({
   onNext,
   canProceed,
 }: Step1Props) {
+  const { t } = useLocale();
   const [activeCategory, setActiveCategory] = useState("BASIC");
 
   // Group products by category
@@ -81,10 +83,10 @@ function Step1ServiceSelection({
       <Card className="border-2 border-border bg-card text-card-foreground shadow-soft-lg">
         <CardHeader className="p-4 md:p-6">
           <CardTitle className="text-h3 text-card-foreground">
-            Pilih Layanan
+            {t("Pilih Layanan")}
           </CardTitle>
           <CardDescription className="text-body text-muted-foreground">
-            Pilih kategori, lalu tambahkan layanan yang dibutuhkan
+            {t("Pilih kategori, lalu tambahkan layanan yang dibutuhkan")}
           </CardDescription>
         </CardHeader>
         <CardContent className="p-4 md:p-6">
@@ -107,9 +109,9 @@ function Step1ServiceSelection({
                 <div className="p-4 bg-muted rounded-xl border-2 border-border">
                   <p className="text-body text-card-foreground">
                     <strong className="text-primary font-bold">
-                      {config.label}:
+                      {t(config.label)}:
                     </strong>{" "}
-                    {config.description}
+                    {t(config.description)}
                   </p>
                 </div>
 
@@ -129,7 +131,7 @@ function Step1ServiceSelection({
                     productsByCategory[category].length === 0) && (
                     <div className="text-center py-12 text-muted-foreground">
                       <p className="text-body">
-                        Tidak ada layanan di kategori ini
+                        {t("Tidak ada layanan di kategori ini")}
                       </p>
                     </div>
                   )}
@@ -149,7 +151,7 @@ function Step1ServiceSelection({
                        hover:opacity-90 transition-opacity shadow-soft
                        disabled:opacity-50 disabled:cursor-not-allowed w-full md:w-auto"
             >
-              Selanjutnya
+              {t("Selanjutnya")}
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </div>

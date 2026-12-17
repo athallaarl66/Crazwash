@@ -3,6 +3,7 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CreditCard, CheckCircle, Clock, RotateCcw } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface Props {
   data: {
@@ -19,24 +20,25 @@ export default function RevenueBreakdown({
   formatCurrency,
   loading = false,
 }: Props) {
+  const { t } = useLocale();
   const statusConfig: Record<
     string,
     { label: string; icon: React.ReactElement; color: string; bgColor: string }
   > = {
     PAID: {
-      label: "Sudah Dibayar",
+      label: t("Sudah Dibayar"),
       icon: <CheckCircle className="h-5 w-5" />,
       color: "text-success",
       bgColor: "bg-success",
     },
     UNPAID: {
-      label: "Belum Dibayar",
+      label: t("Belum Dibayar"),
       icon: <Clock className="h-5 w-5" />,
       color: "text-warning",
       bgColor: "bg-warning",
     },
     REFUNDED: {
-      label: "Refund",
+      label: t("Refund"),
       icon: <RotateCcw className="h-5 w-5" />,
       color: "text-destructive",
       bgColor: "bg-destructive",
@@ -51,7 +53,7 @@ export default function RevenueBreakdown({
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-h4 text-primary">
             <CreditCard className="h-5 w-5" />
-            Status Pembayaran
+            {t("Status Pembayaran")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -74,12 +76,12 @@ export default function RevenueBreakdown({
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-h4 text-primary">
             <CreditCard className="h-5 w-5" />
-            Status Pembayaran
+            {t("Status Pembayaran")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground text-center py-8 text-body">
-            Belum ada data
+            {t("Belum ada data")}
           </p>
         </CardContent>
       </Card>
@@ -91,7 +93,7 @@ export default function RevenueBreakdown({
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-h4 text-primary">
           <CreditCard className="h-5 w-5" />
-          Status Pembayaran
+          {t("Status Pembayaran")}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -118,7 +120,7 @@ export default function RevenueBreakdown({
                     {formatCurrency(item.amount)}
                   </div>
                   <div className="text-caption text-muted-foreground">
-                    {item.count} order
+                    {t("{count} order", { count: item.count })}
                   </div>
                 </div>
               </div>
@@ -141,7 +143,7 @@ export default function RevenueBreakdown({
         {/* Total */}
         <div className="pt-3 border-t mt-4 border-border">
           <div className="flex items-center justify-between font-bold text-h5 text-primary">
-            <span>Total</span>
+            <span>{t("Total")}</span>
             <span>{formatCurrency(totalAmount)}</span>
           </div>
         </div>

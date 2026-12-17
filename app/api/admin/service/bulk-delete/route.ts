@@ -13,7 +13,7 @@ export async function DELETE(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Layanan berhasil dihapus",
+      message: "Service deleted successfully",
     });
   } catch (error: any) {
     return NextResponse.json(

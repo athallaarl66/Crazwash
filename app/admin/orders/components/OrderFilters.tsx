@@ -17,6 +17,7 @@ import {
   ORDER_STATUS_OPTIONS,
   PAYMENT_STATUS_OPTIONS,
 } from "@/lib/constants";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 // Both option lists come from the canonical definitions in lib/constants.ts, so the
 // filter offers exactly the statuses and payment states the data model defines. The
@@ -32,6 +33,7 @@ const PAYMENT_OPTIONS = [
 ];
 
 export default function OrderFilters() {
+  const { t } = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [searchValue, setSearchValue] = useState(
@@ -72,7 +74,7 @@ export default function OrderFilters() {
         <div className="relative flex-1 max-w-md">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
           <Input
-            placeholder="Cari order ID, nama, atau telepon..."
+            placeholder={t("Cari order ID, nama, atau telepon...")}
             value={searchValue}
             onChange={(e) => handleSearch(e.target.value)}
             className="pl-9"
@@ -82,7 +84,7 @@ export default function OrderFilters() {
         <div className="flex flex-wrap gap-2 items-center">
           <div className="flex items-center gap-2 text-body-sm text-muted-foreground">
             <Filter className="h-4 w-4" />
-            <span>Filter:</span>
+            <span>{t("Filter:")}</span>
           </div>
 
           <Select
@@ -90,12 +92,12 @@ export default function OrderFilters() {
             onValueChange={(value) => updateParam("payment", value)}
           >
             <SelectTrigger className="w-[160px]">
-              <SelectValue placeholder="Pembayaran" />
+              <SelectValue placeholder={t("Pembayaran")} />
             </SelectTrigger>
             <SelectContent>
               {PAYMENT_OPTIONS.map((option) => (
                 <SelectItem key={option.value} value={option.value}>
-                  {option.label}
+                  {t(option.label)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -106,12 +108,12 @@ export default function OrderFilters() {
             onValueChange={(value) => updateParam("status", value)}
           >
             <SelectTrigger className="w-[160px]">
-              <SelectValue placeholder="Status Order" />
+              <SelectValue placeholder={t("Status Order")} />
             </SelectTrigger>
             <SelectContent>
               {STATUS_OPTIONS.map((option) => (
                 <SelectItem key={option.value} value={option.value}>
-                  {option.label}
+                  {t(option.label)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -125,7 +127,7 @@ export default function OrderFilters() {
               className="h-9"
             >
               <FilterX className="h-4 w-4 mr-2" />
-              Clear
+              {t("Clear")}
             </Button>
           )}
         </div>
@@ -136,19 +138,21 @@ export default function OrderFilters() {
           {searchParams.get("search") && (
             <div className="inline-flex items-center gap-1 px-3 py-1 text-caption bg-chart-1/10 text-chart-1 rounded-full">
               <Search className="h-3 w-3" />
-              Search: "{searchParams.get("search")}"
+              {t('Search: "{query}"', {
+                query: searchParams.get("search") ?? "",
+              })}
             </div>
           )}
           {currentPayment && (
             <div className="inline-flex items-center gap-1 px-3 py-1 text-caption bg-success/10 text-success rounded-full">
-              Payment:{" "}
-              {PAYMENT_OPTIONS.find((o) => o.value === currentPayment)?.label}
+              {t("Payment:")}{" "}
+              {t(PAYMENT_OPTIONS.find((o) => o.value === currentPayment)?.label ?? "")}
             </div>
           )}
           {currentStatus && (
             <div className="inline-flex items-center gap-1 px-3 py-1 text-caption bg-chart-2/10 text-chart-2 rounded-full">
-              Status:{" "}
-              {STATUS_OPTIONS.find((o) => o.value === currentStatus)?.label}
+              {t("Status:")}{" "}
+              {t(STATUS_OPTIONS.find((o) => o.value === currentStatus)?.label ?? "")}
             </div>
           )}
         </div>

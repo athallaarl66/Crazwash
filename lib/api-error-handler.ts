@@ -65,7 +65,7 @@ export function handleAPIError(error: unknown): NextResponse<APIErrorResponse> {
     if (error.code === "P2025") {
       return NextResponse.json(
         {
-          error: "Data tidak ditemukan",
+          error: "Data not found",
           code: "NOT_FOUND",
           timestamp,
         },
@@ -76,7 +76,7 @@ export function handleAPIError(error: unknown): NextResponse<APIErrorResponse> {
     if (error.code === "P2003") {
       return NextResponse.json(
         {
-          error: "Data terkait dengan data lain yang masih digunakan",
+          error: "Record is still referenced by other data",
           code: "FOREIGN_KEY_CONSTRAINT",
           timestamp,
         },

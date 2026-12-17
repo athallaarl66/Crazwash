@@ -33,8 +33,10 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import Link from "next/link";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 export default function CreateServicePage() {
+  const { t } = useLocale();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -68,7 +70,7 @@ export default function CreateServicePage() {
 
       // ✅ CHECK: Auth error
       if (response.status === 401) {
-        setError("Session expired. Mengalihkan ke halaman masuk...");
+        setError(t("Session expired. Mengalihkan ke halaman masuk..."));
         setTimeout(() => router.push("/auth/login"), 2000);
         return;
       }
@@ -87,17 +89,17 @@ export default function CreateServicePage() {
       const result = await response.json();
 
       if (result.success) {
-        setSuccess("Layanan berhasil dibuat!");
+        setSuccess(t("Layanan berhasil dibuat!"));
         setTimeout(() => {
           router.push("/admin/service");
           router.refresh();
         }, 1500);
       } else {
-        setError(result.error || "Gagal membuat layanan");
+        setError(result.error || t("Gagal membuat layanan"));
       }
     } catch (err: any) {
       console.error("❌ Create service error:", err);
-      setError(err.message || "Terjadi kesalahan");
+      setError(err.message || t("Terjadi kesalahan"));
     } finally {
       setLoading(false);
     }
@@ -113,25 +115,25 @@ export default function CreateServicePage() {
           </Link>
           <span>/</span>
           <Link href="/admin/service" className="hover:text-gray-700">
-            Layanan
+            {t("Layanan")}
           </Link>
           <span>/</span>
-          <span className="font-medium text-gray-900">Buat Layanan Baru</span>
+          <span className="font-medium text-gray-900">{t("Buat Layanan Baru")}</span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">
-              Buat Layanan Baru
+              {t("Buat Layanan Baru")}
             </h1>
             <p className="text-gray-600 mt-1">
-              Tambahkan layanan cuci sepatu baru ke katalog
+              {t("Tambahkan layanan cuci sepatu baru ke katalog")}
             </p>
           </div>
           <Link href="/admin/service">
             <Button variant="outline" className="gap-2">
               <ArrowLeft className="h-4 w-4" />
-              Kembali
+              {t("Kembali")}
             </Button>
           </Link>
         </div>
@@ -143,7 +145,7 @@ export default function CreateServicePage() {
           <CardHeader className="bg-gradient-to-r from-blue-50 to-white border-b">
             <CardTitle className="flex items-center gap-3 text-2xl">
               <Package className="h-7 w-7 text-blue-600" />
-              Form Layanan Baru
+              {t("Form Layanan Baru")}
             </CardTitle>
           </CardHeader>
 
@@ -171,7 +173,7 @@ export default function CreateServicePage() {
               {/* BASIC INFORMATION */}
               <div className="space-y-6">
                 <h3 className="text-lg font-semibold text-gray-900 border-l-4 border-blue-500 pl-3">
-                  Informasi Dasar
+                  {t("Informasi Dasar")}
                 </h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -181,18 +183,18 @@ export default function CreateServicePage() {
                       htmlFor="name"
                       className="font-semibold flex items-center gap-2"
                     >
-                      <span>Nama Layanan</span>
+                      <span>{t("Nama Layanan")}</span>
                       <span className="text-red-500">*</span>
                     </Label>
                     <Input
                       id="name"
                       name="name"
                       required
-                      placeholder="Contoh: Deep Clean"
+                      placeholder={t("Contoh: Deep Clean")}
                       className="h-12"
                     />
                     <p className="text-sm text-gray-500">
-                      Sesuai dengan katalog (Deep Clean, Leather, Suede, dll)
+                      {t("Sesuai dengan katalog (Deep Clean, Leather, Suede, dll)")}
                     </p>
                   </div>
 
@@ -202,12 +204,12 @@ export default function CreateServicePage() {
                       htmlFor="category"
                       className="font-semibold flex items-center gap-2"
                     >
-                      <span>Kategori</span>
+                      <span>{t("Kategori")}</span>
                       <span className="text-red-500">*</span>
                     </Label>
                     <Select name="category" required>
                       <SelectTrigger className="h-12">
-                        <SelectValue placeholder="Pilih kategori" />
+                        <SelectValue placeholder={t("Pilih kategori")} />
                       </SelectTrigger>
                       <SelectContent>
                         {CATEGORY_OPTIONS.map((option) => (
@@ -218,10 +220,10 @@ export default function CreateServicePage() {
                           >
                             <div className="flex flex-col">
                               <span className="font-medium">
-                                {option.label}
+                                {t(option.label)}
                               </span>
                               <span className="text-xs text-gray-500">
-                                {option.description}
+                                {t(option.description)}
                               </span>
                             </div>
                           </SelectItem>
@@ -237,17 +239,17 @@ export default function CreateServicePage() {
                 {/* DESCRIPTION */}
                 <div className="space-y-3">
                   <Label htmlFor="description" className="font-semibold">
-                    Deskripsi Layanan
+                    {t("Deskripsi Layanan")}
                   </Label>
                   <Textarea
                     id="description"
                     name="description"
                     rows={4}
-                    placeholder="Jelaskan detail layanan, manfaat, dan proses pengerjaan..."
+                    placeholder={t("Jelaskan detail layanan, manfaat, dan proses pengerjaan...")}
                     className="resize-none"
                   />
                   <p className="text-sm text-gray-500">
-                    Deskripsi akan ditampilkan ke pelanggan
+                    {t("Deskripsi akan ditampilkan ke pelanggan")}
                   </p>
                 </div>
               </div>
@@ -255,7 +257,7 @@ export default function CreateServicePage() {
               {/* PRICING & DURATION */}
               <div className="space-y-6">
                 <h3 className="text-lg font-semibold text-gray-900 border-l-4 border-blue-500 pl-3">
-                  Harga & Durasi
+                  {t("Harga & Durasi")}
                 </h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -265,7 +267,7 @@ export default function CreateServicePage() {
                       htmlFor="price"
                       className="font-semibold flex items-center gap-2"
                     >
-                      <span>Harga (Rp)</span>
+                      <span>{t("Harga (Rp)")}</span>
                       <span className="text-red-500">*</span>
                     </Label>
                     <div className="relative">
@@ -284,7 +286,7 @@ export default function CreateServicePage() {
                       />
                     </div>
                     <p className="text-sm text-gray-500">
-                      Sesuai katalog: Deep Clean = 50K, Leather = 60K, dll
+                      {t("Sesuai katalog: Deep Clean = 50K, Leather = 60K, dll")}
                     </p>
                   </div>
 
@@ -294,7 +296,11 @@ export default function CreateServicePage() {
                       htmlFor="duration"
                       className="font-semibold flex items-center gap-2"
                     >
-                      <span>Durasi Pengerjaan ({SERVICE_DURATION_UNIT})</span>
+                      <span>
+                        {t("Durasi Pengerjaan ({unit})", {
+                          unit: SERVICE_DURATION_UNIT,
+                        })}
+                      </span>
                       <span className="text-red-500">*</span>
                     </Label>
                     <Input
@@ -308,7 +314,9 @@ export default function CreateServicePage() {
                       placeholder="3"
                     />
                     <p className="text-sm text-gray-500">
-                      Estimasi waktu pengerjaan ({SERVICE_DURATION_RANGE_LABEL})
+                      {t("Estimasi waktu pengerjaan ({range})", {
+                        range: SERVICE_DURATION_RANGE_LABEL,
+                      })}
                     </p>
                   </div>
                 </div>
@@ -317,16 +325,16 @@ export default function CreateServicePage() {
               {/* STATUS */}
               <div className="space-y-6">
                 <h3 className="text-lg font-semibold text-gray-900 border-l-4 border-blue-500 pl-3">
-                  Status & Visibilitas
+                  {t("Status & Visibilitas")}
                 </h3>
 
                 <div className="flex items-center justify-between p-6 bg-gray-50 rounded-xl border">
                   <div className="space-y-1">
                     <Label htmlFor="isActive" className="font-semibold text-lg">
-                      Aktifkan Layanan
+                      {t("Aktifkan Layanan")}
                     </Label>
                     <p className="text-gray-600">
-                      Tampilkan layanan ini ke pelanggan
+                      {t("Tampilkan layanan ini ke pelanggan")}
                     </p>
                   </div>
                   <Switch
@@ -348,7 +356,7 @@ export default function CreateServicePage() {
                   className="flex-1 h-12 gap-2"
                 >
                   <X className="h-4 w-4" />
-                  Batal
+                  {t("Batal")}
                 </Button>
                 <Button
                   type="submit"
@@ -358,12 +366,12 @@ export default function CreateServicePage() {
                   {loading ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Membuat...
+                      {t("Membuat...")}
                     </>
                   ) : (
                     <>
                       <Save className="h-4 w-4" />
-                      Buat Layanan
+                      {t("Buat Layanan")}
                     </>
                   )}
                 </Button>

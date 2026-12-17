@@ -11,6 +11,7 @@ import {
   ArrowRight,
   Trash2,
 } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface CartItem {
   id: number;
@@ -37,6 +38,7 @@ function MobileCartSheet({
   canCheckout,
   currentStep,
 }: MobileCartSheetProps) {
+  const { t } = useLocale();
   const [isExpanded, setIsExpanded] = useState(false);
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -74,7 +76,7 @@ function MobileCartSheet({
               <div className="flex items-center justify-between text-primary-foreground mb-2">
                 <div className="flex items-center gap-2">
                   <ShoppingCart className="h-5 w-5" />
-                  <h3 className="text-h5">Keranjang Belanja</h3>
+                  <h3 className="text-h5">{t("Keranjang Belanja")}</h3>
                 </div>
                 <button
                   onClick={() => setIsExpanded(false)}
@@ -84,7 +86,7 @@ function MobileCartSheet({
                 </button>
               </div>
               <p className="text-body-sm text-primary-foreground/80">
-                {totalItems} item dipilih
+                {t("{count} item dipilih", { count: totalItems })}
               </p>
             </div>
 
@@ -135,7 +137,7 @@ function MobileCartSheet({
             >
               <div className="flex justify-between items-center mb-3">
                 <span className="text-body font-semibold text-card-foreground">
-                  Total Bayar
+                  {t("Total Bayar")}
                 </span>
                 <span className="text-h3 font-bold text-primary">
                   {formatCurrency(totalPrice)}
@@ -157,7 +159,7 @@ function MobileCartSheet({
                     boxShadow: canCheckout ? "var(--shadow-md)" : "none",
                   }}
                 >
-                  Lanjut ke Checkout
+                  {t("Lanjut ke Checkout")}
                   <ArrowRight className="h-5 w-5" />
                 </button>
               )}
@@ -180,7 +182,7 @@ function MobileCartSheet({
               <div className="flex items-center gap-2">
                 <ShoppingCart className="h-5 w-5" />
                 <span className="text-body-lg font-bold">
-                  {totalItems} item
+                  {t("{count} item", { count: totalItems })}
                 </span>
               </div>
               <ChevronUp className="h-5 w-5" />
@@ -188,7 +190,7 @@ function MobileCartSheet({
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-body-sm text-primary-foreground/80 mb-1">
-                  Total Bayar
+                  {t("Total Bayar")}
                 </p>
                 <p className="text-h3 font-bold">
                   {formatCurrency(totalPrice)}
@@ -206,7 +208,7 @@ function MobileCartSheet({
                            disabled:opacity-50 disabled:cursor-not-allowed"
                   style={{ boxShadow: "var(--shadow-md)" }}
                 >
-                  Lanjut
+                  {t("Lanjut")}
                   <ArrowRight className="h-5 w-5" />
                 </button>
               )}

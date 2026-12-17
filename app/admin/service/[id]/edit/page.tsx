@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link"; // Tambah import Link
 import EditForm from "../EditForm";
+import { getT } from "@/lib/i18n/server";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -12,6 +13,7 @@ interface PageProps {
 
 export default async function EditProductPage({ params }: PageProps) {
   const { id } = await params;
+  const t = await getT();
   const productId = parseInt(id);
 
   if (isNaN(productId)) {
@@ -53,7 +55,7 @@ export default async function EditProductPage({ params }: PageProps) {
           </Link>
           <span>/</span>
           <Link href="/admin/service" className="hover:text-foreground">
-            Layanan
+            {t("Layanan")}
           </Link>
           <span>/</span>
           <Link
@@ -63,7 +65,7 @@ export default async function EditProductPage({ params }: PageProps) {
             {product.name}
           </Link>
           <span>/</span>
-          <span className="font-medium text-foreground">Edit</span>
+          <span className="font-medium text-foreground">{t("Edit")}</span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -71,17 +73,18 @@ export default async function EditProductPage({ params }: PageProps) {
             <h1 className="text-h2 text-primary">
               {" "}
               {/* Pakai text-h2, text-primary */}
-              Edit Layanan: <span className="text-primary">{product.name}</span>
+              {t("Edit Layanan:")}{" "}
+              <span className="text-primary">{product.name}</span>
             </h1>
             <p className="text-muted-foreground mt-1">
-              Perbarui informasi layanan cuci sepatu
+              {t("Perbarui informasi layanan cuci sepatu")}
             </p>
           </div>
           <div className="flex gap-3">
             <Link href={`/admin/service/${product.id}`}>
               <Button variant="outline" className="gap-2">
                 <ArrowLeft className="h-4 w-4" />
-                Kembali
+                {t("Kembali")}
               </Button>
             </Link>
           </div>

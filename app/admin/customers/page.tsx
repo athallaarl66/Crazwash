@@ -3,8 +3,10 @@ import { getCustomersSummary } from "@/lib/customerService";
 import CustomersClient from "./components/CustomersClient";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
+import { getT } from "@/lib/i18n/server";
 
 export default async function CustomersPage() {
+  const t = await getT();
   let customers;
   try {
     customers = await getCustomersSummary();
@@ -14,8 +16,8 @@ export default async function CustomersPage() {
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            Error loading customers:{" "}
-            {error instanceof Error ? error.message : "Unknown error"}
+            {t("Error loading customers:")}{" "}
+            {error instanceof Error ? error.message : t("Unknown error")}
           </AlertDescription>
         </Alert>
       </div>

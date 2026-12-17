@@ -3,6 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, TrendingDown } from "lucide-react";
 import { ReactNode } from "react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface Props {
   title: string;
@@ -21,6 +22,7 @@ export default function StatCard({
   icon,
   variant = "default",
 }: Props) {
+  const { t } = useLocale();
   const iconColors = {
     default: "text-muted-foreground",
     success: "text-success",
@@ -55,7 +57,9 @@ export default function StatCard({
               <TrendingDown className="h-4 w-4 text-destructive" />
             )}
             <span className={growth >= 0 ? "text-success" : "text-destructive"}>
-              {Math.abs(growth).toFixed(1)}% vs periode sebelumnya
+              {t("{growth}% vs periode sebelumnya", {
+                growth: Math.abs(growth).toFixed(1),
+              })}
             </span>
           </div>
         )}

@@ -17,6 +17,7 @@ import {
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { updatePaymentStatusAction } from "../action";
 import { PAYMENT_STATUS_LABELS, PAYMENT_STATUS_COLORS } from "@/lib/constants";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 const PAYMENT_FLOW: Record<PaymentStatus, PaymentStatus[]> = {
   UNPAID: ["PAID", "REFUNDED"],
@@ -33,6 +34,7 @@ type Props = {
 };
 
 export default function PaymentStatusBadge({ orderId, status }: Props) {
+  const { t } = useLocale();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [pendingChange, setPendingChange] = useState<PaymentStatus | null>(null);
@@ -46,12 +48,16 @@ export default function PaymentStatusBadge({ orderId, status }: Props) {
 
       if (result?.success) {
         toast.success(
-          `Status pembayaran diubah ke "${PAYMENT_STATUS_LABELS[next]}"`,
+          t("Status pembayaran diubah ke {status}", {
+            status: t(PAYMENT_STATUS_LABELS[next]),
+          }),
         );
         router.refresh();
       } else {
         toast.error(
-          `Gagal mengubah status pembayaran: ${result?.error ?? "kesalahan tidak diketahui"}`,
+          t("Gagal mengubah status pembayaran: {error}", {
+            error: result?.error ?? t("kesalahan tidak diketahui"),
+          }),
         );
       }
     });
@@ -80,19 +86,19 @@ export default function PaymentStatusBadge({ orderId, status }: Props) {
           {isPending ? (
             <div className="flex items-center gap-2">
               <Loader2 className="h-3 w-3 animate-spin" />
-              Updating...
+              {t("Updating...")}
             </div>
           ) : (
-            <SelectValue>{PAYMENT_STATUS_LABELS[current]}</SelectValue>
+            <SelectValue>{t(PAYMENT_STATUS_LABELS[current])}</SelectValue>
           )}
         </SelectTrigger>
         <SelectContent>
           <SelectItem value={current} disabled>
-            {PAYMENT_STATUS_LABELS[current]}
+            {t(PAYMENT_STATUS_LABELS[current])}
           </SelectItem>
           {nextStatuses.map((s) => (
             <SelectItem key={s} value={s}>
-              {PAYMENT_STATUS_LABELS[s]}
+              {t(PAYMENT_STATUS_LABELS[s])}
             </SelectItem>
           ))}
         </SelectContent>
@@ -103,13 +109,16 @@ export default function PaymentStatusBadge({ orderId, status }: Props) {
         onOpenChange={(open) => {
           if (!open) setPendingChange(null);
         }}
-        title="Kembalikan pembayaran?"
+        title={t("Kembalikan pembayaran?")}
         description={
           pendingChange === null
             ? ""
-            : `Pembayaran pesanan ini akan ditandai "${PAYMENT_STATUS_LABELS[pendingChange]}". Yakin uang sudah dikembalikan ke pelanggan?`
+            : t(
+                'Pembayaran pesanan ini akan ditandai "{status}". Yakin uang sudah dikembalikan ke pelanggan?',
+                { status: t(PAYMENT_STATUS_LABELS[pendingChange]) },
+              )
         }
-        confirmLabel="Kembalikan pembayaran"
+        confirmLabel={t("Kembalikan pembayaran")}
         destructive
         onConfirm={() => {
           const next = pendingChange;

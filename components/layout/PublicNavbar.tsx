@@ -7,9 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 
 export function PublicNavbar() {
   const [open, setOpen] = useState(false);
+  const { t } = useLocale();
 
   return (
     <nav className="sticky top-0 z-50 border-b border-border bg-card shadow-soft">
@@ -42,14 +45,14 @@ export function PublicNavbar() {
               href="/services"
               className="text-body font-medium text-card-foreground hover:text-accent transition-colors"
             >
-              Layanan
+              {t("Layanan")}
             </Link>
             <Link href="/order">
               <Button
                 size="sm"
                 className="bg-primary text-primary-foreground hover:bg-accent transition-all duration-300"
               >
-                Pesan Sekarang
+                {t("Pesan Sekarang")}
               </Button>
             </Link>
             <Link href="/auth/login">
@@ -58,9 +61,10 @@ export function PublicNavbar() {
                 size="sm"
                 className="border-border text-card-foreground hover:bg-muted transition-all duration-300"
               >
-                Login Admin
+                {t("Login Admin")}
               </Button>
             </Link>
+            <LanguageSwitcher />
           </div>
 
           {/* Mobile Toggle */}
@@ -99,12 +103,12 @@ export function PublicNavbar() {
                 className="block px-4 py-2 text-body font-medium text-card-foreground hover:bg-muted rounded-lg transition-colors"
                 onClick={() => setOpen(false)}
               >
-                Layanan
+                {t("Layanan")}
               </Link>
               <div className="px-4">
                 <Link href="/order" onClick={() => setOpen(false)}>
                   <Button className="w-full bg-primary text-primary-foreground hover:bg-accent">
-                    Pesan Sekarang
+                    {t("Pesan Sekarang")}
                   </Button>
                 </Link>
               </div>
@@ -114,9 +118,12 @@ export function PublicNavbar() {
                     variant="outline"
                     className="w-full border-border text-card-foreground hover:bg-muted"
                   >
-                    Login Admin
+                    {t("Login Admin")}
                   </Button>
                 </Link>
+              </div>
+              <div className="px-4">
+                <LanguageSwitcher className="w-full justify-center" />
               </div>
             </motion.div>
           )}

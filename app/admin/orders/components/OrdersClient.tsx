@@ -6,6 +6,7 @@ import OrderFilters from "./OrderFilters";
 import { Button } from "@/components/ui/button";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { OrderWithServices } from "@/lib/orderService";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 export default function OrdersClient({
   orders,
@@ -18,6 +19,7 @@ export default function OrdersClient({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useLocale();
 
   function setPage(nextPage: number) {
     const params = new URLSearchParams(searchParams.toString());
@@ -37,11 +39,11 @@ export default function OrdersClient({
           disabled={page <= 1}
           onClick={() => setPage(page - 1)}
         >
-          Prev
+          {t("Prev")}
         </Button>
 
         <span className="text-body-sm text-muted-foreground">
-          Page {page} of {totalPages}
+          {t("Page {page} of {totalPages}", { page, totalPages })}
         </span>
 
         <Button
@@ -49,7 +51,7 @@ export default function OrdersClient({
           disabled={page >= totalPages}
           onClick={() => setPage(page + 1)}
         >
-          Next
+          {t("Next")}
         </Button>
       </div>
     </div>

@@ -75,18 +75,18 @@ export async function createOrderAction(formData: FormData): Promise<{
       console.error("❌ Missing required fields");
       return {
         success: false,
-        error: "Nama, nomor HP, dan alamat wajib diisi",
+        error: "Name, phone number, and address are required",
       };
     }
 
     if (productIds.length === 0 || shoesQties.length === 0) {
       console.error("❌ No services selected");
-      return { success: false, error: "Pilih minimal 1 layanan" };
+      return { success: false, error: "Select at least 1 service" };
     }
 
     if (!paymentMethod) {
       console.error("❌ No payment method selected");
-      return { success: false, error: "Pilih metode pembayaran" };
+      return { success: false, error: "Select a payment method" };
     }
 
     // 4. Abuse limit for public order creation
@@ -101,7 +101,7 @@ export async function createOrderAction(formData: FormData): Promise<{
       return {
         success: false,
         error:
-          "Terlalu banyak pesanan dari perangkat ini. Silakan coba lagi nanti atau hubungi admin Crazwash.",
+          "Too many orders from this device. Please try again later or contact Crazwash admin.",
       };
     }
 
@@ -188,7 +188,7 @@ export async function createOrderAction(formData: FormData): Promise<{
     } catch (error) {
       if (error instanceof InvalidServiceSelectionError) {
         console.error("❌ Invalid products found");
-        return { success: false, error: "Ada layanan yang tidak valid" };
+        return { success: false, error: "Invalid service selection" };
       }
       throw error;
     }
@@ -208,7 +208,7 @@ export async function createOrderAction(formData: FormData): Promise<{
     console.error("❌ Create Order Error:", error);
     return {
       success: false,
-      error: "Gagal membuat pesanan. Silakan coba lagi.",
+      error: "Failed to create the order. Please try again.",
     };
   }
 }
@@ -234,6 +234,6 @@ export async function updateOrderStatus(
     return { success: true };
   } catch (error) {
     console.error("❌ Update Status Error:", error);
-    return { success: false, error: "Gagal update status" };
+    return { success: false, error: "Failed to update status" };
   }
 }

@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
       {
         success: true,
         data: product,
-        message: "Layanan berhasil dibuat",
+        message: "Service created successfully",
       },
       { status: 201 },
     );
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
     // Handle duplicate name error
     if (error.message.includes("already exists") || error.code === "P2002") {
       return NextResponse.json(
-        { success: false, error: "Nama layanan sudah ada" },
+        { success: false, error: "Service name already exists" },
         { status: 409 },
       );
     }

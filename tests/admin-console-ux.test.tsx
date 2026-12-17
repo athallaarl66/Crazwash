@@ -504,8 +504,10 @@ test("a service duration is declared in days on every console surface", async ()
 
 test("duration input is rejected outside its unit's range, naming the field", async () => {
   const { parseDurationDays } = await import("@/lib/productService");
-  const { SERVICE_DURATION_MAX_DAYS, SERVICE_DURATION_RANGE_LABEL } =
-    await import("@/lib/constants");
+  const {
+    SERVICE_DURATION_MIN_DAYS,
+    SERVICE_DURATION_MAX_DAYS,
+  } = await import("@/lib/constants");
 
   assert.equal(parseDurationDays(1), 1);
   assert.equal(parseDurationDays("7"), 7);
@@ -515,9 +517,9 @@ test("duration input is rejected outside its unit's range, naming the field", as
     assert.throws(
       () => parseDurationDays(invalid),
       (error: Error) => {
-        assert.match(error.message, /Durasi/, `${invalid} is rejected without naming the field`);
+        assert.match(error.message, /duration/i, `${invalid} is rejected without naming the field`);
         assert.ok(
-          error.message.includes(SERVICE_DURATION_RANGE_LABEL),
+          error.message.includes(`${SERVICE_DURATION_MIN_DAYS} and ${SERVICE_DURATION_MAX_DAYS} days`),
           `${invalid} is rejected without stating the accepted range`,
         );
         return true;
@@ -529,8 +531,8 @@ test("duration input is rejected outside its unit's range, naming the field", as
     assert.throws(
       () => parseDurationDays(missing),
       (error: Error) => {
-        assert.match(error.message, /Durasi wajib diisi/);
-        assert.ok(error.message.includes(SERVICE_DURATION_RANGE_LABEL));
+        assert.match(error.message, /Duration is required/);
+        assert.ok(error.message.includes(`${SERVICE_DURATION_MIN_DAYS} and ${SERVICE_DURATION_MAX_DAYS} days`));
         return true;
       },
     );

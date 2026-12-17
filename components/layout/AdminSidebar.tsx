@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader2 } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 const menuItems = [
   { title: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
@@ -36,6 +37,7 @@ export function AdminSidebar({
 }: AdminSidebarProps) {
   const pathname = usePathname();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const { t } = useLocale();
 
   useEffect(() => {
     setIsMobileOpen(false);
@@ -111,7 +113,7 @@ export function AdminSidebar({
             className="w-full justify-start cursor-pointer text-card-foreground hover:bg-muted hover:text-primary"
           >
             <LayoutDashboard className="h-4 w-4 mr-2" />
-            Public Site
+            {t("Lihat Website")}
           </Button>
         </Link>
 
@@ -127,7 +129,7 @@ export function AdminSidebar({
           ) : (
             <LogOut className="h-4 w-4 mr-2" />
           )}
-          {isLoggingOut ? "Logging out..." : "Logout"}
+          {isLoggingOut ? t("Keluar...") : t("Keluar")}
         </Button>
       </div>
     </>

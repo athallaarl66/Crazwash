@@ -43,7 +43,7 @@ export async function updatePaymentStatusAction(
     return { success: true };
   } catch (err: any) {
     console.error("Failed to update payment status:", err);
-    return { success: false, error: "Gagal update status pembayaran" };
+    return { success: false, error: "Failed to update payment status" };
   }
 }
 

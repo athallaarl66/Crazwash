@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
+import { getT } from "@/lib/i18n/server";
 
 type PageProps = {
   searchParams: Promise<{
@@ -18,6 +19,7 @@ type PageProps = {
 };
 
 export default async function AdminOrdersPage({ searchParams }: PageProps) {
+  const t = await getT();
   const params = await searchParams;
 
   const page = Number(params.page ?? 1);
@@ -42,8 +44,8 @@ export default async function AdminOrdersPage({ searchParams }: PageProps) {
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            Error loading orders:{" "}
-            {error instanceof Error ? error.message : "Unknown error"}
+            {t("Error loading orders:")}{" "}
+            {error instanceof Error ? error.message : t("Unknown error")}
           </AlertDescription>
         </Alert>
       </div>
@@ -59,9 +61,9 @@ export default async function AdminOrdersPage({ searchParams }: PageProps) {
       {/* HEADER */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-h2 text-primary">Orders Management</h1>
+          <h1 className="text-h2 text-primary">{t("Orders Management")}</h1>
           <p className="text-muted-foreground mt-1">
-            Kelola semua pesanan dari pelanggan ShoesWash
+            {t("Kelola semua pesanan dari pelanggan ShoesWash")}
           </p>
         </div>
       </div>
@@ -71,7 +73,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps) {
         <Card className="card-custom">
           <CardContent className="pt-6">
             <p className="text-body-sm font-medium text-muted-foreground">
-              Total Order (sesuai filter)
+              {t("Total Order (sesuai filter)")}
             </p>
             <p className="text-2xl font-bold text-primary">{result.total}</p>
           </CardContent>
@@ -80,7 +82,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps) {
         <Card className="card-custom">
           <CardContent className="pt-6">
             <p className="text-body-sm font-medium text-muted-foreground">
-              Lunas (sesuai filter)
+              {t("Lunas (sesuai filter)")}
             </p>
             <p className="text-2xl font-bold text-success">{paid}</p>
           </CardContent>
@@ -89,7 +91,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps) {
         <Card className="card-custom">
           <CardContent className="pt-6">
             <p className="text-body-sm font-medium text-muted-foreground">
-              Belum Bayar (sesuai filter)
+              {t("Belum Bayar (sesuai filter)")}
             </p>
             <p className="text-2xl font-bold text-destructive">
               {unpaid}
@@ -102,14 +104,20 @@ export default async function AdminOrdersPage({ searchParams }: PageProps) {
         <CardHeader className="pb-3 border-b border-border">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <CardTitle className="text-h4">Daftar Pesanan</CardTitle>
+              <CardTitle className="text-h4">{t("Daftar Pesanan")}</CardTitle>
               <p className="text-body-sm text-muted-foreground mt-1">
-                Menampilkan {result.data.length} dari {result.total} pesanan •
-                Total lunas (sesuai filter): {formatCurrency(paidRevenue)}
+                {t("Menampilkan {shown} dari {total} pesanan • Total lunas (sesuai filter): {revenue}", {
+                  shown: result.data.length,
+                  total: result.total,
+                  revenue: formatCurrency(paidRevenue),
+                })}
               </p>
             </div>
             <div className="text-body-sm text-muted-foreground bg-muted px-3 py-1 rounded-md">
-              Page {result.page} of {result.totalPages}
+              {t("Page {page} of {totalPages}", {
+                page: result.page,
+                totalPages: result.totalPages,
+              })}
             </div>
           </div>
         </CardHeader>

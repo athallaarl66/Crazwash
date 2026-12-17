@@ -4,29 +4,36 @@ import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import OrderForm from "./components/OrderForm";
 import { Package, Loader2 } from "lucide-react";
+import { getT } from "@/lib/i18n/server";
 import {
   getBusinessConfig,
   type PaymentDestination,
 } from "@/lib/business-config";
 
 // ==================== METADATA ====================
-export const metadata: Metadata = {
-  title: "Pesan Layanan Cuci Sepatu | Crazwash",
-  description:
-    "Pesan layanan cuci sepatu profesional dari Crazwash. Pilih jenis treatment, isi data diri, dan dapatkan sepatu bersih seperti baru.",
-  keywords: [
-    "pesan cuci sepatu",
-    "order cuci sepatu",
-    "booking cuci sepatu",
-    "layanan cuci sepatu Bandung",
-    "deep clean sepatu",
-  ],
-  openGraph: {
-    title: "Pesan Layanan Cuci Sepatu | Crazwash",
-    description: "Pesan layanan cuci sepatu profesional dengan mudah dan cepat",
-    type: "website",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t("Pesan Layanan Cuci Sepatu | Crazwash"),
+    description: t(
+      "Pesan layanan cuci sepatu profesional dari Crazwash. Pilih jenis treatment, isi data diri, dan dapatkan sepatu bersih seperti baru.",
+    ),
+    keywords: [
+      "pesan cuci sepatu",
+      "order cuci sepatu",
+      "booking cuci sepatu",
+      "layanan cuci sepatu Bandung",
+      "deep clean sepatu",
+    ],
+    openGraph: {
+      title: t("Pesan Layanan Cuci Sepatu | Crazwash"),
+      description: t(
+        "Pesan layanan cuci sepatu profesional dengan mudah dan cepat",
+      ),
+      type: "website",
+    },
+  };
+}
 
 // ==================== CACHING FIX ====================
 export const dynamic = "force-dynamic";
@@ -110,24 +117,23 @@ function OrderFormSkeleton() {
 }
 
 // ==================== ERROR STATE ====================
-function OrderErrorState() {
+function OrderErrorState({ t }: { t: Awaited<ReturnType<typeof getT>> }) {
   return (
     <div className="container-custom py-8 md:py-12">
       <div className="max-w-md mx-auto text-center card-custom p-8">
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
           <Package className="h-8 w-8 text-destructive" />
         </div>
-        <h2 className="text-h4 mb-2">Gagal Memuat Produk</h2>
+        <h2 className="text-h4 mb-2">{t("Gagal Memuat Produk")}</h2>
         <p className="text-body text-muted-foreground mb-4">
-          Terjadi kesalahan saat memuat daftar layanan. Silakan refresh halaman
-          atau hubungi admin.
+          {t("Terjadi kesalahan saat memuat daftar layanan. Silakan refresh halaman atau hubungi admin.")}
         </p>
         <a
           href="/order"
           className="inline-block px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold
                    hover:opacity-90 transition-opacity"
         >
-          Muat Ulang
+          {t("Muat Ulang")}
         </a>
       </div>
     </div>
@@ -135,24 +141,27 @@ function OrderErrorState() {
 }
 
 // ==================== PAYMENT CONFIG ERROR ====================
-function PaymentConfigErrorState() {
+function PaymentConfigErrorState({
+  t,
+}: {
+  t: Awaited<ReturnType<typeof getT>>;
+}) {
   return (
     <div className="container-custom py-8 md:py-12">
       <div className="max-w-md mx-auto text-center card-custom p-8">
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
           <Package className="h-8 w-8 text-destructive" />
         </div>
-        <h2 className="text-h4 mb-2">Pembayaran Belum Tersedia</h2>
+        <h2 className="text-h4 mb-2">{t("Pembayaran Belum Tersedia")}</h2>
         <p className="text-body text-muted-foreground mb-4">
-          Metode pembayaran belum dikonfigurasi, jadi pesanan belum bisa dibuat.
-          Silakan hubungi admin Crazwash.
+          {t("Metode pembayaran belum dikonfigurasi, jadi pesanan belum bisa dibuat. Silakan hubungi admin Crazwash.")}
         </p>
         <a
           href="/"
           className="inline-block px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold
                    hover:opacity-90 transition-opacity"
         >
-          Kembali ke Home
+          {t("Kembali ke Home")}
         </a>
       </div>
     </div>
@@ -161,6 +170,7 @@ function PaymentConfigErrorState() {
 
 // ==================== MAIN COMPONENT ====================
 export default async function OrderPage() {
+  const t = await getT();
   const products = await getActiveProducts();
 
   // Configuration comes from the environment; a missing value must surface as an
@@ -174,11 +184,11 @@ export default async function OrderPage() {
 
   // Handle error state
   if (!products || products.length === 0) {
-    return <OrderErrorState />;
+    return <OrderErrorState t={t} />;
   }
 
   if (paymentDestinations.length === 0) {
-    return <PaymentConfigErrorState />;
+    return <PaymentConfigErrorState t={t} />;
   }
 
   return (
@@ -186,10 +196,9 @@ export default async function OrderPage() {
       <div className="max-w-7xl mx-auto">
         {/* Header design tokens */}
         <div className="text-center mb-8 md:mb-12">
-          <h1 className="text-h2 mb-3">Buat Pesanan</h1>
+          <h1 className="text-h2 mb-3">{t("Buat Pesanan")}</h1>
           <p className="text-body-lg text-muted-foreground max-w-2xl mx-auto">
-            Pilih layanan yang Anda butuhkan, isi data diri, dan kami akan
-            proses pesanan Anda dengan cepat dan profesional.
+            {t("Pilih layanan yang Anda butuhkan, isi data diri, dan kami akan proses pesanan Anda dengan cepat dan profesional.")}
           </p>
         </div>
 

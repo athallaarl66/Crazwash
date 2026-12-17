@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AlertCircle, CheckCircle2, Home, MessageCircle } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface SuccessClientProps {
   order: {
@@ -26,8 +27,11 @@ export default function SuccessClient({
   order,
   whatsappNumber,
 }: SuccessClientProps) {
+  const { t } = useLocale();
   const { orderNumber, customerName, totalPrice, paymentMethodLabel } = order;
 
+  // The WhatsApp message body is a customer-facing business message and stays in
+  // Indonesian regardless of the UI locale.
   const waMessage = `Halo Admin
 
 Saya *${customerName}* sudah melakukan pembayaran untuk pesanan cuci sepatu:
@@ -56,18 +60,18 @@ Saya akan kirim bukti pembayaran di bawah ini. Mohon segera diproses ya. Terima 
           </div>
 
           <h1 className="text-h2 md:text-3xl font-bold mb-2">
-            Pesanan Berhasil Dibuat
+            {t("Pesanan Berhasil Dibuat")}
           </h1>
           <p className="text-body-sm md:text-base text-muted-foreground">
-            Terima kasih <span className="font-semibold">{customerName}</span>,
-            pesanan Anda sudah kami terima
+            {t("Terima kasih")} <span className="font-semibold">{customerName}</span>
+            {t(", pesanan Anda sudah kami terima")}
           </p>
         </div>
 
         {/* ORDER DETAILS */}
         <Card className="card-custom mb-6 text-left">
           <CardHeader>
-            <CardTitle className="text-h4">Detail Pesanan</CardTitle>
+            <CardTitle className="text-h4">{t("Detail Pesanan")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center py-2 border-b border-border">
@@ -80,7 +84,7 @@ Saya akan kirim bukti pembayaran di bawah ini. Mohon segera diproses ya. Terima 
             </div>
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center py-2 border-b border-border">
               <span className="text-body-sm text-muted-foreground">
-                Total Pembayaran
+                {t("Total Pembayaran")}
               </span>
               <span className="text-h4 md:text-xl font-bold text-primary">
                 {formatCurrency(totalPrice)}
@@ -88,7 +92,7 @@ Saya akan kirim bukti pembayaran di bawah ini. Mohon segera diproses ya. Terima 
             </div>
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center py-2">
               <span className="text-body-sm text-muted-foreground">
-                Metode Pembayaran
+                {t("Metode Pembayaran")}
               </span>
               <span className="font-semibold text-body-sm">
                 {paymentMethodLabel || "-"}
@@ -101,14 +105,14 @@ Saya akan kirim bukti pembayaran di bawah ini. Mohon segera diproses ya. Terima 
         <Card className="card-custom mb-6 text-left">
           <CardContent className="pt-6">
             <h3 className="font-bold text-body md:text-lg mb-3">
-              Langkah Selanjutnya
+              {t("Langkah Selanjutnya")}
             </h3>
             <ol className="text-left text-body-sm md:text-sm space-y-2 list-decimal list-inside text-muted-foreground">
-              <li>Lakukan pembayaran sesuai metode yang dipilih</li>
-              <li>Screenshot/foto bukti pembayaran Anda</li>
-              <li>Klik tombol "Kirim Bukti Bayar" di bawah</li>
-              <li>Upload bukti pembayaran di chat WhatsApp</li>
-              <li>Tunggu konfirmasi dari admin kami</li>
+              <li>{t("Lakukan pembayaran sesuai metode yang dipilih")}</li>
+              <li>{t("Screenshot/foto bukti pembayaran Anda")}</li>
+              <li>{t('Klik tombol "Kirim Bukti Bayar" di bawah')}</li>
+              <li>{t("Upload bukti pembayaran di chat WhatsApp")}</li>
+              <li>{t("Tunggu konfirmasi dari admin kami")}</li>
             </ol>
           </CardContent>
         </Card>
@@ -119,7 +123,7 @@ Saya akan kirim bukti pembayaran di bawah ini. Mohon segera diproses ya. Terima 
             <Button asChild className="w-full h-12 text-base" size="lg">
               <a href={waLink} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="mr-2 h-5 w-5" />
-                Kirim Bukti Bayar via WhatsApp
+                {t("Kirim Bukti Bayar via WhatsApp")}
               </a>
             </Button>
           ) : (
@@ -127,12 +131,10 @@ Saya akan kirim bukti pembayaran di bawah ini. Mohon segera diproses ya. Terima 
               <AlertCircle className="h-5 w-5 text-destructive flex-shrink-0 mt-0.5" />
               <div>
                 <p className="text-body font-semibold text-destructive mb-1">
-                  Kontak Admin Belum Dikonfigurasi
+                  {t("Kontak Admin Belum Dikonfigurasi")}
                 </p>
                 <p className="text-body-sm text-destructive/80">
-                  Nomor WhatsApp tujuan belum diatur, jadi tombol kirim bukti
-                  bayar belum bisa dipakai. Hubungi admin Crazwash melalui
-                  kontak yang Anda kenal.
+                  {t("Nomor WhatsApp tujuan belum diatur, jadi tombol kirim bukti bayar belum bisa dipakai. Hubungi admin Crazwash melalui kontak yang Anda kenal.")}
                 </p>
               </div>
             </div>
@@ -141,14 +143,14 @@ Saya akan kirim bukti pembayaran di bawah ini. Mohon segera diproses ya. Terima 
           <Link href="/">
             <Button variant="outline" className="w-full h-12">
               <Home className="mr-2 h-5 w-5" />
-              Kembali ke Home
+              {t("Kembali ke Home")}
             </Button>
           </Link>
         </div>
 
         {/* INFO */}
         <p className="text-caption text-muted-foreground mt-8">
-          Pesanan akan diproses setelah pembayaran dikonfirmasi oleh admin
+          {t("Pesanan akan diproses setelah pembayaran dikonfirmasi oleh admin")}
         </p>
       </motion.div>
     </div>

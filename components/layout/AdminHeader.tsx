@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/popover";
 import { useRouter, usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 
 interface AdminHeaderProps {
   onMenuClick: () => void;
@@ -172,6 +173,7 @@ export function AdminHeader({ onMenuClick }: AdminHeaderProps) {
 
 
       <div className="flex items-center gap-2 md:gap-4">
+        <LanguageSwitcher />
         <Popover>
           <PopoverTrigger asChild>
             <Button

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import OrderDetailView from "./OrderDetailView";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
+import { getT } from "@/lib/i18n/server";
 
 interface OrderDetailPageProps {
   params: Promise<{ id: string }>;
@@ -13,6 +14,7 @@ export default async function OrderDetailPage({
   params,
 }: OrderDetailPageProps) {
   const { id } = await params;
+  const t = await getT();
 
   const orderId = parseInt(id);
 
@@ -29,8 +31,8 @@ export default async function OrderDetailPage({
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            Error loading order:{" "}
-            {error instanceof Error ? error.message : "Unknown error"}
+            {t("Error loading order:")}{" "}
+            {error instanceof Error ? error.message : t("Unknown error")}
           </AlertDescription>
         </Alert>
       </div>

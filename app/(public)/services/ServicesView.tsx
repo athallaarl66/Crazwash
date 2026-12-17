@@ -18,6 +18,7 @@ import {
   Star,
 } from "lucide-react";
 import type { ServiceCatalogItem } from "@/lib/productService";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface ServicesViewProps {
   products: ServiceCatalogItem[];
@@ -83,6 +84,7 @@ const BENEFITS = [
 ];
 
 export default function ServicesView({ products }: ServicesViewProps) {
+  const { t } = useLocale();
   const [beforeAfterIndex, setBeforeAfterIndex] = useState(0);
 
   const nextBeforeAfter = () =>
@@ -115,19 +117,19 @@ export default function ServicesView({ products }: ServicesViewProps) {
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             <h1 className="text-h1 mb-4 tracking-tight">
-              Layanan Premium Cuci Sepatu
+              {t("Layanan Premium Cuci Sepatu")}
             </h1>
 
             <p className="text-body-lg md:text-xl opacity-90 mb-10 max-w-2xl mx-auto">
-              Profesional • Cepat • Terpercaya
+              {t("Profesional • Cepat • Terpercaya")}
             </p>
 
             {/* Quick Stats - Compact */}
             <div className="flex flex-wrap justify-center gap-4 max-w-2xl mx-auto">
               {[
-                { icon: Clock, label: "1-3 Hari Kerja" },
-                { icon: Shield, label: "100% Garansi" },
-                { icon: Star, label: "Hasil Premium" },
+                { icon: Clock, label: t("1-3 Hari Kerja") },
+                { icon: Shield, label: t("100% Garansi") },
+                { icon: Star, label: t("Hasil Premium") },
               ].map((stat, i) => {
                 const Icon = stat.icon;
                 return (
@@ -158,9 +160,9 @@ export default function ServicesView({ products }: ServicesViewProps) {
             transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <h2 className="text-h2 text-foreground mb-4">Kenapa Pilih Kami?</h2>
+            <h2 className="text-h2 text-foreground mb-4">{t("Kenapa Pilih Kami?")}</h2>
             <p className="text-body text-muted-foreground">
-              Komitmen kami untuk memberikan layanan terbaik
+              {t("Komitmen kami untuk memberikan layanan terbaik")}
             </p>
           </motion.div>
 
@@ -182,10 +184,10 @@ export default function ServicesView({ products }: ServicesViewProps) {
                       <Icon className="h-7 w-7" strokeWidth={2} />
                     </div>
                     <h3 className="text-lg font-bold mb-2 text-card-foreground">
-                      {benefit.title}
+                      {t(benefit.title)}
                     </h3>
                     <p className="text-body-sm text-muted-foreground leading-relaxed">
-                      {benefit.desc}
+                      {t(benefit.desc)}
                     </p>
                   </div>
                 </motion.div>
@@ -206,12 +208,11 @@ export default function ServicesView({ products }: ServicesViewProps) {
           >
             <Badge className="mb-4 bg-success/10 text-success border-success/20 px-5 py-2 font-semibold">
               <Sparkles className="h-4 w-4 mr-2" />
-              Portfolio Kami
+              {t("Portfolio Kami")}
             </Badge>
-            <h2 className="text-h2 text-foreground mb-4">Before & After</h2>
+            <h2 className="text-h2 text-foreground mb-4">{t("Before & After")}</h2>
             <p className="text-body text-muted-foreground max-w-2xl mx-auto">
-              Transformasi nyata dari setiap sepatu yang kami tangani dengan
-              detail maksimal
+              {t("Transformasi nyata dari setiap sepatu yang kami tangani dengan detail maksimal")}
             </p>
           </motion.div>
 
@@ -230,7 +231,7 @@ export default function ServicesView({ products }: ServicesViewProps) {
                     variant="outline"
                     className="px-4 py-2 text-sm font-medium border-accent text-accent"
                   >
-                    {BEFORE_AFTER[beforeAfterIndex].category}
+                    {t(BEFORE_AFTER[beforeAfterIndex].category)}
                   </Badge>
                 </div>
 
@@ -283,10 +284,10 @@ export default function ServicesView({ products }: ServicesViewProps) {
                 {/* DESCRIPTION */}
                 <div className="text-center mt-8 px-4">
                   <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                    {BEFORE_AFTER[beforeAfterIndex].title}
+                    {t(BEFORE_AFTER[beforeAfterIndex].title)}
                   </h3>
                   <p className="text-body text-muted-foreground max-w-xl mx-auto">
-                    {BEFORE_AFTER[beforeAfterIndex].description}
+                    {t(BEFORE_AFTER[beforeAfterIndex].description)}
                   </p>
                 </div>
               </motion.div>
@@ -314,7 +315,7 @@ export default function ServicesView({ products }: ServicesViewProps) {
                         ? "w-8 bg-accent"
                         : "w-2 bg-border hover:bg-muted-foreground"
                     }`}
-                    aria-label={`Go to image ${i + 1}`}
+                    aria-label={`${t("Go to image")} ${i + 1}`}
                   />
                 ))}
               </div>
@@ -343,9 +344,9 @@ export default function ServicesView({ products }: ServicesViewProps) {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-h2 text-foreground mb-3">Daftar Harga</h2>
+              <h2 className="text-h2 text-foreground mb-3">{t("Daftar Harga")}</h2>
               <p className="text-body text-muted-foreground">
-                Harga transparan untuk semua layanan
+                {t("Harga transparan untuk semua layanan")}
               </p>
             </motion.div>
           </div>
@@ -361,7 +362,7 @@ export default function ServicesView({ products }: ServicesViewProps) {
               <div className="relative w-full aspect-[3/4] rounded-md overflow-hidden">
                 <Image
                   src="/images/crazwashKatalog.jpeg"
-                  alt="Katalog Price List Crazwash"
+                  alt={t("Katalog Price List Crazwash")}
                   fill
                   className="object-contain bg-muted"
                   sizes="(max-width: 640px) 90vw, 512px"
@@ -383,12 +384,12 @@ export default function ServicesView({ products }: ServicesViewProps) {
                 size="lg"
                 className="bg-primary hover:bg-accent text-primary-foreground px-10 py-6 text-base rounded-xl shadow-soft-lg hover:shadow-xl transition-all duration-300 gap-3 group font-semibold"
               >
-                <span>Pesan Sekarang</span>
+                <span>{t("Pesan Sekarang")}</span>
                 <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>
             <p className="text-body-sm text-muted-foreground mt-4">
-              *Hubungi kami untuk info lebih lanjut
+              {t("*Hubungi kami untuk info lebih lanjut")}
             </p>
           </motion.div>
         </div>
@@ -403,16 +404,16 @@ export default function ServicesView({ products }: ServicesViewProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-h2 mb-4">Siap Memberikan Sepatu Terbaik?</h2>
+            <h2 className="text-h2 mb-4">{t("Siap Memberikan Sepatu Terbaik?")}</h2>
             <p className="text-body-lg opacity-90 mb-8 max-w-2xl mx-auto">
-              Percayakan perawatan sepatu Anda pada ahlinya
+              {t("Percayakan perawatan sepatu Anda pada ahlinya")}
             </p>
             <Link href="/order">
               <Button
                 size="lg"
                 className="bg-card text-card-foreground hover:bg-card/90 px-10 py-6 text-base rounded-xl shadow-soft-lg hover:shadow-xl transition-all duration-300 gap-3 group font-semibold"
               >
-                <span>Mulai Sekarang</span>
+                <span>{t("Mulai Sekarang")}</span>
                 <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>

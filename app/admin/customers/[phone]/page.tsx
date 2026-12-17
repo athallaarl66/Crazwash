@@ -28,6 +28,7 @@ import { formatCurrency } from "@/lib/utils";
 import ExportButton from "@/components/ui/export-button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
+import { getT } from "@/lib/i18n/server";
 
 const statusConfig: Record<string, { color: string; label: string }> = {
   ACTIVE: {
@@ -50,6 +51,7 @@ export default async function CustomerDetailPage({
   params: Promise<{ phone: string }>;
 }) {
   const { phone: rawPhone } = await params;
+  const t = await getT();
   const phone = decodeURIComponent(rawPhone);
 
   if (!phone || phone === "" || phone === "null" || phone.trim() === "") {
@@ -68,8 +70,8 @@ export default async function CustomerDetailPage({
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            Error loading customer:{" "}
-            {error instanceof Error ? error.message : "Unknown error"}
+            {t("Error loading customer:")}{" "}
+            {error instanceof Error ? error.message : t("Unknown error")}
           </AlertDescription>
         </Alert>
       </div>
@@ -114,7 +116,7 @@ export default async function CustomerDetailPage({
                 <Link href="/admin/customers">
                   <Button variant="ghost" size="sm" className="mb-2">
                     <ArrowLeft className="h-4 w-4 mr-2" />
-                    Kembali ke Customers
+                    {t("Kembali ke Customers")}
                   </Button>
                 </Link>
                 <div className="flex items-center gap-3">
@@ -125,7 +127,7 @@ export default async function CustomerDetailPage({
                     <h1 className="text-h2 text-primary">{customer.name}</h1>
                     {firstOrderDate && (
                       <p className="text-body-sm text-muted-foreground">
-                        Member sejak{" "}
+                        {t("Member sejak")}{" "}
                         {format(new Date(firstOrderDate), "MMMM yyyy", {
                           locale: idLocale,
                         })}
@@ -142,7 +144,7 @@ export default async function CustomerDetailPage({
                     className="bg-warning/10 text-warning border-warning/20"
                   >
                     <AlertTriangle className="h-3 w-3 mr-1" />
-                    No Phone Registered
+                    {t("No Phone Registered")}
                   </Badge>
                 )}
 
@@ -150,7 +152,7 @@ export default async function CustomerDetailPage({
                   <Badge
                     className={`${statusInfo.color} border px-4 py-2 text-body-sm font-semibold`}
                   >
-                    {statusInfo.label}
+                    {t(statusInfo.label)}
                   </Badge>
 
                   <ExportButton
@@ -175,11 +177,11 @@ export default async function CustomerDetailPage({
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
                   <p className="text-chart-1-foreground/80 text-body-sm font-medium">
-                    Total Pesanan
+                    {t("Total Pesanan")}
                   </p>
                   <p className="text-4xl font-bold">{totalOrders}</p>
                   <p className="text-chart-1-foreground/60 text-caption">
-                    pesanan aktif &amp; selesai
+                    {t("pesanan aktif & selesai")}
                   </p>
                 </div>
                 <div className="h-16 w-16 rounded-full bg-primary-foreground/20 flex items-center justify-center">
@@ -195,13 +197,13 @@ export default async function CustomerDetailPage({
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
                   <p className="text-success-foreground/80 text-body-sm font-medium">
-                    Total Belanja
+                    {t("Total Belanja")}
                   </p>
                   <p className="text-3xl font-bold">
                     {formatCurrency(totalSpending)}
                   </p>
                   <p className="text-success-foreground/60 text-caption">
-                    akumulasi pembayaran
+                    {t("akumulasi pembayaran")}
                   </p>
                 </div>
                 <div className="h-16 w-16 rounded-full bg-primary-foreground/20 flex items-center justify-center">
@@ -217,13 +219,13 @@ export default async function CustomerDetailPage({
               <div className="flex items-center justify-between">
                 <div className="space-y-1">
                   <p className="text-chart-2-foreground/80 text-body-sm font-medium">
-                    Rata-rata per Order
+                    {t("Rata-rata per Order")}
                   </p>
                   <p className="text-3xl font-bold">
                     {formatCurrency(averageOrderValue)}
                   </p>
                   <p className="text-chart-2-foreground/60 text-caption">
-                    nilai transaksi rata-rata
+                    {t("nilai transaksi rata-rata")}
                   </p>
                 </div>
                 <div className="h-16 w-16 rounded-full bg-primary-foreground/20 flex items-center justify-center">
@@ -239,7 +241,7 @@ export default async function CustomerDetailPage({
             <CardHeader className="border-b bg-muted">
               <CardTitle className="text-h4 flex items-center gap-2">
                 <User className="h-5 w-5 text-primary" />
-                Informasi Kontak
+                {t("Informasi Kontak")}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6 space-y-4">
@@ -247,11 +249,11 @@ export default async function CustomerDetailPage({
                 <Phone className="h-5 w-5 text-muted-foreground" />
                 <div>
                   <p className="text-body-sm text-muted-foreground">
-                    Nomor Telepon
+                    {t("Nomor Telepon")}
                   </p>
                   <p className="font-medium">
                     {isNoPhoneUser ? (
-                      <span className="text-warning">Tidak ada telepon</span>
+                      <span className="text-warning">{t("Tidak ada telepon")}</span>
                     ) : (
                       customer.phone
                     )}
@@ -262,9 +264,9 @@ export default async function CustomerDetailPage({
               <div className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-muted-foreground" />
                 <div>
-                  <p className="text-body-sm text-muted-foreground">Email</p>
+                  <p className="text-body-sm text-muted-foreground">{t("Email")}</p>
                   <p className="font-medium">
-                    {customer.email || "Tidak ada email"}
+                    {customer.email || t("Tidak ada email")}
                   </p>
                 </div>
               </div>
@@ -272,9 +274,9 @@ export default async function CustomerDetailPage({
               <div className="flex items-center gap-3">
                 <MapPin className="h-5 w-5 text-muted-foreground" />
                 <div>
-                  <p className="text-body-sm text-muted-foreground">Alamat</p>
+                  <p className="text-body-sm text-muted-foreground">{t("Alamat")}</p>
                   <p className="font-medium">
-                    {customer.address || "Tidak ada alamat"}
+                    {customer.address || t("Tidak ada alamat")}
                   </p>
                 </div>
               </div>
@@ -284,8 +286,8 @@ export default async function CustomerDetailPage({
                   <span className="text-muted-foreground">📍</span>
                 </div>
                 <div>
-                  <p className="text-body-sm text-muted-foreground">Kota</p>
-                  <p className="font-medium">{customer.city || "Bandung"}</p>
+                  <p className="text-body-sm text-muted-foreground">{t("Kota")}</p>
+                  <p className="font-medium">{customer.city || t("Bandung")}</p>
                 </div>
               </div>
             </CardContent>
@@ -295,13 +297,13 @@ export default async function CustomerDetailPage({
             <CardHeader className="border-b bg-muted">
               <CardTitle className="text-h4 flex items-center gap-2">
                 <Clock className="h-5 w-5 text-primary" />
-                Timeline Aktivitas
+                {t("Timeline Aktivitas")}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6 space-y-4">
               <div className="flex justify-between items-center">
                 <p className="text-body-sm text-muted-foreground">
-                  Pesanan Pertama
+                  {t("Pesanan Pertama")}
                 </p>
                 <p className="font-medium">
                   {customer.firstOrderDate
@@ -316,7 +318,7 @@ export default async function CustomerDetailPage({
 
               <div className="flex justify-between items-center">
                 <p className="text-body-sm text-muted-foreground">
-                  Pesanan Terakhir
+                  {t("Pesanan Terakhir")}
                 </p>
                 <p className="font-medium">
                   {customer.lastOrderDate
@@ -329,17 +331,19 @@ export default async function CustomerDetailPage({
 
               <div className="flex justify-between items-center">
                 <p className="text-body-sm text-muted-foreground">
-                  Total Transaksi
+                  {t("Total Transaksi")}
                 </p>
-                <p className="font-medium">{customer.totalOrders} pesanan</p>
+                <p className="font-medium">
+                  {t("{count} pesanan", { count: customer.totalOrders })}
+                </p>
               </div>
 
               <div className="flex justify-between items-center">
                 <p className="text-body-sm text-muted-foreground">
-                  Status Customer
+                  {t("Status Customer")}
                 </p>
                 <Badge className={`${statusInfo.color} px-3 py-1`}>
-                  {statusInfo.label}
+                  {t(statusInfo.label)}
                 </Badge>
               </div>
             </CardContent>
@@ -351,7 +355,7 @@ export default async function CustomerDetailPage({
             <div className="flex items-center justify-between">
               <CardTitle className="text-h4 flex items-center gap-2">
                 <ShoppingBag className="h-5 w-5 text-primary" />
-                Riwayat Pesanan ({allOrders.length})
+                {t("Riwayat Pesanan ({count})", { count: allOrders.length })}
               </CardTitle>
               <div className="flex items-center gap-2">
                 <ExportButton
@@ -363,7 +367,7 @@ export default async function CustomerDetailPage({
                   variant="secondary"
                   className="bg-chart-1/10 text-chart-1"
                 >
-                  Total {allOrders.length} pesanan
+                  {t("Total {count} pesanan", { count: allOrders.length })}
                 </Badge>
                 <Badge variant="outline" className="bg-success/10 text-success">
                   {
@@ -372,7 +376,7 @@ export default async function CustomerDetailPage({
                         o.status === "COMPLETED" && o.paymentStatus === "PAID",
                     ).length
                   }{" "}
-                  selesai &amp; dibayar
+                  {t("selesai & dibayar")}
                 </Badge>
               </div>
             </div>

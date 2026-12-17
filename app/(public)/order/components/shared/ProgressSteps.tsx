@@ -3,6 +3,7 @@
 
 import { motion } from "framer-motion";
 import { ShoppingBag, User, MapPin, CreditCard, Check } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 const STEPS = [
   { id: 1, name: "Layanan", icon: ShoppingBag },
@@ -16,6 +17,7 @@ interface ProgressStepsProps {
 }
 
 function ProgressSteps({ currentStep }: ProgressStepsProps) {
+  const { t } = useLocale();
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between max-w-3xl mx-auto mb-8 md:mb-12 gap-4">
       {STEPS.map((step, index) => {
@@ -68,7 +70,7 @@ function ProgressSteps({ currentStep }: ProgressStepsProps) {
                   isActive ? "text-primary" : "text-muted-foreground"
                 }`}
               >
-                {step.name}
+                {t(step.name)}
               </p>
             </motion.div>
 

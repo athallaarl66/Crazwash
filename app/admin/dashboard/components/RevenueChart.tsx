@@ -9,6 +9,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface Props {
   data: { month: string; revenue: number }[];
@@ -21,12 +22,13 @@ export default function RevenueChart({
   formatCurrency,
   loading = false,
 }: Props) {
+  const { t } = useLocale();
   if (loading) {
     return (
       <Card className="card-custom">
         <CardHeader>
           <CardTitle className="text-h4 text-primary">
-            Trend Penjualan
+            {t("Trend Penjualan")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -52,12 +54,14 @@ export default function RevenueChart({
   return (
     <Card className="card-custom">
       <CardHeader>
-        <CardTitle className="text-h4 text-primary">Trend Penjualan</CardTitle>
+        <CardTitle className="text-h4 text-primary">
+          {t("Trend Penjualan")}
+        </CardTitle>
       </CardHeader>
       <CardContent>
         {isEmpty ? (
           <p className="text-muted-foreground text-center py-8 text-body">
-            Belum ada data
+            {t("Belum ada data")}
           </p>
         ) : (
           <ResponsiveContainer width="100%" height={300}>
@@ -81,7 +85,7 @@ export default function RevenueChart({
                 width={48}
               />
               <Tooltip
-                formatter={(v) => [formatCurrency(Number(v)), "Revenue"]}
+                formatter={(v) => [formatCurrency(Number(v)), t("Revenue")]}
                 contentStyle={{
                   backgroundColor: "var(--card)",
                   border: "1px solid var(--border)",

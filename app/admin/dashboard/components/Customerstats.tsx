@@ -3,6 +3,7 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, UserPlus, UserCheck, Activity } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface Props {
   data: {
@@ -15,32 +16,33 @@ interface Props {
 }
 
 export default function CustomerStats({ data, loading = false }: Props) {
+  const { t } = useLocale();
   const stats = [
     {
       icon: <Users className="h-5 w-5 text-muted-foreground" />,
-      label: "Total Pelanggan",
+      label: t("Total Pelanggan"),
       value: data.total,
       color: "bg-muted",
     },
     {
       icon: <UserPlus className="h-5 w-5 text-chart-1" />,
-      label: "Pelanggan Baru",
+      label: t("Pelanggan Baru"),
       value: data.new,
-      subtitle: "First order",
+      subtitle: t("First order"),
       color: "bg-chart-1/10",
     },
     {
       icon: <UserCheck className="h-5 w-5 text-chart-2" />,
-      label: "Pelanggan Returning",
+      label: t("Pelanggan Returning"),
       value: data.returning,
-      subtitle: "Repeat order",
+      subtitle: t("Repeat order"),
       color: "bg-chart-2/10",
     },
     {
       icon: <Activity className="h-5 w-5 text-chart-3" />,
-      label: "Sedang Aktif",
+      label: t("Sedang Aktif"),
       value: data.active,
-      subtitle: "Ada order aktif",
+      subtitle: t("Ada order aktif"),
       color: "bg-chart-3/10",
     },
   ];
@@ -51,7 +53,7 @@ export default function CustomerStats({ data, loading = false }: Props) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-h4 text-primary">
             <Users className="h-5 w-5" />
-            Statistik Pelanggan
+            {t("Statistik Pelanggan")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -73,7 +75,7 @@ export default function CustomerStats({ data, loading = false }: Props) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-h4 text-primary">
           <Users className="h-5 w-5" />
-          Statistik Pelanggan
+          {t("Statistik Pelanggan")}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">

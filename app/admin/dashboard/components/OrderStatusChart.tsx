@@ -9,6 +9,7 @@ import {
   Legend,
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 const STATUS_COLORS: Record<string, string> = {
   PENDING: "var(--chart-4)",
@@ -36,8 +37,9 @@ interface Props {
 }
 
 export default function OrderStatusChart({ data, loading = false }: Props) {
+  const { t } = useLocale();
   const chartData = data.map((item) => ({
-    name: STATUS_LABELS[item.status] || item.status,
+    name: t(STATUS_LABELS[item.status] || item.status),
     value: item.count,
     status: item.status,
   }));
@@ -78,7 +80,7 @@ export default function OrderStatusChart({ data, loading = false }: Props) {
       <Card className="card-custom">
         <CardHeader>
           <CardTitle className="text-h4 text-primary">
-            Status Pesanan
+            {t("Status Pesanan")}
           </CardTitle>{" "}
         </CardHeader>
         <CardContent>
@@ -92,11 +94,11 @@ export default function OrderStatusChart({ data, loading = false }: Props) {
     return (
       <Card className="card-custom">
         <CardHeader>
-          <CardTitle className="text-h4 text-primary">Status Pesanan</CardTitle>
+          <CardTitle className="text-h4 text-primary">{t("Status Pesanan")}</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground text-center py-8 text-body">
-            Belum ada pesanan
+            {t("Belum ada pesanan")}
           </p>{" "}
         </CardContent>
       </Card>
@@ -106,7 +108,7 @@ export default function OrderStatusChart({ data, loading = false }: Props) {
   return (
     <Card className="card-custom">
       <CardHeader>
-        <CardTitle className="text-h4 text-primary">Status Pesanan</CardTitle>
+        <CardTitle className="text-h4 text-primary">{t("Status Pesanan")}</CardTitle>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
@@ -129,7 +131,10 @@ export default function OrderStatusChart({ data, loading = false }: Props) {
               ))}
             </Pie>
             <Tooltip
-              formatter={(value: any, name: any) => [`${value} order`, name]}
+              formatter={(value: any, name: any) => [
+                t("{count} order", { count: value }),
+                name,
+              ]}
             />
             <Legend content={renderLegend} />
           </PieChart>

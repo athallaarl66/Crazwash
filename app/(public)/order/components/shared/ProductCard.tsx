@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { formatCurrency } from "@/lib/utils";
 import type { ProductWithNumericPrice } from "@/lib/productService";
 import { Minus, Plus } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface ProductCardProps {
   product: ProductWithNumericPrice;
@@ -19,6 +20,7 @@ function ProductCard({
   onQuantityChange,
   index,
 }: ProductCardProps) {
+  const { t } = useLocale();
   const isSelected = quantity > 0;
 
   return (
@@ -51,20 +53,20 @@ function ProductCard({
             <p className="text-h4 text-primary">
               {formatCurrency(product.price)}
             </p>
-            <p className="text-caption text-muted-foreground">per pasang</p>
+            <p className="text-caption text-muted-foreground">{t("per pasang")}</p>
           </div>
         </div>
 
         {/* Quantity Controls */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pt-3 border-t-2 border-border gap-3">
           <span className="text-body font-semibold text-card-foreground">
-            Jumlah:
+            {t("Jumlah:")}
           </span>
           <div className="flex items-center gap-2">
             {/* Minus Button */}
             <button
               type="button"
-              aria-label={`Kurangi jumlah ${product.name}`}
+              aria-label={t("Kurangi jumlah {name}", { name: product.name })}
               onClick={() => onQuantityChange(product.id, -1)}
               disabled={quantity === 0}
               className={`
@@ -88,7 +90,7 @@ function ProductCard({
             {/* Plus Button */}
             <button
               type="button"
-              aria-label={`Tambah jumlah ${product.name}`}
+              aria-label={t("Tambah jumlah {name}", { name: product.name })}
               onClick={() => onQuantityChange(product.id, 1)}
               className="h-8 w-8 rounded-lg bg-primary text-primary-foreground
                        flex items-center justify-center hover:opacity-90 transition-colors"
@@ -102,7 +104,7 @@ function ProductCard({
         {isSelected && (
           <div className="pt-3 border-t-2 border-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <span className="text-body font-semibold text-card-foreground">
-              Subtotal:
+              {t("Subtotal:")}
             </span>
             <span className="text-h4 text-primary font-bold">
               {formatCurrency(product.price * quantity)}

@@ -28,6 +28,7 @@ import { Edit, MoreVertical, Trash2, Eye, EyeOff } from "lucide-react";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { CATEGORY_LABELS, formatDuration } from "@/lib/constants";
 import type { ProductListItem } from "@/lib/productService";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface ProductsTableProps {
   products: ProductListItem[];
@@ -42,6 +43,7 @@ export default function ProductsTable({
   selected = [],
   setSelected,
 }: ProductsTableProps) {
+  const { t } = useLocale();
   const router = useRouter();
   const [deleteDialog, setDeleteDialog] = useState<{
     open: boolean;
@@ -57,14 +59,14 @@ export default function ProductsTable({
         method: "DELETE",
       });
       if (res.ok) {
-        toast.success("Layanan dihapus");
+        toast.success(t("Layanan dihapus"));
         onRefresh?.();
         setDeleteDialog({ open: false, productId: null, productName: "" });
       } else {
-        toast.error("Gagal menghapus layanan");
+        toast.error(t("Gagal menghapus layanan"));
       }
     } catch {
-      toast.error("Gagal menghapus layanan: koneksi bermasalah");
+      toast.error(t("Gagal menghapus layanan: koneksi bermasalah"));
     }
   };
 
@@ -77,14 +79,14 @@ export default function ProductsTable({
       });
       if (res.ok) {
         toast.success(
-          status ? "Layanan dinonaktifkan" : "Layanan diaktifkan",
+          status ? t("Layanan dinonaktifkan") : t("Layanan diaktifkan"),
         );
         onRefresh?.();
       } else {
-        toast.error("Gagal mengubah status layanan");
+        toast.error(t("Gagal mengubah status layanan"));
       }
     } catch {
-      toast.error("Gagal mengubah status layanan: koneksi bermasalah");
+      toast.error(t("Gagal mengubah status layanan: koneksi bermasalah"));
     }
   };
 
@@ -115,18 +117,20 @@ export default function ProductsTable({
 
       if (!res.ok || !result?.success) {
         toast.error(
-          `Gagal menghapus layanan terpilih: ${
-            result?.error ?? `error ${res.status}`
-          }`,
+          t("Gagal menghapus layanan terpilih: {error}", {
+            error: result?.error ?? t("error {status}", { status: res.status }),
+          }),
         );
         return;
       }
 
-      toast.success(`${selected.length} layanan dihapus`);
+      toast.success(
+        t("{count} layanan dihapus", { count: selected.length }),
+      );
       onRefresh?.();
       setSelected?.([]);
     } catch {
-      toast.error("Gagal menghapus layanan terpilih: koneksi bermasalah");
+      toast.error(t("Gagal menghapus layanan terpilih: koneksi bermasalah"));
     }
   };
 
@@ -135,14 +139,14 @@ export default function ProductsTable({
       {selected.length > 0 && (
         <div className="flex items-center gap-2 mb-4">
           <span className="text-body-sm text-muted-foreground">
-            {selected.length} dipilih
+            {t("{count} dipilih", { count: selected.length })}
           </span>
           <Button
             variant="destructive"
             size="sm"
             onClick={() => setBulkDialogOpen(true)}
           >
-            Hapus
+            {t("Hapus")}
           </Button>
         </div>
       )}
@@ -162,25 +166,25 @@ export default function ProductsTable({
                 </th>
               )}
               <th className="text-left p-3 font-medium text-foreground">
-                Nama Layanan
+                {t("Nama Layanan")}
               </th>
               <th className="text-left p-3 font-medium text-foreground">
-                Kategori
+                {t("Kategori")}
               </th>
               <th className="text-left p-3 font-medium text-foreground">
-                Harga
+                {t("Harga")}
               </th>
               <th className="text-left p-3 font-medium text-foreground">
-                Durasi
+                {t("Durasi")}
               </th>
               <th className="text-left p-3 font-medium text-foreground">
-                Status
+                {t("Status")}
               </th>
               <th className="text-left p-3 font-medium text-foreground">
-                Dibuat
+                {t("Dibuat")}
               </th>
               <th className="text-right p-3 font-medium text-foreground">
-                Aksi
+                {t("Aksi")}
               </th>
             </tr>
           </thead>
@@ -191,7 +195,7 @@ export default function ProductsTable({
                   colSpan={setSelected ? 8 : 7}
                   className="p-8 text-center text-muted-foreground text-body"
                 >
-                  Tidak ada layanan
+                  {t("Tidak ada layanan")}
                 </td>
               </tr>
             ) : (
@@ -219,14 +223,14 @@ export default function ProductsTable({
                   </td>
                   <td className="p-3">
                     <Badge variant="outline" className="border-border">
-                      {CATEGORY_LABELS[product.category]}
+                      {t(CATEGORY_LABELS[product.category])}
                     </Badge>
                   </td>
                   <td className="p-3 font-medium text-foreground">
                     {formatCurrency(parseFloat(product.price))}
                   </td>
                   <td className="p-3 text-foreground">
-                    {formatDuration(product.duration)}
+                    {t(formatDuration(product.duration))}
                   </td>
                   <td className="p-3">
                     <Badge
@@ -237,7 +241,7 @@ export default function ProductsTable({
                           : "bg-muted text-muted-foreground"
                       }
                     >
-                      {product.isActive ? "Aktif" : "Nonaktif"}
+                      {product.isActive ? t("Aktif") : t("Nonaktif")}
                     </Badge>
                   </td>
                   <td className="p-3 text-muted-foreground">
@@ -257,7 +261,7 @@ export default function ProductsTable({
                           }
                         >
                           <Edit className="h-4 w-4 mr-2" />
-                          Edit
+                          {t("Edit")}
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() =>
@@ -267,12 +271,12 @@ export default function ProductsTable({
                           {product.isActive ? (
                             <>
                               <EyeOff className="h-4 w-4 mr-2" />
-                              Nonaktifkan
+                              {t("Nonaktifkan")}
                             </>
                           ) : (
                             <>
                               <Eye className="h-4 w-4 mr-2" />
-                              Aktifkan
+                              {t("Aktifkan")}
                             </>
                           )}
                         </DropdownMenuItem>
@@ -287,7 +291,7 @@ export default function ProductsTable({
                           }
                         >
                           <Trash2 className="h-4 w-4 mr-2" />
-                          Hapus
+                          {t("Hapus")}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -302,9 +306,12 @@ export default function ProductsTable({
       <ConfirmDialog
         open={bulkDialogOpen}
         onOpenChange={setBulkDialogOpen}
-        title="Hapus layanan terpilih?"
-        description={`${selected.length} layanan akan dihapus dan disembunyikan dari katalog. Tindakan ini tidak bisa dibatalkan dari sini.`}
-        confirmLabel="Hapus"
+        title={t("Hapus layanan terpilih?")}
+        description={t(
+          "{count} layanan akan dihapus dan disembunyikan dari katalog. Tindakan ini tidak bisa dibatalkan dari sini.",
+          { count: selected.length },
+        )}
+        confirmLabel={t("Hapus")}
         destructive
         onConfirm={handleBulkDelete}
       />
@@ -315,18 +322,20 @@ export default function ProductsTable({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Hapus Layanan</AlertDialogTitle>
+            <AlertDialogTitle>{t("Hapus Layanan")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Yakin hapus "{deleteDialog.productName}"? Gak bisa balik.
+              {t('Yakin hapus "{name}"? Gak bisa balik.', {
+                name: deleteDialog.productName,
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Batal</AlertDialogCancel>
+            <AlertDialogCancel>{t("Batal")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               className="bg-destructive hover:bg-destructive/90"
             >
-              Hapus
+              {t("Hapus")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -16,6 +16,7 @@ import PaymentStatusBadge from "./PaymentStatusBadge";
 import type { OrderWithServices } from "@/lib/orderService";
 import { formatDate, formatCurrency } from "@/lib/utils";
 import { Eye } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 export default function OrdersTable({
   orders,
@@ -23,6 +24,7 @@ export default function OrdersTable({
   orders: OrderWithServices[];
 }) {
   const router = useRouter();
+  const { t } = useLocale();
 
   return (
     <div className="rounded-lg border overflow-hidden shadow-soft">
@@ -31,25 +33,25 @@ export default function OrdersTable({
           <TableHeader className="bg-muted">
             <TableRow>
               <TableHead className="font-semibold text-foreground">
-                Order ID
+                {t("Order ID")}
               </TableHead>
               <TableHead className="font-semibold text-foreground">
-                Customer
+                {t("Customer")}
               </TableHead>
               <TableHead className="font-semibold text-foreground hidden md:table-cell">
-                Tanggal
+                {t("Tanggal")}
               </TableHead>
               <TableHead className="font-semibold text-foreground">
-                Payment
+                {t("Payment")}
               </TableHead>
               <TableHead className="font-semibold text-foreground">
-                Status
+                {t("Status")}
               </TableHead>
               <TableHead className="font-semibold text-foreground hidden md:table-cell">
-                Total
+                {t("Total")}
               </TableHead>
               <TableHead className="font-semibold text-foreground text-right">
-                Actions
+                {t("Actions")}
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -74,10 +76,10 @@ export default function OrdersTable({
                       </svg>
                     </div>
                     <p className="font-medium text-muted-foreground">
-                      No orders found
+                      {t("No orders found")}
                     </p>
                     <p className="text-body-sm text-muted-foreground mt-1">
-                      Try adjusting your filters
+                      {t("Try adjusting your filters")}
                     </p>
                   </div>
                 </TableCell>
@@ -94,7 +96,7 @@ export default function OrdersTable({
                         {order.orderNumber}
                       </span>
                       <span className="text-caption text-muted-foreground mt-0.5">
-                        ID: {order.id}
+                        {t("ID")}: {order.id}
                       </span>
                     </div>
                   </TableCell>
@@ -106,7 +108,7 @@ export default function OrdersTable({
                       <span className="text-caption text-muted-foreground truncate max-w-[150px]">
                         {order.customer?.email ??
                           order.customerEmail ??
-                          "No email"}
+                          t("No email")}
                       </span>
                       <span className="text-caption text-muted-foreground">
                         {order.customerPhone}
@@ -133,7 +135,9 @@ export default function OrdersTable({
                       {formatCurrency(order.totalPrice)}
                     </div>
                     <div className="text-caption text-muted-foreground">
-                      {order.services.length} service(s)
+                      {t("{count} service(s)", {
+                        count: order.services.length,
+                      })}
                     </div>
                   </TableCell>
                   <TableCell className="text-right">
@@ -142,7 +146,7 @@ export default function OrdersTable({
                       size="sm"
                       onClick={() => router.push(`/admin/orders/${order.id}`)}
                       className="h-8 w-8 p-0 text-muted-foreground hover:text-primary"
-                      title="View Details"
+                      title={t("View Details")}
                     >
                       <Eye className="h-4 w-4" />
                     </Button>

@@ -9,6 +9,7 @@ import {
   Calendar,
   MessageSquare,
 } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface Step3Props {
   formData: {
@@ -31,6 +32,7 @@ function Step3PickupInfo({
   onNext,
   canProceed,
 }: Step3Props) {
+  const { t } = useLocale();
   // Get minimum date (tomorrow)
   const minDate = new Date();
   minDate.setDate(minDate.getDate() + 1);
@@ -45,9 +47,9 @@ function Step3PickupInfo({
     >
       {/* Header */}
       <div className="card-custom p-4 md:p-6">
-        <h2 className="text-h3 mb-2">Informasi Pickup</h2>
+        <h2 className="text-h3 mb-2">{t("Informasi Pickup")}</h2>
         <p className="text-body text-muted-foreground">
-          Tentukan lokasi dan waktu pengambilan sepatu
+          {t("Tentukan lokasi dan waktu pengambilan sepatu")}
         </p>
       </div>
 
@@ -60,14 +62,14 @@ function Step3PickupInfo({
             className="text-body font-semibold text-card-foreground flex items-center gap-2"
           >
             <MapPin className="h-4 w-4 text-primary" />
-            Alamat Lengkap <span className="text-destructive">*</span>
+            {t("Alamat Lengkap")} <span className="text-destructive">*</span>
           </label>
           <textarea
             id="address"
             name="address"
             value={formData.address}
             onChange={onChange}
-            placeholder="Contoh: Jl. Arcamanik No. 123, RT 01/RW 02, Arcamanik, Bandung"
+            placeholder={t("Contoh: Jl. Arcamanik No. 123, RT 01/RW 02, Arcamanik, Bandung")}
             required
             rows={4}
             className="w-full px-4 py-3 rounded-lg border-2 border-border
@@ -76,7 +78,7 @@ function Step3PickupInfo({
                      transition-all duration-200 text-body resize-none"
           />
           <p className="text-body-sm text-muted-foreground">
-            Sertakan patokan untuk memudahkan kurir
+            {t("Sertakan patokan untuk memudahkan kurir")}
           </p>
         </div>
 
@@ -87,7 +89,7 @@ function Step3PickupInfo({
             className="text-body font-semibold text-card-foreground flex items-center gap-2"
           >
             <Calendar className="h-4 w-4 text-primary" />
-            Tanggal Pickup <span className="text-destructive">*</span>
+            {t("Tanggal Pickup")} <span className="text-destructive">*</span>
           </label>
           <input
             type="date"
@@ -103,7 +105,7 @@ function Step3PickupInfo({
                      transition-all duration-200 text-body"
           />
           <p className="text-body-sm text-muted-foreground">
-            Pickup tersedia H+1 dari hari pemesanan
+            {t("Pickup tersedia H+1 dari hari pemesanan")}
           </p>
         </div>
 
@@ -114,9 +116,9 @@ function Step3PickupInfo({
             className="text-body font-semibold text-card-foreground flex items-center gap-2"
           >
             <MessageSquare className="h-4 w-4 text-primary" />
-            Catatan Tambahan{" "}
+            {t("Catatan Tambahan")}{" "}
             <span className="text-body-sm text-muted-foreground">
-              (Opsional)
+              {t("(Opsional)")}
             </span>
           </label>
           <textarea
@@ -124,7 +126,7 @@ function Step3PickupInfo({
             name="notes"
             value={formData.notes}
             onChange={onChange}
-            placeholder="Tambahkan catatan khusus untuk pesanan Anda (misal: kondisi sepatu, preferensi waktu pickup, dll)"
+            placeholder={t("Tambahkan catatan khusus untuk pesanan Anda (misal: kondisi sepatu, preferensi waktu pickup, dll)")}
             rows={3}
             className="w-full px-4 py-3 rounded-lg border-2 border-border
                      bg-card text-card-foreground
@@ -136,12 +138,12 @@ function Step3PickupInfo({
         {/* Info Box */}
         <div className="p-4 bg-warning/10 border border-warning/30 rounded-lg">
           <p className="text-body-sm text-warning font-medium mb-2">
-            Jam Operasional Pickup
+            {t("Jam Operasional Pickup")}
           </p>
           <p className="text-body-sm text-card-foreground">
-            Senin - Sabtu: 09.00 - 17.00 WIB
+            {t("Senin - Sabtu: 09.00 - 17.00 WIB")}
             <br />
-            Minggu & Libur: Tutup
+            {t("Minggu & Libur: Tutup")}
           </p>
         </div>
       </div>
@@ -156,7 +158,7 @@ function Step3PickupInfo({
                    transition-all duration-200 flex items-center justify-center gap-2"
         >
           <ArrowLeft className="h-5 w-5" />
-          Kembali
+          {t("Kembali")}
         </button>
         <button
           onClick={onNext}
@@ -173,7 +175,7 @@ function Step3PickupInfo({
           `}
           style={{ boxShadow: canProceed ? "var(--shadow-md)" : "none" }}
         >
-          Lanjut
+          {t("Lanjut")}
           <ArrowRight className="h-5 w-5" />
         </button>
       </div>

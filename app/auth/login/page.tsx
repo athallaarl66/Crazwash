@@ -1,10 +1,14 @@
 import { Suspense } from "react";
 import LoginView from "./LoginView";
+import { getT } from "@/lib/i18n/server";
 
-export const metadata = {
-  title: "Login | Cuci Sepatu App",
-  description: "Login ke admin dashboard",
-};
+export async function generateMetadata() {
+  const t = await getT();
+  return {
+    title: t("Login | Cuci Sepatu App"),
+    description: t("Login ke admin dashboard"),
+  };
+}
 
 export default function LoginPage() {
   return (

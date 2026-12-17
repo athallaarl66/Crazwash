@@ -22,6 +22,7 @@ import {
   ORDER_STATUS_TRANSITIONS,
 } from "@/lib/constants";
 import { updateOrderStatusAction } from "../action";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 type Props = {
   orderId: number;
@@ -29,6 +30,7 @@ type Props = {
 };
 
 export default function OrderStatusBadge({ orderId, status }: Props) {
+  const { t } = useLocale();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [pendingChange, setPendingChange] = useState<OrderStatus | null>(null);
@@ -44,13 +46,19 @@ export default function OrderStatusBadge({ orderId, status }: Props) {
       const result = await updateOrderStatusAction(orderId, next);
 
       if (result?.success) {
-        toast.success(`Status diubah ke "${ORDER_STATUS_LABELS[next]}"`);
+        toast.success(
+          t("Status diubah ke {status}", {
+            status: t(ORDER_STATUS_LABELS[next]),
+          }),
+        );
         // The action revalidates the affected paths; refresh so the row shows what
         // storage actually holds.
         router.refresh();
       } else {
         toast.error(
-          `Gagal mengubah status: ${result?.error ?? "kesalahan tidak diketahui"}`,
+          t("Gagal mengubah status: {error}", {
+            error: result?.error ?? t("kesalahan tidak diketahui"),
+          }),
         );
       }
     });
@@ -72,14 +80,23 @@ export default function OrderStatusBadge({ orderId, status }: Props) {
   const destructive =
     pendingChange !== null && ORDER_STATUS_DESTRUCTIVE.includes(pendingChange);
   const confirmTitle = destructive
-    ? "Batalkan pesanan?"
-    : "Ubah status final?";
+    ? t("Batalkan pesanan?")
+    : t("Ubah status final?");
   const confirmDescription =
     pendingChange === null
       ? ""
       : destructive
-        ? `Pesanan akan ditandai "${ORDER_STATUS_LABELS[pendingChange]}". Pekerjaan yang sudah dijanjikan ke pelanggan tidak dilanjutkan.`
-        : `Status pesanan sudah final ("${ORDER_STATUS_LABELS[current]}"). Yakin ubah ke "${ORDER_STATUS_LABELS[pendingChange]}"?`;
+        ? t(
+            'Pesanan akan ditandai "{status}". Pekerjaan yang sudah dijanjikan ke pelanggan tidak dilanjutkan.',
+            { status: t(ORDER_STATUS_LABELS[pendingChange]) },
+          )
+        : t(
+            'Status pesanan sudah final ("{current}"). Yakin ubah ke "{next}"?',
+            {
+              current: t(ORDER_STATUS_LABELS[current]),
+              next: t(ORDER_STATUS_LABELS[pendingChange]),
+            },
+          );
 
   return (
     <>
@@ -93,21 +110,21 @@ export default function OrderStatusBadge({ orderId, status }: Props) {
           {isPending ? (
             <div className="flex items-center gap-2">
               <Loader2 className="h-3 w-3 animate-spin" />
-              Updating...
+              {t("Updating...")}
             </div>
           ) : (
-            <SelectValue>{ORDER_STATUS_LABELS[current]}</SelectValue>
+            <SelectValue>{t(ORDER_STATUS_LABELS[current])}</SelectValue>
           )}
         </SelectTrigger>
 
         <SelectContent>
           <SelectItem value={current} disabled>
-            {ORDER_STATUS_LABELS[current]}
+            {t(ORDER_STATUS_LABELS[current])}
           </SelectItem>
 
           {nextStatuses.map((s) => (
             <SelectItem key={s} value={s}>
-              {ORDER_STATUS_LABELS[s]}
+              {t(ORDER_STATUS_LABELS[s])}
             </SelectItem>
           ))}
         </SelectContent>
@@ -120,7 +137,7 @@ export default function OrderStatusBadge({ orderId, status }: Props) {
         }}
         title={confirmTitle}
         description={confirmDescription}
-        confirmLabel={destructive ? "Batalkan pesanan" : "Ubah status"}
+        confirmLabel={destructive ? t("Batalkan pesanan") : t("Ubah status")}
         destructive={destructive}
         onConfirm={() => {
           const next = pendingChange;

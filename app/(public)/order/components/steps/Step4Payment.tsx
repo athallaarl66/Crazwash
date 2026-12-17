@@ -13,6 +13,7 @@ import {
   QrCode,
 } from "lucide-react";
 import type { PaymentDestination, PaymentMethodId } from "@/lib/business-config";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface Step4Props {
   /** Destinations configured by the business; empty means checkout cannot be completed. */
@@ -43,6 +44,7 @@ function Step4Payment({
   error,
   canSubmit,
 }: Step4Props) {
+  const { t } = useLocale();
   const selected = paymentDestinations.find(
     (destination) => destination.method === paymentMethod,
   );
@@ -56,10 +58,9 @@ function Step4Payment({
         className="card-custom p-6 text-center"
       >
         <AlertCircle className="h-10 w-10 text-destructive mx-auto mb-3" />
-        <h2 className="text-h4 mb-2">Pembayaran Belum Dikonfigurasi</h2>
+        <h2 className="text-h4 mb-2">{t("Pembayaran Belum Dikonfigurasi")}</h2>
         <p className="text-body text-muted-foreground">
-          Metode pembayaran belum diatur. Hubungi admin untuk menyelesaikan
-          pesanan Anda.
+          {t("Metode pembayaran belum diatur. Hubungi admin untuk menyelesaikan pesanan Anda.")}
         </p>
         <button
           onClick={onBack}
@@ -68,7 +69,7 @@ function Step4Payment({
                    transition-all duration-200 inline-flex items-center justify-center gap-2"
         >
           <ArrowLeft className="h-5 w-5" />
-          Kembali
+          {t("Kembali")}
         </button>
       </motion.div>
     );
@@ -83,9 +84,9 @@ function Step4Payment({
     >
       {/* Header */}
       <div className="card-custom p-4 md:p-6">
-        <h2 className="text-h3 mb-2">Metode Pembayaran</h2>
+        <h2 className="text-h3 mb-2">{t("Metode Pembayaran")}</h2>
         <p className="text-body text-muted-foreground">
-          Pilih cara pembayaran yang Anda inginkan
+          {t("Pilih cara pembayaran yang Anda inginkan")}
         </p>
       </div>
 
@@ -171,7 +172,7 @@ function Step4Payment({
           className="card-custom p-4 md:p-6"
         >
           <h3 className="text-h4 mb-4 text-card-foreground">
-            Detail Pembayaran
+            {t("Detail Pembayaran")}
           </h3>
 
           {selected.accounts.length > 0 && (
@@ -185,11 +186,11 @@ function Step4Payment({
                     {account.label}
                   </p>
                   <p className="text-body-sm text-muted-foreground">
-                    Nomor: <span className="font-mono">{account.value}</span>
+                    {t("Nomor:")} <span className="font-mono">{account.value}</span>
                   </p>
                   {account.holder && (
                     <p className="text-body-sm text-muted-foreground">
-                      Atas Nama: {account.holder}
+                      {t("Atas Nama:")} {account.holder}
                     </p>
                   )}
                 </div>
@@ -201,7 +202,7 @@ function Step4Payment({
             <div className="text-center">
               <Image
                 src={selected.qrImageUrl}
-                alt={`${selected.name} code`}
+                alt={`${selected.name} ${t("code")}`}
                 width={192}
                 height={192}
                 className="mx-auto mb-4 border border-border rounded-lg"
@@ -230,7 +231,7 @@ function Step4Payment({
           <AlertCircle className="h-5 w-5 text-destructive flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-body font-semibold text-destructive mb-1">
-              Gagal Membuat Pesanan
+              {t("Gagal Membuat Pesanan")}
             </p>
             <p className="text-body-sm text-destructive/80">{error}</p>
           </div>
@@ -240,8 +241,7 @@ function Step4Payment({
       {/* Info Box */}
       <div className="p-4 bg-info/10 border border-info/30 rounded-lg">
         <p className="text-body-sm text-info">
-        Konfirmasi pembayaran akan dikirim melalui WhatsApp setelah Anda
-        menyelesaikan pesanan
+        {t("Konfirmasi pembayaran akan dikirim melalui WhatsApp setelah Anda menyelesaikan pesanan")}
         </p>
       </div>
 
@@ -257,7 +257,7 @@ function Step4Payment({
                    disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <ArrowLeft className="h-5 w-5" />
-          Kembali
+          {t("Kembali")}
         </button>
         <button
           onClick={onSubmit}
@@ -279,12 +279,12 @@ function Step4Payment({
           {loading ? (
             <>
               <Loader2 className="h-5 w-5 animate-spin" />
-              Memproses...
+              {t("Memproses...")}
             </>
           ) : (
             <>
               <CreditCard className="h-5 w-5" />
-              Buat Pesanan
+              {t("Buat Pesanan")}
             </>
           )}
         </button>

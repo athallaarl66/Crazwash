@@ -2,9 +2,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { getT } from "@/lib/i18n/server";
 
-export function Footer() {
+export async function Footer() {
   const currentYear = new Date().getFullYear();
+  const t = await getT();
 
   return (
     <footer className="border-t border-border bg-muted">
@@ -25,8 +27,9 @@ export function Footer() {
             </div>
 
             <p className="text-body-sm text-muted-foreground leading-relaxed">
-              Layanan cuci sepatu profesional dengan hasil maksimal dan harga
-              terjangkau.
+              {t(
+                "Layanan cuci sepatu profesional dengan hasil maksimal dan harga terjangkau.",
+              )}
             </p>
           </div>
 
@@ -49,7 +52,7 @@ export function Footer() {
                   href="/services"
                   className="text-body-sm text-muted-foreground hover:text-accent transition-colors"
                 >
-                  Layanan
+                  {t("Layanan")}
                 </Link>
               </li>
               <li>
@@ -57,7 +60,7 @@ export function Footer() {
                   href="/order"
                   className="text-body-sm text-muted-foreground hover:text-accent transition-colors"
                 >
-                  Pesan Sekarang
+                  {t("Pesan Sekarang")}
                 </Link>
               </li>
             </ul>
@@ -66,7 +69,7 @@ export function Footer() {
           {/* Layanan */}
           <div className="md:col-span-1">
             <h3 className="font-semibold text-foreground mb-4 text-body">
-              Layanan
+              {t("Layanan")}
             </h3>
             <ul className="space-y-2.5">
               <li className="text-body-sm text-muted-foreground">Basic Wash</li>
@@ -77,7 +80,7 @@ export function Footer() {
                 Deep Cleaning
               </li>
               <li className="text-body-sm text-muted-foreground">
-                Treatment Khusus
+                {t("Treatment Khusus")}
               </li>
             </ul>
           </div>
@@ -85,7 +88,7 @@ export function Footer() {
           {/* Contact */}
           <div className="md:col-span-1">
             <h3 className="font-semibold text-foreground mb-4 text-body">
-              Kontak
+              {t("Kontak")}
             </h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-body-sm text-muted-foreground">

@@ -67,7 +67,7 @@ export async function PATCH(
     return NextResponse.json({
       success: true,
       data: product,
-      message: "Layanan berhasil diperbarui",
+      message: "Service updated successfully",
     });
   } catch (error: any) {
     return NextResponse.json(
@@ -100,7 +100,7 @@ export async function DELETE(
 
     return NextResponse.json({
       success: true,
-      message: "Layanan berhasil dihapus",
+      message: "Service deleted successfully",
     });
   } catch (error: any) {
     return NextResponse.json(

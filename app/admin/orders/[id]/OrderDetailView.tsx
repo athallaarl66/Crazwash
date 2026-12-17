@@ -8,6 +8,7 @@ import { formatCurrency, formatDate, formatDateTime } from "@/lib/utils";
 import type { OrderWithServices } from "@/lib/orderService";
 import OrderStatusBadge from "../components/OrderStatusBadge";
 import PaymentStatusBadge from "../components/PaymentStatusBadge";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 type StatusHistoryEntry = {
   status?: string;
@@ -40,6 +41,7 @@ export default function OrderDetailView({
 }: {
   order: OrderWithServices;
 }) {
+  const { t } = useLocale();
   const history = historyEntries(order.statusHistory);
   const hasNotes = Boolean(order.notes || order.adminNotes);
   const pickupAddress = [order.address, order.city].filter(Boolean).join(", ");
@@ -51,11 +53,13 @@ export default function OrderDetailView({
         className="inline-flex items-center gap-2 text-body-sm text-muted-foreground hover:text-primary transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
-        Kembali ke Orders
+        {t("Kembali ke Orders")}
       </Link>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <h1 className="text-h2 text-primary">Order #{order.id}</h1>
+        <h1 className="text-h2 text-primary">
+          {t("Order #{id}", { id: order.id })}
+        </h1>
 
         {/* Status and payment are changed from here, so the operator does not have
             to hunt the order down in the list to move it forward. */}
@@ -70,52 +74,56 @@ export default function OrderDetailView({
 
       <Card className="card-custom">
         <CardHeader>
-          <CardTitle className="text-h4">Customer</CardTitle>
+          <CardTitle className="text-h4">{t("Customer")}</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Field
-            label="Nama"
+            label={t("Nama")}
             value={order.customer?.name ?? order.customerName}
           />
-          <Field label="Telepon" value={order.customerPhone} />
+          <Field label={t("Telepon")} value={order.customerPhone} />
           <Field
-            label="Email"
-            value={order.customer?.email ?? order.customerEmail ?? "Tidak ada"}
+            label={t("Email")}
+            value={
+              order.customer?.email ?? order.customerEmail ?? t("Tidak ada")
+            }
           />
-          <Field label="Order Number" value={order.orderNumber} />
+          <Field label={t("Order Number")} value={order.orderNumber} />
         </CardContent>
       </Card>
 
       <Card className="card-custom">
         <CardHeader>
-          <CardTitle className="text-h4">Pickup &amp; Pembayaran</CardTitle>
+          <CardTitle className="text-h4">{t("Pickup & Pembayaran")}</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Field label="Alamat Pickup" value={pickupAddress} />
+          <Field label={t("Alamat Pickup")} value={pickupAddress} />
           <Field
-            label="Tanggal Pickup"
+            label={t("Tanggal Pickup")}
             value={
-              order.pickupDate ? formatDate(order.pickupDate) : "Belum dijadwalkan"
+              order.pickupDate
+                ? formatDate(order.pickupDate)
+                : t("Belum dijadwalkan")
             }
           />
           <Field
-            label="Metode Pembayaran"
-            value={order.paymentMethod ?? "Belum dipilih"}
+            label={t("Metode Pembayaran")}
+            value={order.paymentMethod ?? t("Belum dipilih")}
           />
           <Field
-            label="Bukti Pembayaran"
-            value={order.paymentProof ?? "Belum diunggah"}
+            label={t("Bukti Pembayaran")}
+            value={order.paymentProof ?? t("Belum diunggah")}
           />
           <Field
-            label="Dibuat"
+            label={t("Dibuat")}
             value={formatDateTime(order.createdAt)}
           />
           <Field
-            label="Selesai"
+            label={t("Selesai")}
             value={
               order.completedDate
                 ? formatDateTime(order.completedDate)
-                : "Belum selesai"
+                : t("Belum selesai")
             }
           />
         </CardContent>
@@ -123,22 +131,21 @@ export default function OrderDetailView({
 
       <Card className="card-custom">
         <CardHeader>
-          <CardTitle className="text-h4">Catatan</CardTitle>
+          <CardTitle className="text-h4">{t("Catatan")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           {hasNotes ? (
             <>
               {order.notes && (
-                <Field label="Catatan Pelanggan" value={order.notes} />
+                <Field label={t("Catatan Pelanggan")} value={order.notes} />
               )}
               {order.adminNotes && (
-                <Field label="Catatan Internal" value={order.adminNotes} />
+                <Field label={t("Catatan Internal")} value={order.adminNotes} />
               )}
             </>
           ) : (
             <p className="text-body-sm text-muted-foreground">
-              Tidak ada catatan pelanggan maupun catatan internal untuk pesanan
-              ini.
+              {t("Tidak ada catatan pelanggan maupun catatan internal untuk pesanan ini.")}
             </p>
           )}
         </CardContent>
@@ -146,7 +153,7 @@ export default function OrderDetailView({
 
       <Card className="card-custom">
         <CardHeader>
-          <CardTitle className="text-h4">Services</CardTitle>
+          <CardTitle className="text-h4">{t("Services")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {order.services.map((service) => (
@@ -167,7 +174,7 @@ export default function OrderDetailView({
 
                 <div className="mt-2 text-body-sm text-muted-foreground">
                   {formatCurrency(service.unitPrice)} × {service.shoesQty}{" "}
-                  pasang
+                  {t("pasang")}
                 </div>
               </div>
 
@@ -181,24 +188,24 @@ export default function OrderDetailView({
 
       <Card className="card-custom">
         <CardHeader>
-          <CardTitle className="text-h4">Riwayat Status</CardTitle>
+          <CardTitle className="text-h4">{t("Riwayat Status")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {history.length === 0 ? (
             <p className="text-body-sm text-muted-foreground">
-              Belum ada riwayat status tercatat.
+              {t("Belum ada riwayat status tercatat.")}
             </p>
           ) : (
             history.map((entry, index) => (
               <div key={index} className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="outline" className="border-border">
-                    {entry.status ?? "Tidak diketahui"}
+                    {entry.status ?? t("Tidak diketahui")}
                   </Badge>
                   <span className="text-body-sm text-muted-foreground">
                     {entry.timestamp
                       ? formatDateTime(entry.timestamp)
-                      : "Waktu tidak tercatat"}
+                      : t("Waktu tidak tercatat")}
                   </span>
                 </div>
                 {entry.note && (
@@ -214,7 +221,7 @@ export default function OrderDetailView({
       </Card>
 
       <div className="flex justify-end text-h4 font-bold text-primary">
-        Total: {formatCurrency(order.totalPrice)}
+        {t("Total")}: {formatCurrency(order.totalPrice)}
       </div>
     </div>
   );

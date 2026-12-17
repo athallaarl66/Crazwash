@@ -34,6 +34,7 @@ import {
   Tag,
 } from "lucide-react";
 import type { ProductFormData } from "@/lib/productService";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface EditFormProps {
   productId: string;
@@ -41,6 +42,7 @@ interface EditFormProps {
 }
 
 export default function EditForm({ productId, initialData }: EditFormProps) {
+  const { t } = useLocale();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -68,9 +70,9 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
       if (!response.ok) throw new Error("Failed to fetch");
       const result = await response.json();
       if (result.success) setProduct(result.data);
-      else setError(result.error || "Gagal memuat data");
+      else setError(result.error || t("Gagal memuat data"));
     } catch (err: any) {
-      setError(err.message || "Terjadi kesalahan");
+      setError(err.message || t("Terjadi kesalahan"));
     }
   };
 
@@ -109,17 +111,17 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
       }
 
       if (result.success) {
-        setSuccess("Layanan berhasil diperbarui!");
+        setSuccess(t("Layanan berhasil diperbarui!"));
         setTimeout(() => {
           router.push("/admin/service");
           router.refresh();
         }, 1500);
       } else {
-        setError(result.error || "Gagal memperbarui layanan");
+        setError(result.error || t("Gagal memperbarui layanan"));
       }
     } catch (err: any) {
       console.error("❌ SUBMIT ERROR:", err);
-      setError(err.message || "Terjadi kesalahan");
+      setError(err.message || t("Terjadi kesalahan"));
     } finally {
       setLoading(false);
     }
@@ -129,7 +131,7 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
     return (
       <div className="flex flex-col items-center justify-center py-20">
         <Loader2 className="h-12 w-12 text-primary animate-spin mb-4" />
-        <p className="text-muted-foreground">Memuat data layanan...</p>
+        <p className="text-muted-foreground">{t("Memuat data layanan...")}</p>
       </div>
     );
   }
@@ -139,7 +141,8 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
       <CardHeader className="bg-muted border-b border-border">
         <CardTitle className="flex items-center gap-3 text-h4">
           <Package className="h-7 w-7 text-primary" />
-          Edit Layanan: <span className="text-primary">{product.name}</span>
+          {t("Edit Layanan:")}{" "}
+          <span className="text-primary">{product.name}</span>
         </CardTitle>
       </CardHeader>
 
@@ -167,7 +170,7 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
           {/* BASIC INFORMATION SECTION */}
           <div className="space-y-6">
             <h3 className="text-h5 text-foreground border-l-4 border-primary pl-3">
-              Informasi Dasar
+              {t("Informasi Dasar")}
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -177,7 +180,7 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
                   htmlFor="name"
                   className="font-semibold flex items-center gap-2 text-foreground"
                 >
-                  <span>Nama Layanan</span>
+                  <span>{t("Nama Layanan")}</span>
                   <span className="text-destructive">*</span>
                 </Label>
                 <Input
@@ -185,11 +188,11 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
                   name="name"
                   defaultValue={product.name}
                   required
-                  placeholder="Contoh: Premium Clean"
+                  placeholder={t("Contoh: Premium Clean")}
                   className="h-12"
                 />
                 <p className="text-body-sm text-muted-foreground">
-                  Nama layanan yang akan ditampilkan
+                  {t("Nama layanan yang akan ditampilkan")}
                 </p>
               </div>
 
@@ -199,7 +202,7 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
                   htmlFor="category"
                   className="font-semibold flex items-center gap-2 text-foreground"
                 >
-                  <span>Kategori</span>
+                  <span>{t("Kategori")}</span>
                   <span className="text-destructive">*</span>
                 </Label>
                 <Select
@@ -208,7 +211,7 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
                   required
                 >
                   <SelectTrigger className="h-12">
-                    <SelectValue placeholder="Pilih kategori" />
+                    <SelectValue placeholder={t("Pilih kategori")} />
                   </SelectTrigger>
                   <SelectContent>
                     {CATEGORY_OPTIONS.map((option) => (
@@ -218,9 +221,9 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
                         className="py-3"
                       >
                         <div className="flex flex-col">
-                          <span className="font-medium">{option.label}</span>
+                          <span className="font-medium">{t(option.label)}</span>
                           <span className="text-caption text-muted-foreground">
-                            {option.description}
+                            {t(option.description)}
                           </span>
                         </div>
                       </SelectItem>
@@ -236,18 +239,18 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
                 htmlFor="description"
                 className="font-semibold text-foreground"
               >
-                Deskripsi Layanan
+                {t("Deskripsi Layanan")}
               </Label>
               <Textarea
                 id="description"
                 name="description"
                 defaultValue={product.description || ""}
                 rows={4}
-                placeholder="Jelaskan detail layanan, manfaat, dan proses pengerjaan..."
+                placeholder={t("Jelaskan detail layanan, manfaat, dan proses pengerjaan...")}
                 className="resize-none"
               />
               <p className="text-body-sm text-muted-foreground">
-                Deskripsi akan ditampilkan ke pelanggan
+                {t("Deskripsi akan ditampilkan ke pelanggan")}
               </p>
             </div>
           </div>
@@ -255,7 +258,7 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
           {/* PRICING & DURATION SECTION */}
           <div className="space-y-6">
             <h3 className="text-h5 text-foreground border-l-4 border-primary pl-3">
-              Harga & Durasi
+              {t("Harga & Durasi")}
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -265,7 +268,7 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
                   htmlFor="price"
                   className="font-semibold flex items-center gap-2 text-foreground"
                 >
-                  <span>Harga per Sepatu (Rp)</span>
+                  <span>{t("Harga per Sepatu (Rp)")}</span>
                   <span className="text-destructive">*</span>
                 </Label>
                 <div className="relative">
@@ -285,7 +288,7 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
                   />
                 </div>
                 <p className="text-body-sm text-muted-foreground">
-                  Minimal Rp 1.000
+                  {t("Minimal Rp 1.000")}
                 </p>
               </div>
 
@@ -295,7 +298,11 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
                   htmlFor="duration"
                   className="font-semibold flex items-center gap-2 text-foreground"
                 >
-                  <span>Durasi Pengerjaan ({SERVICE_DURATION_UNIT})</span>
+                  <span>
+                    {t("Durasi Pengerjaan ({unit})", {
+                      unit: SERVICE_DURATION_UNIT,
+                    })}
+                  </span>
                   <span className="text-destructive">*</span>
                 </Label>
                 <div className="relative">
@@ -313,7 +320,9 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
                   />
                 </div>
                 <p className="text-body-sm text-muted-foreground">
-                  Estimasi waktu pengerjaan ({SERVICE_DURATION_RANGE_LABEL})
+                  {t("Estimasi waktu pengerjaan ({range})", {
+                    range: SERVICE_DURATION_RANGE_LABEL,
+                  })}
                 </p>
               </div>
             </div>
@@ -322,7 +331,7 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
           {/* STATUS SECTION */}
           <div className="space-y-6">
             <h3 className="text-h5 text-foreground border-l-4 border-primary pl-3">
-              Status & Visibilitas
+              {t("Status & Visibilitas")}
             </h3>
 
             <div className="flex items-center justify-between p-6 bg-muted rounded-xl border border-border">
@@ -331,10 +340,10 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
                   htmlFor="isActive"
                   className="font-semibold text-h5 text-foreground"
                 >
-                  Aktifkan Layanan
+                  {t("Aktifkan Layanan")}
                 </Label>
                 <p className="text-muted-foreground">
-                  Tampilkan layanan ini ke pelanggan
+                  {t("Tampilkan layanan ini ke pelanggan")}
                 </p>
               </div>
               <Switch
@@ -356,7 +365,7 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
               className="flex-1 h-12 gap-2"
             >
               <X className="h-4 w-4" />
-              Batal
+              {t("Batal")}
             </Button>
             <Button
               type="submit"
@@ -366,12 +375,12 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
               {loading ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Menyimpan...
+                  {t("Menyimpan...")}
                 </>
               ) : (
                 <>
                   <Save className="h-4 w-4" />
-                  Simpan Perubahan
+                  {t("Simpan Perubahan")}
                 </>
               )}
             </Button>

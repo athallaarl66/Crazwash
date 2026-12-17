@@ -3,6 +3,7 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart3, Package } from "lucide-react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface Props {
   data: {
@@ -33,6 +34,7 @@ export default function CategoryBreakdown({
   formatCurrency,
   loading = false,
 }: Props) {
+  const { t } = useLocale();
   if (loading) {
     return (
       <Card className="card-custom">
@@ -41,7 +43,7 @@ export default function CategoryBreakdown({
           <CardTitle className="flex items-center gap-2 text-h4 text-primary">
             {" "}
             <BarChart3 className="h-5 w-5" />
-            Breakdown per Kategori
+            {t("Breakdown per Kategori")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -64,12 +66,12 @@ export default function CategoryBreakdown({
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-h4 text-primary">
             <BarChart3 className="h-5 w-5" />
-            Breakdown per Kategori
+            {t("Breakdown per Kategori")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground text-center py-8 text-body">
-            Belum ada data
+            {t("Belum ada data")}
           </p>{" "}
         </CardContent>
       </Card>
@@ -83,7 +85,7 @@ export default function CategoryBreakdown({
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-h4 text-primary">
           <BarChart3 className="h-5 w-5" />
-          Breakdown per Kategori
+          {t("Breakdown per Kategori")}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -91,7 +93,7 @@ export default function CategoryBreakdown({
           const percentage =
             totalRevenue > 0 ? (item.revenue / totalRevenue) * 100 : 0;
 
-          const label = CATEGORY_LABELS[item.category] || item.category;
+          const label = t(CATEGORY_LABELS[item.category] || item.category);
           const color = CATEGORY_COLORS[item.category] || "bg-muted";
 
           return (
@@ -108,7 +110,7 @@ export default function CategoryBreakdown({
                   </div>
                   <div className="text-caption text-muted-foreground">
                     {" "}
-                    {item.orderCount} order
+                    {t("{count} order", { count: item.orderCount })}
                   </div>
                 </div>
               </div>

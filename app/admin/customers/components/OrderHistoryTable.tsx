@@ -6,6 +6,7 @@ import Link from "next/link";
 import { OrderStatus, PaymentStatus } from "@prisma/client";
 import { ORDER_STATUS_COLORS, ORDER_STATUS_LABELS } from "@/lib/constants";
 import { formatCurrency } from "@/lib/utils";
+import { getT } from "@/lib/i18n/server";
 
 type CustomerOrder = {
   id: number;
@@ -33,15 +34,17 @@ const translatePaymentStatus = (status: PaymentStatus) => {
   return translations[status] || status;
 };
 
-export default function OrderHistoryTable({
+export default async function OrderHistoryTable({
   orders,
 }: {
   orders: CustomerOrder[];
 }) {
+  const t = await getT();
+
   if (orders.length === 0) {
     return (
       <div className="text-center py-8 text-muted-foreground">
-        Belum ada pesanan
+        {t("Belum ada pesanan")}
       </div>
     );
   }
@@ -52,19 +55,19 @@ export default function OrderHistoryTable({
         <thead className="bg-muted">
           <tr>
             <th className="text-left p-3 font-semibold text-foreground">
-              Nomor Order
+              {t("Nomor Order")}
             </th>
             <th className="text-left p-3 font-semibold text-foreground">
-              Tanggal
+              {t("Tanggal")}
             </th>
             <th className="text-right p-3 font-semibold text-foreground">
-              Total
+              {t("Total")}
             </th>
             <th className="text-center p-3 font-semibold text-foreground">
-              Status
+              {t("Status")}
             </th>
             <th className="text-center p-3 font-semibold text-foreground">
-              Pembayaran
+              {t("Pembayaran")}
             </th>
             <th />
           </tr>
@@ -96,7 +99,7 @@ export default function OrderHistoryTable({
                   variant="secondary"
                   className={ORDER_STATUS_COLORS[order.status]}
                 >
-                  {ORDER_STATUS_LABELS[order.status]}
+                  {t(ORDER_STATUS_LABELS[order.status])}
                 </Badge>
               </td>
 
@@ -105,14 +108,14 @@ export default function OrderHistoryTable({
                   variant="secondary"
                   className={paymentStatusColor[order.paymentStatus]}
                 >
-                  {translatePaymentStatus(order.paymentStatus)}
+                  {t(translatePaymentStatus(order.paymentStatus))}
                 </Badge>
               </td>
 
               <td className="p-3 text-right">
                 <Link href={`/admin/orders/${order.id}`}>
                   <button className="text-body-sm text-primary hover:text-primary/80 hover:underline">
-                    Lihat
+                    {t("Lihat")}
                   </button>
                 </Link>
               </td>

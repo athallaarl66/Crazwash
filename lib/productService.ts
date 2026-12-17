@@ -79,7 +79,7 @@ function generateSlug(name: string) {
 export function parseDurationDays(value: unknown): number {
   if (value === null || value === undefined || value === "") {
     throw new Error(
-      `Durasi wajib diisi: masukkan angka bulat ${SERVICE_DURATION_RANGE_LABEL}.`,
+      `Duration is required: enter a whole number between ${SERVICE_DURATION_MIN_DAYS} and ${SERVICE_DURATION_MAX_DAYS} days.`,
     );
   }
 
@@ -91,7 +91,7 @@ export function parseDurationDays(value: unknown): number {
     duration > SERVICE_DURATION_MAX_DAYS
   ) {
     throw new Error(
-      `Durasi tidak valid: masukkan angka bulat ${SERVICE_DURATION_RANGE_LABEL}.`,
+      `Invalid duration: enter a whole number between ${SERVICE_DURATION_MIN_DAYS} and ${SERVICE_DURATION_MAX_DAYS} days.`,
     );
   }
 
@@ -148,7 +148,7 @@ export async function createProduct(
   // Validate required fields
   if (!data.name || !data.price || !data.category) {
     throw new Error(
-      "Harap isi semua field yang wajib: nama, harga, kategori, durasi",
+      "Name, price, category, and duration are required",
     );
   }
 
@@ -158,7 +158,7 @@ export async function createProduct(
   // Validate category
   if (!Object.values(ProductCategory).includes(data.category)) {
     throw new Error(
-      `Kategori tidak valid. Pilih: ${Object.values(ProductCategory).join(", ")}`,
+      `Invalid category. Choose: ${Object.values(ProductCategory).join(", ")}`,
     );
   }
 

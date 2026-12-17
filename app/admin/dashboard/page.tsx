@@ -27,6 +27,7 @@ import SectionHeader from "./components/SectionHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency } from "@/lib/utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 // Lazy load heavy charts
 const RevenueChart = lazy(() => import("./components/RevenueChart"));
@@ -70,6 +71,7 @@ interface DashboardData {
 }
 
 export default function DashboardPage() {
+  const { t } = useLocale();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -125,9 +127,9 @@ export default function DashboardPage() {
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            Error loading dashboard: {error}.{" "}
+            {t("Error loading dashboard: {error}.", { error })}{" "}
             <button onClick={load} className="underline">
-              Retry
+              {t("Retry")}
             </button>
           </AlertDescription>
         </Alert>
@@ -138,7 +140,7 @@ export default function DashboardPage() {
   if (!data)
     return (
       <div className="container-custom py-8 text-muted-foreground">
-        Data kosong
+        {t("Data kosong")}
       </div>
     );
 
@@ -146,8 +148,10 @@ export default function DashboardPage() {
     <div className="container-custom py-8 space-y-8">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-h2 text-primary">Dashboard Admin</h1>
-          <p className="text-muted-foreground">Analisis Bisnis Cuci Sepatu</p>
+          <h1 className="text-h2 text-primary">{t("Dashboard Admin")}</h1>
+          <p className="text-muted-foreground">
+            {t("Analisis Bisnis Cuci Sepatu")}
+          </p>
         </div>
 
         <div className="flex items-center gap-2">
@@ -157,12 +161,12 @@ export default function DashboardPage() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="7d">7 Hari</SelectItem>
-              <SelectItem value="30d">30 Hari</SelectItem>
-              <SelectItem value="90d">90 Hari</SelectItem>
-              <SelectItem value="6m">6 Bulan</SelectItem>
-              <SelectItem value="1y">1 Tahun</SelectItem>
-              <SelectItem value="all">Semua</SelectItem>
+              <SelectItem value="7d">{t("7 Hari")}</SelectItem>
+              <SelectItem value="30d">{t("30 Hari")}</SelectItem>
+              <SelectItem value="90d">{t("90 Hari")}</SelectItem>
+              <SelectItem value="6m">{t("6 Bulan")}</SelectItem>
+              <SelectItem value="1y">{t("1 Tahun")}</SelectItem>
+              <SelectItem value="all">{t("Semua")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -170,32 +174,43 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard
-          title="Total Penjualan"
+          title={t("Total Penjualan")}
           value={formatCurrency(data.kpis.totalRevenue.value)}
-          subtitle={`${data.kpis.totalOrders.value} order • ${data.kpis.totalShoesCleaned.value} sepatu dicuci`}
+          subtitle={t("{orders} order • {shoes} sepatu dicuci", {
+            orders: data.kpis.totalOrders.value,
+            shoes: data.kpis.totalShoesCleaned.value,
+          })}
           growth={data.kpis.totalRevenue.growth}
           icon={<Wallet className="h-4 w-4" />}
           variant="success"
         />
         <StatCard
-          title="Total Pesanan"
+          title={t("Total Pesanan")}
           value={data.kpis.totalOrders.value}
-          subtitle={`Rata-rata ${(data.kpis.totalShoesCleaned.value / data.kpis.totalOrders.value || 0).toFixed(1)} sepatu/order`}
+          subtitle={t("Rata-rata {avg} sepatu/order", {
+            avg: (
+              data.kpis.totalShoesCleaned.value / data.kpis.totalOrders.value || 0
+            ).toFixed(1),
+          })}
           growth={data.kpis.totalOrders.growth}
           icon={<ShoppingBag className="h-4 w-4" />}
           variant="info"
         />
         <StatCard
-          title="Pelanggan Aktif"
+          title={t("Pelanggan Aktif")}
           value={data.kpis.activeCustomers.value}
-          subtitle={`dari ${data.customerStats.total} total pelanggan`}
+          subtitle={t("dari {total} total pelanggan", {
+            total: data.customerStats.total,
+          })}
           icon={<Users className="h-4 w-4" />}
           variant="default"
         />
         <StatCard
-          title="Rata-rata Pesanan"
+          title={t("Rata-rata Pesanan")}
           value={formatCurrency(data.kpis.averageOrderValue.value)}
-          subtitle={`Per ${data.kpis.totalOrders.value} order`}
+          subtitle={t("Per {orders} order", {
+            orders: data.kpis.totalOrders.value,
+          })}
           icon={<TrendingUp className="h-4 w-4" />}
           variant="warning"
         />
@@ -221,10 +236,10 @@ export default function DashboardPage() {
         <CustomerStats data={data.customerStats} />
       </div>
 
-      <SectionHeader title="Layanan Terlaris" />
+      <SectionHeader title={t("Layanan Terlaris")} />
       <TopProducts data={data.topProducts} />
 
-      <SectionHeader title="Breakdown per Kategori" />
+      <SectionHeader title={t("Breakdown per Kategori")} />
       <CategoryBreakdown
         data={data.categoryBreakdown}
         formatCurrency={formatCurrency}

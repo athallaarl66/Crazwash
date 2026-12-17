@@ -4,6 +4,7 @@
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, User, Phone, Mail } from "lucide-react";
 import { normalizePhone } from "@/lib/utils";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface Step2Props {
   formData: {
@@ -26,6 +27,7 @@ function Step2CustomerInfo({
   onNext,
   canProceed,
 }: Step2Props) {
+  const { t } = useLocale();
   // The visible prefix is always +62, so the field only ever holds the local part:
   // a pasted "0812..." or "+62812..." is trimmed as it is typed.
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -42,9 +44,9 @@ function Step2CustomerInfo({
     >
       {/* Header */}
       <div className="card-custom p-4 md:p-6">
-        <h2 className="text-h3 mb-2">Data Diri</h2>
+        <h2 className="text-h3 mb-2">{t("Data Diri")}</h2>
         <p className="text-body text-muted-foreground">
-          Isi data diri Anda untuk proses pesanan
+          {t("Isi data diri Anda untuk proses pesanan")}
         </p>
       </div>
 
@@ -57,7 +59,7 @@ function Step2CustomerInfo({
             className="text-body font-semibold text-card-foreground flex items-center gap-2"
           >
             <User className="h-4 w-4 text-primary" />
-            Nama Lengkap <span className="text-destructive">*</span>
+            {t("Nama Lengkap")} <span className="text-destructive">*</span>
           </label>
           <input
             type="text"
@@ -65,7 +67,7 @@ function Step2CustomerInfo({
             name="customerName"
             value={formData.customerName}
             onChange={onChange}
-            placeholder="Contoh: Budi Santoso"
+            placeholder={t("Contoh: Budi Santoso")}
             required
             className="w-full px-4 py-3 rounded-lg border-2 border-border
                      bg-card text-card-foreground
@@ -81,7 +83,7 @@ function Step2CustomerInfo({
             className="text-body font-semibold text-card-foreground flex items-center gap-2"
           >
             <Phone className="h-4 w-4 text-primary" />
-            Nomor Telepon <span className="text-destructive">*</span>
+            {t("Nomor Telepon")} <span className="text-destructive">*</span>
           </label>
           <div className="flex gap-2">
             <div className="px-4 py-3 bg-muted rounded-lg border-2 border-border text-body font-semibold">
@@ -102,7 +104,7 @@ function Step2CustomerInfo({
             />
           </div>
           <p className="text-body-sm text-muted-foreground">
-            Format: 8xxxxxxxxx (tanpa 0 di depan)
+            {t("Format: 8xxxxxxxxx (tanpa 0 di depan)")}
           </p>
         </div>
 
@@ -115,7 +117,7 @@ function Step2CustomerInfo({
             <Mail className="h-4 w-4 text-primary" />
             Email{" "}
             <span className="text-body-sm text-muted-foreground">
-              (Opsional)
+              {t("(Opsional)")}
             </span>
           </label>
           <input
@@ -124,7 +126,7 @@ function Step2CustomerInfo({
             name="customerEmail"
             value={formData.customerEmail}
             onChange={onChange}
-            placeholder="contoh@email.com"
+            placeholder={t("contoh@email.com")}
             className="w-full px-4 py-3 rounded-lg border-2 border-border
                      bg-card text-card-foreground
                      focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20
@@ -135,7 +137,7 @@ function Step2CustomerInfo({
         {/* Info Box */}
         <div className="p-4 bg-info/10 border border-info/30 rounded-lg">
           <p className="text-body-sm text-info">
-            Data Anda aman dan hanya digunakan untuk proses pemesanan
+            {t("Data Anda aman dan hanya digunakan untuk proses pemesanan")}
           </p>
         </div>
       </div>
@@ -150,7 +152,7 @@ function Step2CustomerInfo({
                    transition-all duration-200 flex items-center justify-center gap-2"
         >
           <ArrowLeft className="h-5 w-5" />
-          Kembali
+          {t("Kembali")}
         </button>
         <button
           onClick={onNext}
@@ -167,7 +169,7 @@ function Step2CustomerInfo({
           `}
           style={{ boxShadow: canProceed ? "var(--shadow-md)" : "none" }}
         >
-          Lanjut
+          {t("Lanjut")}
           <ArrowRight className="h-5 w-5" />
         </button>
       </div>

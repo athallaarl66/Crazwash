@@ -3,6 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, Package, ShoppingBag } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 interface Props {
   data: {
@@ -16,13 +17,14 @@ interface Props {
 }
 
 export default function TopProducts({ data, loading = false }: Props) {
+  const { t } = useLocale();
   if (loading) {
     return (
       <Card className="card-custom">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-h4 text-primary">
             <TrendingUp className="h-5 w-5" />
-            Layanan Terlaris
+            {t("Layanan Terlaris")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -45,12 +47,12 @@ export default function TopProducts({ data, loading = false }: Props) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-h4 text-primary">
             <TrendingUp className="h-5 w-5" />
-            Layanan Terlaris
+            {t("Layanan Terlaris")}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground text-center py-8 text-body">
-            Belum ada data layanan
+            {t("Belum ada data layanan")}
           </p>
         </CardContent>
       </Card>
@@ -62,7 +64,7 @@ export default function TopProducts({ data, loading = false }: Props) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-h4 text-primary">
           <TrendingUp className="h-5 w-5" />
-          Layanan Terlaris
+          {t("Layanan Terlaris")}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -96,7 +98,7 @@ export default function TopProducts({ data, loading = false }: Props) {
                     <strong className="text-primary">
                       {product.orderCount}
                     </strong>{" "}
-                    order
+                    {t("order")}
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -105,22 +107,23 @@ export default function TopProducts({ data, loading = false }: Props) {
                     <strong className="text-primary">
                       {product.totalShoes}
                     </strong>{" "}
-                    sepatu
+                    {t("sepatu")}
                   </span>
                 </div>
               </div>
 
               {/* Average per shoe */}
               <div className="text-caption text-muted-foreground ml-10">
-                Rata-rata: {formatCurrency(product.revenue / product.totalShoes)}{" "}
-                / sepatu
+                {t("Rata-rata")}:{" "}
+                {formatCurrency(product.revenue / product.totalShoes)}{" "}
+                {t("/ sepatu")}
               </div>
             </div>
 
             {/* RIGHT - Revenue */}
             <div className="text-right ml-4 mt-4 sm:mt-0">
               <div className="text-caption text-muted-foreground mb-1">
-                Total Revenue
+                {t("Total Revenue")}
               </div>
               <div className="font-bold text-success text-xl sm:text-2xl">
                 {formatCurrency(product.revenue)}

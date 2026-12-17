@@ -7,6 +7,7 @@ import { id as idLocale } from "date-fns/locale";
 import Link from "next/link";
 import { Customer } from "../types";
 import { formatCurrency } from "@/lib/utils";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 // REMOVE useState
 
 const statusColor: Record<Customer["status"], string> = {
@@ -29,6 +30,7 @@ export default function CustomersTable({
 }: {
   customers: Customer[];
 }) {
+  const { t } = useLocale();
   // REMOVE deletingId state and handleDelete function
 
   return (
@@ -37,22 +39,22 @@ export default function CustomersTable({
         <thead className="bg-muted">
           <tr>
             <th className="text-left p-3 font-semibold text-foreground">
-              Customer
+              {t("Customer")}
             </th>
             <th className="text-left p-3 font-semibold text-foreground">
-              Kontak
+              {t("Kontak")}
             </th>
             <th className="text-left p-3 font-semibold text-foreground">
-              Status
+              {t("Status")}
             </th>
             <th className="text-center p-3 font-semibold text-foreground">
-              Orders
+              {t("Orders")}
             </th>
             <th className="text-right p-3 font-semibold text-foreground">
-              Total Belanja
+              {t("Total Belanja")}
             </th>
             <th className="text-left p-3 font-semibold text-foreground">
-              Pesanan Terakhir
+              {t("Pesanan Terakhir")}
             </th>
             {/* REMOVE: Action column */}
           </tr>
@@ -65,7 +67,7 @@ export default function CustomersTable({
                 colSpan={7} // UPDATE DARI 8 KE 7
                 className="py-8 text-center text-muted-foreground"
               >
-                Tidak ada customer
+                {t("Tidak ada customer")}
               </td>
             </tr>
           ) : (
@@ -77,16 +79,16 @@ export default function CustomersTable({
                 <td className="p-3">
                   <div className="font-medium text-foreground">{c.name}</div>
                   <div className="text-caption text-muted-foreground truncate max-w-[200px]">
-                    {c.email || "Tidak ada email"}
+                    {c.email || t("Tidak ada email")}
                   </div>
                 </td>
 
                 <td className="p-3">
                   <div className="font-medium text-foreground">
                     {c.phone && c.phone.startsWith("NO-PHONE-") ? (
-                      <span className="text-warning italic">No Phone</span>
+                      <span className="text-warning italic">{t("No Phone")}</span>
                     ) : (
-                      c.phone || "No Phone"
+                      c.phone || t("No Phone")
                     )}
                   </div>
                   <div className="text-caption text-muted-foreground">
@@ -96,7 +98,7 @@ export default function CustomersTable({
 
                 <td className="p-3">
                   <Badge className={statusColor[c.status]}>
-                    {translateStatus(c.status)}
+                    {t(translateStatus(c.status))}
                   </Badge>
                 </td>
 
@@ -114,7 +116,7 @@ export default function CustomersTable({
                         addSuffix: true,
                         locale: idLocale,
                       })
-                    : "Belum ada pesanan"}
+                    : t("Belum ada pesanan")}
                 </td>
 
                 {/* REMOVE: Action td */}

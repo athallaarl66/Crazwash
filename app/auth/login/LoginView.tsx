@@ -13,8 +13,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 
 export default function LoginView() {
+  const { t } = useLocale();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -37,7 +39,7 @@ export default function LoginView() {
         try {
           setError(decodeURIComponent(result.error));
         } catch {
-          setError("Email atau password salah");
+          setError(t("Email atau password salah"));
         }
         return;
       }
@@ -46,7 +48,7 @@ export default function LoginView() {
       router.push("/admin/dashboard");
       router.refresh();
     } catch {
-      setError("Terjadi kesalahan. Coba lagi.");
+      setError(t("Terjadi kesalahan. Coba lagi."));
     } finally {
       setLoading(false);
     }
@@ -58,7 +60,7 @@ export default function LoginView() {
     <Card className="w-full max-w-md">
       <CardHeader className="text-center">
         <CardTitle className="text-2xl">Crazwash Admin</CardTitle>
-        <CardDescription>Login ke admin dashboard</CardDescription>
+        <CardDescription>{t("Login ke admin dashboard")}</CardDescription>
       </CardHeader>
 
       <CardContent>
@@ -108,7 +110,7 @@ export default function LoginView() {
             className="w-full"
             disabled={loading || isLocked}
           >
-            {loading ? "Logging in..." : "Login"}
+            {loading ? t("Logging in...") : t("Login")}
           </Button>
         </form>
       </CardContent>

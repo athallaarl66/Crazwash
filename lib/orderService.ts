@@ -273,7 +273,7 @@ export async function updateOrderStatus(
   });
 
   if (!order) {
-    throw new Error("Order tidak ditemukan");
+    throw new Error("Order not found");
   }
 
   const history = Array.isArray(order.statusHistory) ? order.statusHistory : [];
