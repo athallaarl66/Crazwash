@@ -5,7 +5,6 @@ import { Decimal } from "@prisma/client/runtime/library";
 import {
   SERVICE_DURATION_MAX_DAYS,
   SERVICE_DURATION_MIN_DAYS,
-  SERVICE_DURATION_RANGE_LABEL,
 } from "./constants";
 
 // ============================================
@@ -140,6 +139,74 @@ export async function getAllProducts(): Promise<SerializedProduct[]> {
   });
 
   return products.map(serializeProduct);
+}
+
+export type ProductsPage = {
+  data: ProductListItem[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  counts: { total: number; active: number; inactive: number };
+};
+
+/**
+ * One page of the admin service console plus the counts for the whole filtered
+ * set, matching the pagination contract the orders console already uses.
+ */
+export async function getProductsPage({
+  page = 1,
+  limit = 10,
+  search,
+}: {
+  page?: number;
+  limit?: number;
+  search?: string;
+} = {}): Promise<ProductsPage> {
+  const safePage = Number.isInteger(page) && page > 0 ? page : 1;
+  const safeLimit = Number.isInteger(limit) && limit > 0 ? Math.min(limit, 100) : 10;
+  const query = search?.trim();
+
+  const where = {
+    deletedAt: null,
+    ...(query
+      ? {
+          OR: [
+            { name: { contains: query, mode: "insensitive" as const } },
+            { description: { contains: query, mode: "insensitive" as const } },
+          ],
+        }
+      : {}),
+  };
+
+  const [total, active, products] = await Promise.all([
+    prisma.product.count({ where }),
+    prisma.product.count({ where: { ...where, isActive: true } }),
+    prisma.product.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      skip: (safePage - 1) * safeLimit,
+      take: safeLimit,
+    }),
+  ]);
+
+  return {
+    data: products.map((product) => ({
+      id: product.id,
+      name: product.name,
+      description: product.description,
+      category: product.category,
+      price: product.price.toString(),
+      duration: product.duration,
+      isActive: product.isActive,
+      createdAt: product.createdAt.toISOString(),
+    })),
+    page: safePage,
+    limit: safeLimit,
+    total,
+    totalPages: Math.max(1, Math.ceil(total / safeLimit)),
+    counts: { total, active, inactive: total - active },
+  };
 }
 
 export async function createProduct(

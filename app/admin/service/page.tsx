@@ -1,7 +1,7 @@
 // app/admin/service/page.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,70 +10,82 @@ import { Plus, RefreshCw, Search, AlertCircle } from "lucide-react";
 import ProductsTable from "./ProductsTable";
 import type { ProductListItem } from "@/lib/productService";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { FadeIn } from "@/components/motion/FadeIn";
+
+const PAGE_SIZE = 10;
 
 export default function ProductsPage() {
   const { t } = useLocale();
   const router = useRouter();
   const [products, setProducts] = useState<ProductListItem[]>([]);
-  const [filteredProducts, setFilteredProducts] = useState<ProductListItem[]>(
-    [],
-  );
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [counts, setCounts] = useState({ total: 0, active: 0, inactive: 0 });
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<number[]>([]);
 
-  const fetchProducts = async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const res = await fetch("/api/admin/service"); // Fixed: Changed from /api/admin/products to /api/admin/service
-      if (res.status === 401) {
-        setError(t("Session expired. Mengalihkan ke halaman masuk..."));
-        setTimeout(() => router.push("/auth/login"), 2000);
-        return;
+  const fetchProducts = useCallback(
+    async (nextPage = page, query = appliedSearch) => {
+      setLoading(true);
+      setError("");
+      try {
+        const params = new URLSearchParams({
+          page: String(nextPage),
+          limit: String(PAGE_SIZE),
+        });
+        if (query.trim()) params.set("q", query.trim());
+
+        const res = await fetch(`/api/admin/service?${params.toString()}`);
+        if (res.status === 401) {
+          setError(t("Session expired. Mengalihkan ke halaman masuk..."));
+          setTimeout(() => router.push("/auth/login"), 2000);
+          return;
+        }
+        if (!res.headers.get("content-type")?.includes("application/json")) {
+          throw new Error(t("Server error"));
+        }
+        const result = await res.json();
+        if (result.success) {
+          setProducts(result.data);
+          setPage(result.page);
+          setTotalPages(result.totalPages);
+          setCounts(result.counts);
+          setSelected([]);
+        } else {
+          setError(result.error || t("Gagal fetch"));
+        }
+      } catch (err: any) {
+        setError(err.message || t("Error"));
+      } finally {
+        setLoading(false);
       }
-      if (!res.headers.get("content-type")?.includes("application/json")) {
-        throw new Error(t("Server error"));
-      }
-      const result = await res.json();
-      if (result.success) {
-        setProducts(result.data);
-        setFilteredProducts(result.data);
-      } else {
-        setError(result.error || t("Gagal fetch"));
-      }
-    } catch (err: any) {
-      setError(err.message || t("Error"));
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    [appliedSearch, page, router, t],
+  );
 
   useEffect(() => {
-    fetchProducts();
-  }, []);
+    fetchProducts(page, appliedSearch);
+    // Only the applied query and page trigger a fetch; typing is debounced below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, appliedSearch]);
 
   useEffect(() => {
-    if (!search.trim()) {
-      setFilteredProducts(products);
-      return;
-    }
-    const query = search.toLowerCase();
-    const filtered = products.filter(
-      (p) =>
-        p.name.toLowerCase().includes(query) ||
-        p.description?.toLowerCase().includes(query) ||
-        p.category.toLowerCase().includes(query),
-    );
-    setFilteredProducts(filtered);
-  }, [search, products]);
+    const timer = setTimeout(() => {
+      const next = search.trim();
+      if (next !== appliedSearch) {
+        setPage(1);
+        setAppliedSearch(next);
+      }
+    }, 300);
 
-  const activeCount = products.filter((p) => p.isActive).length;
-  const inactiveCount = products.length - activeCount;
+    return () => clearTimeout(timer);
+  }, [search, appliedSearch]);
 
   return (
-    <div className="container-custom py-8 space-y-6">
+    <FadeIn className="container-custom py-8 space-y-6">
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-h2 text-primary">{t("Layanan")}</h1>
@@ -92,7 +104,11 @@ export default function ProductsPage() {
               <p className="font-semibold text-destructive">{t("Error")}</p>
               <p className="text-body-sm text-muted-foreground mt-1">{error}</p>
               <div className="mt-3 flex gap-2">
-                <Button size="sm" variant="outline" onClick={fetchProducts}>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => fetchProducts(page, appliedSearch)}
+                >
                   {t("Retry")}
                 </Button>
               </div>
@@ -103,22 +119,20 @@ export default function ProductsPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="card-custom">
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-primary">
-              {products.length}
-            </div>
+            <div className="text-2xl font-bold text-primary">{counts.total}</div>
             <p className="text-body-sm text-muted-foreground">{t("Total Layanan")}</p>
           </CardContent>
         </Card>
         <Card className="card-custom">
           <CardContent className="pt-6">
-            <div className="text-2xl font-bold text-success">{activeCount}</div>
+            <div className="text-2xl font-bold text-success">{counts.active}</div>
             <p className="text-body-sm text-muted-foreground">{t("Aktif")}</p>
           </CardContent>
         </Card>
         <Card className="card-custom">
           <CardContent className="pt-6">
             <div className="text-2xl font-bold text-muted-foreground">
-              {inactiveCount}
+              {counts.inactive}
             </div>
             <p className="text-body-sm text-muted-foreground">{t("Nonaktif")}</p>
           </CardContent>
@@ -134,7 +148,11 @@ export default function ProductsPage() {
             className="pl-10"
           />
         </div>
-        <Button variant="outline" onClick={fetchProducts} disabled={loading}>
+        <Button
+          variant="outline"
+          onClick={() => fetchProducts(page, appliedSearch)}
+          disabled={loading}
+        >
           <RefreshCw
             className={`h-4 w-4 mr-2 ${loading ? "animate-spin" : ""}`}
           />
@@ -147,13 +165,37 @@ export default function ProductsPage() {
           <p className="text-muted-foreground ml-3">{t("Loading...")}</p>
         </div>
       ) : (
-        <ProductsTable
-          products={filteredProducts}
-          onRefresh={fetchProducts}
-          selected={selected}
-          setSelected={setSelected}
-        />
+        <>
+          <ProductsTable
+            products={products}
+            onRefresh={() => fetchProducts(page, appliedSearch)}
+            selected={selected}
+            setSelected={setSelected}
+          />
+
+          <div className="flex justify-between items-center">
+            <Button
+              variant="outline"
+              disabled={page <= 1 || loading}
+              onClick={() => setPage(page - 1)}
+            >
+              {t("Prev")}
+            </Button>
+
+            <span className="text-body-sm text-muted-foreground">
+              {t("Page {page} of {totalPages}", { page, totalPages })}
+            </span>
+
+            <Button
+              variant="outline"
+              disabled={page >= totalPages || loading}
+              onClick={() => setPage(page + 1)}
+            >
+              {t("Next")}
+            </Button>
+          </div>
+        </>
       )}
-    </div>
+    </FadeIn>
   );
 }

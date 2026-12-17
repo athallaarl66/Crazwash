@@ -8,11 +8,13 @@ export async function GET(req: NextRequest) {
   if (denied) return denied;
 
   try {
-    const products = await productService.getAllProducts();
-    return NextResponse.json({
-      success: true,
-      data: products,
-    });
+    const { searchParams } = new URL(req.url);
+    const page = Number(searchParams.get("page") ?? 1);
+    const limit = Number(searchParams.get("limit") ?? 10);
+    const search = searchParams.get("q") ?? undefined;
+
+    const result = await productService.getProductsPage({ page, limit, search });
+    return NextResponse.json({ success: true, ...result });
   } catch (error: any) {
     console.error("GET Admin Products Error:", error);
     return NextResponse.json(
