@@ -47,23 +47,27 @@ export function PublicNavbar() {
             >
               {t("Layanan")}
             </Link>
-            <Link href="/order">
-              <Button
+            <Button asChild
                 size="sm"
                 className="bg-primary text-primary-foreground hover:bg-accent transition-all duration-300"
               >
+              <Link href="/order">
+
                 {t("Pesan Sekarang")}
-              </Button>
-            </Link>
-            <Link href="/auth/login">
-              <Button
+              
+              </Link>
+            </Button>
+            <Button asChild
                 variant="outline"
                 size="sm"
                 className="border-border text-card-foreground hover:bg-muted transition-all duration-300"
               >
+              <Link href="/auth/login">
+
                 {t("Login Admin")}
-              </Button>
-            </Link>
+              
+              </Link>
+            </Button>
             <LanguageSwitcher />
           </div>
 

@@ -66,11 +66,13 @@ function OrderForm({ products, paymentDestinations }: OrderFormProps) {
 
   // ==================== VALIDATION ====================
   const canProceed = (): boolean => {
+    const filled = (value: string | undefined) => Boolean(value?.trim());
+
     if (currentStep === 1) return Object.keys(quantities).length > 0;
     if (currentStep === 2)
-      return !!(formData.customerName && formData.customerPhone);
-    if (currentStep === 3) return !!(formData.address && formData.pickupDate);
-    if (currentStep === 4) return !!formData.paymentMethod;
+      return filled(formData.customerName) && filled(formData.customerPhone);
+    if (currentStep === 3) return filled(formData.address) && filled(formData.pickupDate);
+    if (currentStep === 4) return Boolean(formData.paymentMethod);
     return false;
   };
 

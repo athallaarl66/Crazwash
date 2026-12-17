@@ -46,9 +46,9 @@ export default async function LandingPage() {
 
       {/* ================= HERO ================= */}
       <section className="relative overflow-hidden bg-primary text-primary-foreground">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-accent/30 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-accent/30 rounded-full blur-3xl motion-safe:animate-pulse" />
         <div
-          className="absolute -bottom-40 -left-40 w-96 h-96 bg-secondary/40 rounded-full blur-3xl animate-pulse"
+          className="absolute -bottom-40 -left-40 w-96 h-96 bg-secondary/40 rounded-full blur-3xl motion-safe:animate-pulse"
           style={{ animationDelay: "1s" }}
         />
 
@@ -71,8 +71,7 @@ export default async function LandingPage() {
             {t("Deep clean profesional + pickup delivery terpercaya.")}
           </p>
 
-          <Link href="/order">
-            <Button
+          <Button asChild
               size="lg"
               className="
     bg-white
@@ -85,9 +84,12 @@ export default async function LandingPage() {
     px-10
   "
             >
+            <Link href="/order">
+
               {t("Pesan Sekarang")}
-            </Button>
-          </Link>
+            
+            </Link>
+          </Button>
         </div>
       </section>
 
@@ -141,8 +143,7 @@ export default async function LandingPage() {
           )}
 
           <div className="text-center mt-10">
-            <Link href="/services">
-              <Button
+            <Button asChild
                 size="lg"
                 className="
     bg-primary
@@ -155,9 +156,12 @@ export default async function LandingPage() {
     px-10
   "
               >
+              <Link href="/services">
+
                 {t("Lihat Layanan")}{" "}
-              </Button>
-            </Link>
+              
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -234,8 +238,7 @@ export default async function LandingPage() {
             {t("Kualitas premium, harga UMKM. Gratis pickup untuk area tertentu!")}
           </p>
 
-          <Link href="/order">
-            <Button
+          <Button asChild
               size="lg"
               className="
     bg-white
@@ -248,9 +251,12 @@ export default async function LandingPage() {
     px-10
   "
             >
+            <Link href="/order">
+
               {t("Pesan Sekarang")}
-            </Button>
-          </Link>
+            
+            </Link>
+          </Button>
 
           <div className="mt-10 flex flex-wrap gap-6 justify-center text-body-sm opacity-90">
             {[t("100% Aman"), t("Berpengalaman"), t("Hasil Maksimal")].map((text, i) => (

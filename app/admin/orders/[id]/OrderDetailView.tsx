@@ -59,7 +59,7 @@ export default function OrderDetailView({
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <h1 className="text-h2 text-primary">
-          {t("Order #{id}", { id: order.id })}
+          {order.orderNumber}
         </h1>
 
         {/* Status and payment are changed from here, so the operator does not have

@@ -30,16 +30,16 @@
     --muted: #f5f5e6;
     --muted-foreground: #5f6c7a;
 
-    --destructive: #ef4444;
+    --destructive: #b91c1c;
     --destructive-foreground: #ffffff;
 
-    --success: #10b981;
+    --success: #047857;
     --success-foreground: #ffffff;
 
-    --warning: #f59e0b;
+    --warning: #92400e;
     --warning-foreground: #ffffff;
 
-    --info: #3b82f6;
+    --info: #1d4ed8;
     --info-foreground: #ffffff;
 
     --border: #e5e7eb;
@@ -101,6 +101,10 @@
   }
 
   /* Typography scale */
+  .text-h6 {
+    @apply text-lg leading-snug font-bold;
+  }
+
   .text-h1 {
     @apply text-4xl sm:text-5xl md:text-6xl leading-tight font-bold;
   }

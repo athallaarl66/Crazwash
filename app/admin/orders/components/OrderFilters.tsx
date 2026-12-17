@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -36,9 +36,13 @@ export default function OrderFilters() {
   const { t } = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [searchValue, setSearchValue] = useState(
-    searchParams.get("search") || "",
-  );
+  const urlSearch = searchParams.get("search") || "";
+  const [searchValue, setSearchValue] = useState(urlSearch);
+
+  // The header search can change the query too, so the field follows the URL.
+  useEffect(() => {
+    setSearchValue(urlSearch);
+  }, [urlSearch]);
 
   function updateParam(key: string, value?: string) {
     const params = new URLSearchParams(searchParams.toString());
@@ -50,9 +54,20 @@ export default function OrderFilters() {
     router.push(`/admin/orders?${params.toString()}`);
   }
 
+  // Typing should not fire a round trip per keystroke.
+  useEffect(() => {
+    if (searchValue === urlSearch) return;
+
+    const timer = setTimeout(() => {
+      updateParam("search", searchValue.trim() || undefined);
+    }, 300);
+
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchValue, urlSearch]);
+
   const handleSearch = (value: string) => {
     setSearchValue(value);
-    updateParam("search", value || undefined);
   };
 
   const clearFilters = () => {

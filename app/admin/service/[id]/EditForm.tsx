@@ -26,6 +26,7 @@ import {
 } from "@/lib/constants";
 import {
   AlertCircle,
+  CheckCircle2,
   Save,
   X,
   Loader2,
@@ -160,7 +161,7 @@ export default function EditForm({ productId, initialData }: EditFormProps) {
         {success && (
           <div className="p-4 mb-6 bg-success/10 border border-success/20 rounded-lg">
             <div className="flex items-center gap-2 text-success">
-              <AlertCircle className="h-4 w-4" />
+              <CheckCircle2 className="h-4 w-4" />
               <p>{success}</p>
             </div>
           </div>
