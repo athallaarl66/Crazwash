@@ -1,15 +1,29 @@
 // app/admin/customers/page.tsx
-import { getCustomersSummary } from "@/lib/customerService";
+import { getCustomersPage, getCustomersSummary } from "@/lib/customerService";
 import CustomersClient from "./components/CustomersClient";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
 import { getT } from "@/lib/i18n/server";
 
-export default async function CustomersPage() {
+const PAGE_SIZE = 10;
+
+type PageProps = {
+  searchParams: Promise<{ q?: string; page?: string }>;
+};
+
+export default async function CustomersPage({ searchParams }: PageProps) {
   const t = await getT();
-  let customers;
+  const params = await searchParams;
+  const query = params.q?.trim() ?? "";
+  const page = Number(params.page ?? 1);
+
+  let result;
+  let allCustomers;
   try {
-    customers = await getCustomersSummary();
+    [result, allCustomers] = await Promise.all([
+      getCustomersPage({ page, limit: PAGE_SIZE, search: query }),
+      getCustomersSummary(query),
+    ]);
   } catch (error) {
     return (
       <div className="container-custom py-8">
@@ -26,7 +40,14 @@ export default async function CustomersPage() {
 
   return (
     <div className="container-custom py-8">
-      <CustomersClient customers={customers} />
+      <CustomersClient
+        customers={result.data}
+        allCustomers={allCustomers}
+        page={result.page}
+        totalPages={result.totalPages}
+        summary={result.summary}
+        query={query}
+      />
     </div>
   );
 }

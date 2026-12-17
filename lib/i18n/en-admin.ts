@@ -290,4 +290,5 @@ export const enAdmin: Record<string, string> = {
   "{count} service(s)": "{count} service(s)",
   "{growth}% vs periode sebelumnya": "{growth}% vs previous period",
   "{orders} order • {shoes} sepatu dicuci": "{orders} orders • {shoes} shoes cleaned",
+  Cari: "Search",
 };

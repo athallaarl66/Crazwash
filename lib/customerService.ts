@@ -74,47 +74,52 @@ function formatPhoneForNull(phone: string | null, userId: number): string {
 // Main Functions
 // ============================================
 
-export async function getCustomersSummary(): Promise<CustomerSummary[]> {
-  // AMBIL DATA DARI USER
-  const users = await prisma.user.findMany({
+type CustomerUserRow = {
+  id: number;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+  city: string | null;
+  orders: {
+    totalPrice: unknown;
+    paymentStatus: PaymentStatus;
+    createdAt: Date;
+  }[];
+};
+
+const CUSTOMER_SELECT = {
+  id: true,
+  name: true,
+  email: true,
+  phone: true,
+  address: true,
+  city: true,
+  orders: {
+    // Every order the customer actually placed counts; only a cancelled one is
+    // dropped. Spending is still read off the paid ones.
     where: {
-      role: "CUSTOMER",
-      deletedAt: null,
+      status: { not: OrderStatus.CANCELLED },
     },
     select: {
-      id: true,
-      name: true,
-      email: true,
-      phone: true,
-      address: true,
-      city: true, // ✅ AMBIL CITY DARI USER
-      orders: {
-        // Every order the customer actually placed counts; only a cancelled one is
-        // dropped. Spending is still read off the paid ones.
-        where: {
-          status: { not: OrderStatus.CANCELLED },
-        },
-        select: {
-          totalPrice: true,
-          paymentStatus: true,
-          createdAt: true,
-        },
-        orderBy: { createdAt: "desc" },
-      },
+      totalPrice: true,
+      paymentStatus: true,
+      createdAt: true,
     },
-    orderBy: { createdAt: "desc" },
-  });
+    orderBy: { createdAt: "desc" as const },
+  },
+};
 
-  // GROUP BY PHONE (HANDLE NULL & DUPLICATE)
+/** Only money actually collected counts as spending. */
+function paidTotal(orders: { totalPrice: unknown; paymentStatus: PaymentStatus }[]) {
+  return orders
+    .filter((o) => o.paymentStatus === PaymentStatus.PAID)
+    .reduce((sum, o) => sum + Number(o.totalPrice), 0);
+}
+
+/** Groups rows that share a phone so duplicates collapse into one customer. */
+function buildCustomerSummaries(users: CustomerUserRow[]): CustomerSummary[] {
   const customerMap = new Map<string, CustomerSummary>();
-
-  /** Only money actually collected counts as spending. */
-  const paidTotal = (
-    orders: { totalPrice: unknown; paymentStatus: PaymentStatus }[],
-  ) =>
-    orders
-      .filter((o) => o.paymentStatus === PaymentStatus.PAID)
-      .reduce((sum, o) => sum + Number(o.totalPrice), 0);
 
   users.forEach((user) => {
     const formattedPhone = formatPhoneForNull(user.phone, user.id);
@@ -127,7 +132,7 @@ export async function getCustomersSummary(): Promise<CustomerSummary[]> {
         name: user.name,
         email: user.email,
         address: user.address || "",
-        city: user.city || "Bandung", // ✅ AMBIL DARI USER.CITY
+        city: user.city || "Bandung",
         totalOrders: user.orders.length,
         totalSpending: paidTotal(user.orders),
         lastOrderDate: lastOrder ? lastOrder.createdAt.toISOString() : null,
@@ -135,14 +140,11 @@ export async function getCustomersSummary(): Promise<CustomerSummary[]> {
         userId: user.id,
       });
     } else {
-      // HANDLE DUPLICATE PHONE: COMBINE DATA
       const existing = customerMap.get(formattedPhone)!;
 
-      // Update stats
       existing.totalOrders += user.orders.length;
       existing.totalSpending += paidTotal(user.orders);
 
-      // Update last order date
       const userLastOrder = user.orders[0];
       if (userLastOrder) {
         const existingDate = existing.lastOrderDate
@@ -162,6 +164,104 @@ export async function getCustomersSummary(): Promise<CustomerSummary[]> {
       (b.lastOrderDate ? new Date(b.lastOrderDate).getTime() : 0) -
       (a.lastOrderDate ? new Date(a.lastOrderDate).getTime() : 0),
   );
+}
+
+function customerWhere(search?: string) {
+  const query = search?.trim();
+
+  return {
+    role: "CUSTOMER" as const,
+    deletedAt: null,
+    ...(query
+      ? {
+          OR: [
+            { name: { contains: query, mode: "insensitive" as const } },
+            { email: { contains: query, mode: "insensitive" as const } },
+            { phone: { contains: query } },
+          ],
+        }
+      : {}),
+  };
+}
+
+/** Every customer (used by the CSV export and by callers that need the full list). */
+export async function getCustomersSummary(search?: string): Promise<CustomerSummary[]> {
+  const users = await prisma.user.findMany({
+    where: customerWhere(search),
+    select: CUSTOMER_SELECT,
+    orderBy: { createdAt: "desc" },
+  });
+
+  return buildCustomerSummaries(users);
+}
+
+export type CustomersPage = {
+  data: CustomerSummary[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  summary: {
+    totalCustomers: number;
+    totalOrders: number;
+    totalRevenue: number;
+  };
+};
+
+/**
+ * One page of customers plus the aggregates for the whole filtered set, so the
+ * console never has to load every customer and every order to draw its cards.
+ */
+export async function getCustomersPage({
+  page = 1,
+  limit = 10,
+  search,
+}: {
+  page?: number;
+  limit?: number;
+  search?: string;
+} = {}): Promise<CustomersPage> {
+  const safePage = Number.isInteger(page) && page > 0 ? page : 1;
+  const safeLimit = Number.isInteger(limit) && limit > 0 ? Math.min(limit, 100) : 10;
+  const where = customerWhere(search);
+
+  const [total, users, totalOrders, revenue] = await Promise.all([
+    prisma.user.count({ where }),
+    prisma.user.findMany({
+      where,
+      select: CUSTOMER_SELECT,
+      orderBy: { createdAt: "desc" },
+      skip: (safePage - 1) * safeLimit,
+      take: safeLimit,
+    }),
+    prisma.order.count({
+      where: {
+        status: { not: OrderStatus.CANCELLED },
+        customer: { is: where },
+      },
+    }),
+    prisma.order.aggregate({
+      _sum: { totalPrice: true },
+      where: {
+        status: { not: OrderStatus.CANCELLED },
+        paymentStatus: PaymentStatus.PAID,
+        customer: { is: where },
+      },
+    }),
+  ]);
+
+  return {
+    data: buildCustomerSummaries(users),
+    page: safePage,
+    limit: safeLimit,
+    total,
+    totalPages: Math.max(1, Math.ceil(total / safeLimit)),
+    summary: {
+      totalCustomers: total,
+      totalOrders,
+      totalRevenue: Number(revenue._sum.totalPrice ?? 0),
+    },
+  };
 }
 
 export async function getCustomerByPhone(
