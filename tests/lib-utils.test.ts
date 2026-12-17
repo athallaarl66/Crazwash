@@ -66,7 +66,7 @@ test("generateOrderNumber does not repeat within one millisecond", () => {
   for (const number of numbers) {
     assert.match(
       number,
-      /^ORD-\d{8}-[0-9a-f]{8}$/,
+      /^ORD-\d{8}-[0-9a-f]{32}$/,
       `unexpected order number shape: ${number}`,
     );
   }

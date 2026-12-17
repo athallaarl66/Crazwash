@@ -27,6 +27,34 @@ test("a non-positive or fractional quantity is rejected before the database is t
   }
 });
 
+test("an oversized quantity or oversized text is rejected before the database is touched", async () => {
+  const { createOrder, InvalidOrderInputError } = await import(
+    "../lib/orderService"
+  );
+
+  await assert.rejects(
+    createOrder({
+      customerName: "Verify Bound Guard",
+      customerPhone: "081200000004",
+      address: "Jl. Verification No. 4",
+      services: [{ serviceId: 1, shoesQty: 101 }],
+    }),
+    InvalidOrderInputError,
+    "an oversized quantity was accepted",
+  );
+
+  await assert.rejects(
+    createOrder({
+      customerName: "x".repeat(121),
+      customerPhone: "081200000005",
+      address: "Jl. Verification No. 5",
+      services: [{ serviceId: 1, shoesQty: 1 }],
+    }),
+    InvalidOrderInputError,
+    "an oversized customer name was accepted",
+  );
+});
+
 test("a non-positive service id is rejected before the database is touched", async () => {
   const { createOrder, InvalidServiceSelectionError } = await import(
     "../lib/orderService"

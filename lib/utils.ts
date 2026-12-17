@@ -36,18 +36,19 @@ export function formatDateTime(date: Date | string): string {
   }).format(d);
 }
 
-// Generate order number: ORD-20250104-3f9a1c07. The suffix uses the platform random
-// source rather than Math.random(), and the unique index on `orderNumber` stays the
-// arbiter: `createOrder` retries when the index reports a collision.
+// Generate order number: ORD-20250104-<32 hex chars>. The suffix carries 128 bits
+// from the platform random source so the order number cannot be guessed from a
+// public success page. The unique index on `orderNumber` stays the arbiter:
+// `createOrder` retries when the index reports a collision.
 export function generateOrderNumber(): string {
   const now = new Date();
   const date = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(
     now.getDate(),
   ).padStart(2, "0")}`;
-  const suffix = globalThis.crypto
-    .getRandomValues(new Uint32Array(1))[0]
-    .toString(16)
-    .padStart(8, "0");
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(16));
+  const suffix = Array.from(bytes, (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
 
   return `ORD-${date}-${suffix}`;
 }

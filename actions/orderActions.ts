@@ -12,6 +12,7 @@ import { revalidatePath } from "next/cache";
 import { adminGuardResult } from "@/lib/api-error-handler";
 import {
   createOrder,
+  InvalidOrderInputError,
   InvalidServiceSelectionError,
   updateOrderStatus as updateOrderStatusInDb,
   type OrderWithServices,
@@ -56,15 +57,15 @@ export async function createOrderAction(formData: FormData): Promise<{
 }> {
   try {
     // 1. Extract customer data
-    const customerName = formData.get("customerName") as string;
+    const customerName = (formData.get("customerName") as string)?.trim();
     // The form prefixes +62, so the stored number is the local part only; a pasted
     // leading zero or country code is trimmed here too, at the trust boundary.
     const customerPhone = normalizePhone(formData.get("customerPhone") as string);
-    const customerEmail = (formData.get("customerEmail") as string) || null;
-    const address = formData.get("address") as string;
+    const customerEmail = (formData.get("customerEmail") as string)?.trim() || null;
+    const address = (formData.get("address") as string)?.trim();
     const pickupDateStr = formData.get("pickupDate") as string;
-    const notes = (formData.get("notes") as string) || null;
-    const paymentMethod = (formData.get("paymentMethod") as string) || null;
+    const notes = (formData.get("notes") as string)?.trim() || null;
+    const paymentMethod = (formData.get("paymentMethod") as string)?.trim() || null;
 
     // 2. Parse services
     const productIds = formData.getAll("productId[]") as string[];
@@ -181,14 +182,17 @@ export async function createOrderAction(formData: FormData): Promise<{
         paymentMethod,
         customerId: userId,
         services: productIds.map((idStr, index) => ({
-          serviceId: parseInt(idStr),
-          shoesQty: parseInt(shoesQties[index]),
+          serviceId: Number(idStr),
+          shoesQty: Number(shoesQties[index]),
         })),
       });
     } catch (error) {
       if (error instanceof InvalidServiceSelectionError) {
         console.error("❌ Invalid products found");
         return { success: false, error: "Invalid service selection" };
+      }
+      if (error instanceof InvalidOrderInputError) {
+        return { success: false, error: error.message };
       }
       throw error;
     }

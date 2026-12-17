@@ -34,6 +34,42 @@ export interface CreateOrderInput {
 /** A requested service does not exist (or is no longer on offer). */
 export class InvalidServiceSelectionError extends Error {}
 
+/** Public checkout input exceeds a documented bound. */
+export class InvalidOrderInputError extends Error {}
+
+/**
+ * Upper bounds enforced at the trust boundary. Checkout is anonymous, so without
+ * these a single request can overflow the Decimal(10,2) price column or store
+ * unbounded strings.
+ */
+export const ORDER_LIMITS = {
+  maxServices: 20,
+  maxShoesQty: 100,
+  maxNameLength: 120,
+  maxAddressLength: 500,
+  maxNotesLength: 1000,
+  maxEmailLength: 254,
+  maxPaymentMethodLength: 40,
+} as const;
+
+function assertMaxLength(value: string | null | undefined, max: number, label: string) {
+  if (value && value.length > max) {
+    throw new InvalidOrderInputError(
+      `${label} is limited to ${max} characters`,
+    );
+  }
+}
+
+/** Customer fields safe to send to a client component; never the password hash. */
+export type OrderCustomer = Pick<User, "id" | "name" | "email" | "phone">;
+
+const ORDER_CUSTOMER_SELECT = {
+  id: true,
+  name: true,
+  email: true,
+  phone: true,
+} as const;
+
 export type SerializedService = Omit<Product, "price"> & {
   price: number;
 };
@@ -49,7 +85,7 @@ export type SerializedOrderService = Omit<
 
 export type OrderWithServices = Omit<Order, "totalPrice"> & {
   totalPrice: number;
-  customer?: User | null;
+  customer?: OrderCustomer | null;
   services: SerializedOrderService[];
 };
 
@@ -65,6 +101,15 @@ export type OrderWithServices = Omit<Order, "totalPrice"> & {
 export async function createOrder(
   input: CreateOrderInput,
 ): Promise<OrderWithServices> {
+  if (input.services.length === 0) {
+    throw new InvalidServiceSelectionError("Select at least 1 service");
+  }
+  if (input.services.length > ORDER_LIMITS.maxServices) {
+    throw new InvalidOrderInputError(
+      `At most ${ORDER_LIMITS.maxServices} services per order`,
+    );
+  }
+
   for (const item of input.services) {
     if (
       !Number.isInteger(item.serviceId) ||
@@ -76,7 +121,29 @@ export async function createOrder(
         "Service id and quantity must be positive integers",
       );
     }
+    if (item.shoesQty > ORDER_LIMITS.maxShoesQty) {
+      throw new InvalidOrderInputError(
+        `Quantity is limited to ${ORDER_LIMITS.maxShoesQty} per service`,
+      );
+    }
   }
+
+  const customerName = input.customerName?.trim();
+  const address = input.address?.trim();
+  if (!customerName || !address || !input.customerPhone) {
+    throw new InvalidOrderInputError(
+      "Name, phone number, and address are required",
+    );
+  }
+  assertMaxLength(customerName, ORDER_LIMITS.maxNameLength, "Name");
+  assertMaxLength(address, ORDER_LIMITS.maxAddressLength, "Address");
+  assertMaxLength(input.notes, ORDER_LIMITS.maxNotesLength, "Notes");
+  assertMaxLength(input.customerEmail, ORDER_LIMITS.maxEmailLength, "Email");
+  assertMaxLength(
+    input.paymentMethod,
+    ORDER_LIMITS.maxPaymentMethodLength,
+    "Payment method",
+  );
 
   const productIds = input.services.map((s) => s.serviceId);
 
@@ -118,10 +185,10 @@ export async function createOrder(
       const order = await prisma.order.create({
         data: {
           orderNumber: generateOrderNumber(),
-          customerName: input.customerName,
+          customerName,
           customerPhone: input.customerPhone,
           customerEmail: input.customerEmail ?? null,
-          address: input.address,
+          address,
           city: input.city || "Bandung",
           pickupDate: input.pickupDate ?? null,
           notes: input.notes ?? null,
@@ -144,7 +211,7 @@ export async function createOrder(
           },
         },
         include: {
-          customer: true,
+          customer: { select: ORDER_CUSTOMER_SELECT },
           services: {
             include: {
               product: true,
@@ -213,7 +280,7 @@ export async function getOrderById(
   const order = await prisma.order.findUnique({
     where: { id },
     include: {
-      customer: true,
+      customer: { select: ORDER_CUSTOMER_SELECT },
       services: {
         include: { product: true },
       },
@@ -234,7 +301,7 @@ export async function getOrderByNumber(
   const order = await prisma.order.findUnique({
     where: { orderNumber },
     include: {
-      customer: true,
+      customer: { select: ORDER_CUSTOMER_SELECT },
       services: {
         include: { product: true },
       },
@@ -329,7 +396,7 @@ export async function getAllOrders({
     prisma.order.findMany({
       where,
       include: {
-        customer: true,
+        customer: { select: ORDER_CUSTOMER_SELECT },
         services: {
           include: { product: true },
         },
